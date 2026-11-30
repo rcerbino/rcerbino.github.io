@@ -8,7 +8,7 @@
     <ul class="news-list long">
     {% for n in news.news %}
       <li><span class="when">{{ n.date | date }}</span>
-        <span class="what">{% if n.url %}<a href="{{ n.url }}">{{ n.text }}</a>{% else %}{{ n.text }}{% endif %}</span></li>
+        <span class="what">{% if n.url %}<a href="{{ n.url }}">{{ n.text }}</a>{% else %}{{ n.text | linkify(root) }}{% endif %}</span></li>
     {% endfor %}
     </ul>
 
