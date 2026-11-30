@@ -28,7 +28,7 @@
   <h2>Selected research stays</h2>
   <dl class="timeline">
   {% for x in about.visiting %}
-    <dt>{{ x.years }}</dt><dd>Visiting researcher, {{ x.where | linked(x.url) }}</dd>
+    <dt>{{ x.years }}</dt><dd>{{ x.what or 'Visiting researcher' }}, {{ x.where | linked(x.url) }}</dd>
   {% endfor %}
   </dl>
 

@@ -22,7 +22,8 @@ bio:
     He returned to the University of Milan in 2007 as Ricercatore Universitario,
     a permanent faculty position, in the field of applied and medical physics,
     became Associate Professor in 2015, and moved to Vienna in 2021. Along the way he spent research periods at the University of
-    Ottawa (2010), ENS Lyon (2018) and ESPCI Paris (2025).
+    Ottawa (2010) and ENS Lyon (2018), and in 2025 he held the Saint-Gobain
+    Chair as visiting professor at ESPCI Paris.
   - >-
     His research combines new optical instruments with quantitative analysis to
     understand soft and biological materials. He is best known for [Differential
@@ -75,6 +76,7 @@ positions:
 
 visiting:
   - years: "2025"
+    what: Visiting professor, Saint-Gobain Chair
     where: ESPCI Paris, France
     url: https://www.espci.psl.eu/en/
   - years: "2018"
@@ -85,6 +87,8 @@ visiting:
     url: https://www.uottawa.ca/en
 
 honors:
+  - years: "2025"
+    what: Saint-Gobain Chair, visiting professor at ESPCI Paris-PSL (awarded 2024)
   - years: "2023"
     what: Fellow of the Royal Society of Chemistry (FRSC)
   - years: 2006-2007

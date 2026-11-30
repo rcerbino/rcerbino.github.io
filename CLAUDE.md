@@ -174,7 +174,8 @@ approves them.
 - The lab name is spelled SoMeX.
 - Giant Fluctuations is on hold: do not present it as upcoming.
 - Industry research contracts are mentioned only in general terms: never name
-  the companies.
+  the companies. The Saint-Gobain Chair of ESPCI Paris (visiting professorship,
+  awarded 2024, held 2025) is an academic honour, not a contract: keep its name.
 - Do not add grant review panels or grant reviewing (European Research Council
   or any other funder) to the bio, roles or news: Roberto finds them meaningless
   there. The Service page carries one summary line about it
