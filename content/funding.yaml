@@ -66,6 +66,12 @@ groups:
         amount_note: the fellow's grant
         place: vienna
         note: C-S-H, calcium silicate hydrate, is the binder that holds cement together.
+      - title: Proof of Concept project
+        funder: Austria Wirtschaftsservice (aws)
+        years: 2026-2028
+        role: Co-lead, with Maxime Lavaud (project lead)
+        amount: 79988
+        place: vienna
       - title: "MUSE-DDM: modular microscopy for space exploration, a case study based on Differential Dynamic Microscopy"
         funder: European Space Agency (ESA), Topical Team
         years: 2026-2028
