@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% from "macros.html" import page_head, grant_item %}
+
+{% block content %}
+{% set f = funding %}
+{# Figures: all counted from content/funding.yaml, never written by hand. #}
+{% set ns = namespace(vienna=0) %}
+{% for grp in f.groups %}{% for g in grp['items'] %}{% if g.place == 'vienna' and g.amount %}{% set ns.vienna = ns.vienna + g.amount %}{% endif %}{% endfor %}{% endfor %}
+{% set by_id = {} %}
+{% for grp in f.groups %}{% set _ = by_id.update({grp.id: grp['items'] | length}) %}{% endfor %}
+
+{% call page_head("Funding", f.intro, visuals.heads[page], root) %}
+{% endcall %}
+
+<div class="funding-page">
+<ul class="figures">
+  <li><span class="num">{{ '%.1f' | format(ns.vienna / 1000000) }}</span><span class="lbl">million euros for the University of Vienna since 2021</span></li>
+  <li><span class="num">{{ by_id.current }}</span><span class="lbl">current projects</span></li>
+  <li><span class="num">{{ by_id.completed }}</span><span class="lbl">completed projects in Vienna</span></li>
+  <li><span class="num">{{ by_id.earlier + by_id.member }}</span><span class="lbl">earlier projects in Milan</span></li>
+</ul>
+
+<nav class="toc" aria-label="Funding">
+  <ul>
+  {% for grp in f.groups %}<li><a href="#{{ grp.id }}">{{ grp.title }}</a></li>{% endfor %}
+  </ul>
+</nav>
+
+{% for grp in f.groups %}
+<section class="funding" id="{{ grp.id }}">
+  <h2>{{ grp.title }}</h2>
+  {% if grp.intro %}<p>{{ grp.intro }}</p>{% endif %}
+  <ul class="grants">
+  {% for g in grp['items'] %}{{ grant_item(g) }}{% endfor %}
+  </ul>
+</section>
+{% endfor %}
+
+<section class="funding">
+  <p>{{ f.teaching | linkify(root) }}</p>
+  <p>{{ f.industry }}</p>
+</section>
+</div>
+{% endblock %}

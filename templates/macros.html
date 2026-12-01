@@ -67,3 +67,13 @@
 </figure>
 {% endif %}
 {% endmacro %}
+
+{# One grant in a list (content/funding.yaml): title, linked when there is a url,
+   then funder, years, role and the amount with what it covers, and an optional note. #}
+{% macro grant_item(g) %}
+<li>
+  <p class="grant-title">{% if g.url %}<a href="{{ g.url }}">{{ g.title }}</a>{% else %}{{ g.title }}{% endif %}</p>
+  <p class="grant-meta">{{ g.funder }}, {{ g.years }}. {{ g.role }}{% if g.amount %}. EUR&nbsp;{{ (g.amount / 1000) | round | int }}k{% if g.amount_note %} ({{ g.amount_note }}){% endif %}{% endif %}.</p>
+  {% if g.note %}<p class="grant-note">{{ g.note }}</p>{% endif %}
+</li>
+{% endmacro %}

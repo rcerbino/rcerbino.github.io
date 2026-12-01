@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% from "macros.html" import pub_ref, page_head, plate %}
+{% from "macros.html" import pub_ref, page_head, plate, grant_item %}
 {% block content %}
 {{ page_head("Research", research.intro, visuals.heads[page], root) }}
 
@@ -48,17 +48,11 @@
 
 <section class="funding" id="funding">
   <h2>Funding</h2>
-  {% for status, heading in [("current", "Current projects"), ("past", "Selected earlier projects")] %}
-  <h3>{{ heading }}</h3>
+  {% set cur = (funding.groups | selectattr('id', 'equalto', 'current') | first) %}
+  <h3>{{ cur.title }}</h3>
   <ul class="grants">
-  {% for g in research.funding if g.status == status %}
-    <li>
-      <p class="grant-title">{% if g.url %}<a href="{{ g.url }}">{{ g.title }}</a>{% else %}{{ g.title }}{% endif %}</p>
-      <p class="grant-meta">{{ g.funder }}{% if g.years %}, {{ g.years }}{% endif %}. {{ g.role }}{% if g.amount %}, {{ g.amount }}{% endif %}.</p>
-    </li>
-  {% endfor %}
+  {% for g in cur['items'] %}{{ grant_item(g) }}{% endfor %}
   </ul>
-  {% endfor %}
-  <p>{{ research.industry }}</p>
+  <p class="funding-more"><a href="{{ root }}{{ link('funding/') }}">All grants, fellowships and contracts, past and present</a></p>
 </section>
 {% endblock %}

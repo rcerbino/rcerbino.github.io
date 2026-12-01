@@ -71,7 +71,7 @@ Rules:
   on the SoMeX website or in a paper).
 
 Put everything you found on a new branch `update/YYYY-MM`, edit the right YAML
-file (`news.yaml` for news, `talks.yaml` for talks, `research.yaml` for grants,
+file (`news.yaml` for news, `talks.yaml` for talks, `funding.yaml` for grants,
 `about.yaml` for roles and honours, `teaching.yaml` for teaching), run
 `python3 build.py --check`, and open a pull request titled
 "Website update for <Month YYYY>". In the pull request description list each
@@ -194,7 +194,8 @@ approves them.
 | --- | --- |
 | Name, title, contact, IDs, citation figures | `content/profile.yaml` |
 | Biography, CV, service and roles | `content/about.yaml` |
-| Research themes, lab, grants | `content/research.yaml` |
+| Research themes, lab | `content/research.yaml` |
+| Funding page (/funding/, linked from the Research page, not in the menu) and the current projects shown on the Research page: grants, fellowships and contracts. Rules at the top of the file: amount = what came to the group or unit, with `amount_note` when it is something else; no amounts for team-member projects; companies never named; the figure at the top is counted by the template from the `place: vienna` amounts (never write it by hand); no working notes on the page. The full map with sources is the Sheet "Funding map - Roberto Cerbino" and `claude/funding-inventory.md` in the claude.ai project. Template `templates/funding.html` | `content/funding.yaml` |
 | Courses, teaching innovation, mentoring | `content/teaching.yaml` |
 | News | `content/news.yaml` |
 | Service page: boards, committees, juries, theses and habilitations evaluated, promotion and hiring cases; the rules for what may be named are at the top of the file | `content/service.yaml` |

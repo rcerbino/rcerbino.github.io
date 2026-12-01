@@ -177,6 +177,10 @@ ul.plain li:last-child { border-bottom: 0; }
 .grants li { padding: 0.6rem 0; border-bottom: 1px solid var(--rule); }
 .grants p { margin: 0; }
 .grant-meta { font-family: var(--sans); font-size: 0.9rem; color: var(--muted); }
+.grant-note { font-size: 0.95rem; margin-top: 0.2rem !important; max-width: var(--measure); }
+.funding-page .funding h2 { margin-top: 2.2rem; }
+.funding-page .funding { border-top: 1px solid var(--rule); margin-top: 2rem; }
+.funding-more { margin-top: 0.9rem; font-family: var(--sans); font-size: 0.95rem; }
 
 /* CV */
 .timeline { display: grid; grid-template-columns: 7rem 1fr; gap: 0; margin: 0; max-width: 52rem; }

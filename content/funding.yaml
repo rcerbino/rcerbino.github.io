@@ -1,0 +1,183 @@
+# Funding page (/funding/) and the current projects on the Research page.
+#
+# Rules (Roberto, 1 Dec 2026):
+# - amount: in EUR, the money that came to my group or unit; amount_note says
+#   when it is something else (the whole project, the fellow's own grant, the
+#   University of Milan). No amounts for projects where I was a team member.
+# - The figure at the top of the page is counted from the data: the sum of the
+#   amounts of all entries with place: vienna. Never type it by hand.
+# - Roles: "co-applicant" for FWF projects led by someone else in which I am
+#   co-applicant (magnetic particle transport, Lise Meitner, ESPRIT).
+# - Industry contracts are mentioned only in general (industry line), never
+#   by company name. Internal university money, money to run events and
+#   things given in kind stay out.
+# - No working notes in the texts (where a figure came from, when it was
+#   checked): those go in the funding map, not on the page.
+# - The full map with sources is the Sheet "Funding map - Roberto Cerbino"
+#   (claude.ai artifact) and claude/funding-inventory.md in the claude.ai project.
+
+intro: >-
+  The grants, fellowships and contracts that fund the work of my group, in
+  Vienna since 2021 and earlier in Milan and Fribourg.
+
+groups:
+  - id: current
+    title: Current projects
+    items:
+      - title: Non-Equilibrium Fluctuations in Colloids under Effective Gravity (NEFCoEG)
+        url: https://somexlab.github.io/project/26-04-01-nefcoeg/
+        funder: Austrian Research Promotion Agency (FFG), Austrian Space Applications Programme
+        years: 2026-2029
+        role: Principal investigator
+        amount: 636237
+        place: vienna
+        note: >-
+          The ground programme of Sedimenting Colloids, our experiment for the
+          International Space Station, selected by the European Space Agency and
+          the German Aerospace Center.
+      - title: "MechanoSynth: decoding and engineering multiscale mechanoresponses in synthetic and biological tissues"
+        url: https://somexlab.github.io/project/25-11-01-mechanosynth/
+        funder: Vienna Science and Technology Fund (WWTF)
+        years: 2025-2029
+        role: Principal investigator of the University of Vienna part, with D. Pinheiro (IMP, coordinator) and E. Hannezo (ISTA)
+        amount: 338024
+        amount_note: University of Vienna part
+        place: vienna
+      - title: Transforming Gels Through Training (TRAINGEL)
+        url: https://somexlab.github.io/project/24-10-21-traingel/
+        funder: Austrian Science Fund (FWF) and French National Research Agency (ANR)
+        years: 2025-2028
+        role: Principal investigator of the Austrian part, with C. Likos; French partners led by T. Gibaud (CNRS)
+        amount: 480608
+        amount_note: Austrian part
+        place: vienna
+      - title: Control of magnetic particle transport with applied fields
+        funder: Austrian Science Fund (FWF)
+        years: 2025-2028
+        role: Co-applicant, in a project led by A. Kuznetsov with D. Suess and S. Kantorovich
+        amount: 362599
+        amount_note: whole project
+        place: vienna
+      - title: "MIRACLE: micro- and rheo-analysis of C-S-H, linking electrostatics"
+        funder: Austrian Science Fund (FWF), ESPRIT programme
+        years: approved 2026
+        role: Co-applicant and mentor of the ESPRIT fellow, Pierre Carmona
+        amount: 379732
+        amount_note: the fellow's grant
+        place: vienna
+        note: C-S-H, calcium silicate hydrate, is the binder that holds cement together.
+      - title: "MUSE-DDM: modular microscopy for space exploration, a case study based on Differential Dynamic Microscopy"
+        funder: European Space Agency (ESA), Topical Team
+        years: 2026-2028
+        role: Coordinator
+        amount: 30000
+        place: vienna
+
+  - id: completed
+    title: Completed projects in Vienna
+    items:
+      - title: Advancing Research and Innovation of FORTH in Green Soft Matter (FORGREENSOFT)
+        url: https://somexlab.github.io/project/22-12-01-forgreensoft/
+        funder: European Union, Horizon Europe (Widening, Twinning)
+        years: 2022-2025
+        role: Principal investigator of the University of Vienna part; coordinator FORTH, Greece
+        amount: 211125
+        amount_note: University of Vienna part
+        place: vienna
+      - title: The non-equilibrium physics of colloidal sedimentation
+        url: https://somexlab.github.io/project/24-04-09-sedimentation/
+        funder: Austrian Science Fund (FWF), Lise Meitner programme
+        years: 2022-2024
+        role: Co-applicant and host of the Lise Meitner fellow, Enrico Lattuada
+        amount: 177980
+        amount_note: the fellow's grant
+        place: vienna
+      - title: Non-equilibrium hydrodynamic Casimir-like forces in colloidal suspensions
+        funder: Erwin Schrödinger Institute, University of Vienna, Research in Teams
+        years: "2023"
+        role: Applicant, with A. Callegari, N. Palmero, G. Pesce and G. Volpe
+        amount: 20400
+        place: vienna
+
+  - id: earlier
+    title: Earlier projects
+    intro: In Milan, before I moved to Vienna in 2021.
+    items:
+      - title: Non-Equilibrium Phenomena in Soft Matter and Complex Fluids (NESTEX)
+        funder: European Space Agency (ESA) with industrial co-funding, in a joint call with the China Manned Space Agency
+        years: 2020-2021
+        role: Coordinator of the University of Milan part
+        amount: 105000
+        place: milan
+      - title: "TechNES: technologies for non-equilibrium systems"
+        funder: European Space Agency (ESA), with an industrial partner
+        years: 2018-2021
+        role: Leader of one of the two University of Milan units
+        amount: 220000
+        amount_note: University of Milan
+        place: milan
+      - title: Light for Life (L4L)
+        funder: Fondazione Cariplo and Regione Lombardia
+        years: 2016-2020
+        role: Principal investigator
+        amount: 78400
+        place: milan
+      - title: "Anisotropies and non-equilibrium in soft matter: routes to the self-assembly of advanced materials (ANISOFT)"
+        funder: Italian Ministry of University and Research, FIRB Futuro in Ricerca
+        years: 2013-2016
+        role: Principal investigator of the Milan unit; national coordinator E. Zaccarelli (CNR, Rome)
+        amount: 288000
+        amount_note: Milan unit
+        place: milan
+      - title: "GRADFLEX: gradient-driven fluctuation experiment, flown on the FOTON-M3 capsule in 2007"
+        funder: European Space Agency (ESA)
+        years: 2003-2007
+        role: Work-package manager for the flight instrument
+        amount: 484000
+        amount_note: the two contracts for the flight instrument
+        place: milan
+
+  - id: member
+    title: Earlier projects as a team member
+    items:
+      - title: All-optical fingerprinting of metastatic potential
+        funder: Italian Association for Cancer Research (AIRC), My First AIRC Grant
+        years: 2019-2024
+        role: Team member; principal investigator F. Giavazzi
+      - title: "Building with DNA bricks: a combined experimental, numerical and theoretical study"
+        funder: Italian Ministry of University and Research, PRIN
+        years: 2011-2015
+        role: Team member; national coordinator F. Sciortino (Sapienza University of Rome)
+      - title: Materials with passive optical memory realised by incorporating liquid crystals in three-dimensional microstructures
+        funder: Fondazione Cariplo
+        years: 2009-2012
+        role: Team member; coordinator T. Bellini (University of Milan)
+      - title: Soft matter models underpinning biological physics
+        funder: Royal Society (UK), International Joint Project
+        years: 2009-2011
+        role: Team member; coordinator P. Cicuta (University of Cambridge)
+      - title: Investigation on the nature of the Soret effect and its relevance in hydrodynamic instabilities
+        funder: Italian Ministry of University and Research, PRIN
+        years: 2001-2004
+        role: Team member; coordinator R. Piazza (Politecnico di Milano)
+
+  - id: fellowships
+    title: Fellowships and chairs
+    items:
+      - title: "Glassy materials: temporal and spatial heterogeneities close to dynamical arrest (GMTS)"
+        funder: European Commission, Marie Curie Intra-European Fellowship
+        years: 2006-2007
+        role: Fellow, hosted by F. Scheffold at the University of Fribourg
+        amount: 173264
+        place: fribourg
+      - title: Saint-Gobain Chair
+        funder: Saint-Gobain and ESPCI Paris-PSL
+        years: "2025"
+        role: Visiting professor at ESPCI Paris
+
+teaching: >-
+  In Milan I also led the University of Milan teams in three European projects
+  on teaching and learning (Erasmus+). They are on the [Teaching page](site:teaching/).
+
+industry: >-
+  The group also carries out research contracts with industry.
