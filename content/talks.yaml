@@ -10,6 +10,11 @@ intro: >-
   Where I have presented our work, from my PhD years to today, newest first.
 
 talks:
+  - date: 2026-11-30
+    title: "Non-universality of jamming in cellular monolayers"
+    event: "Workshop New Frontiers in Nonequilibrium Statistical Physics of Glasses, Erwin Schrödinger Institute (ESI)"
+    place: "Vienna, Austria"
+    kind: invited
   - date: 2026-11-03
     title: "Is offering an AI tutor enough? What we learned from two semesters of AI tutors in our theory courses"
     event: "Discussion Meeting Teaching and Learning Physics in the Age of AI, Erwin Schrödinger Institute (ESI)"
