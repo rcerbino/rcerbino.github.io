@@ -68,11 +68,20 @@
 {% endif %}
 {% endmacro %}
 
-{# One grant in a list (content/funding.yaml): title, linked when there is a url,
+{# A link to a page with a moving picture, shown as a still with a play mark (Research page). #}
+{% macro watch_card(w, root) %}
+<a class="watch" href="{{ root }}{{ link(w.href) }}">
+  <span class="watch-pic"><img src="{{ root }}{{ w.img }}" alt="" loading="lazy" width="800" height="450"><span class="watch-play" aria-hidden="true"></span></span>
+  <span class="watch-text"><span class="watch-title">{{ w.label }}</span>{% if w.meta %}<span class="watch-meta">{{ w.meta }}</span>{% endif %}</span>
+</a>
+{% endmacro %}
+
+{# One grant in a list (content/funding.yaml): title, linked when there is a url (site:page/ for a page of this site),
    then funder, years, role and the amount with what it covers, and an optional note. #}
-{% macro grant_item(g) %}
+{% macro grant_item(g, root='') %}
+{% set u = g.url %}{% if u and u.startswith('site:') %}{% set u = root ~ link(u[5:].split('#')[0]) ~ ('#' ~ u.split('#')[1] if '#' in u else '') %}{% endif %}
 <li>
-  <p class="grant-title">{% if g.url %}<a href="{{ g.url }}">{{ g.title }}</a>{% else %}{{ g.title }}{% endif %}</p>
+  <p class="grant-title">{% if u %}<a href="{{ u }}">{{ g.title }}</a>{% else %}{{ g.title }}{% endif %}</p>
   <p class="grant-meta">{{ g.funder }}, {{ g.years }}. {{ g.role }}{% if g.amount %}. EUR&nbsp;{{ (g.amount / 1000) | round | int }}k{% if g.amount_note %} ({{ g.amount_note }}){% endif %}{% endif %}.</p>
   {% if g.note %}<p class="grant-note">{{ g.note }}</p>{% endif %}
 </li>

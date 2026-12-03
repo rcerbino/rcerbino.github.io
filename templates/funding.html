@@ -31,7 +31,7 @@
   <h2>{{ grp.title }}</h2>
   {% if grp.intro %}<p>{{ grp.intro }}</p>{% endif %}
   <ul class="grants">
-  {% for g in grp['items'] %}{{ grant_item(g) }}{% endfor %}
+  {% for g in grp['items'] %}{{ grant_item(g, root) }}{% endfor %}
   </ul>
 </section>
 {% endfor %}

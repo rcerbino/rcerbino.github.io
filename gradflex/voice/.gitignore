@@ -1,0 +1,8 @@
+# voice model files and generated audio: not kept in the repository
+kokoro-v1.0.onnx
+voices-v1.0.bin
+lines/
+voiceover_raw.wav
+voiceover.mp3
+voiceover_ch.js
+__pycache__/

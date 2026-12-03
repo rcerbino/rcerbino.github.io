@@ -6,6 +6,11 @@ intro: >-
 # Group news is pulled automatically from the SoMeX website and does not need
 # to be repeated here.
 news:
+  - date: 2026-12
+    text: >-
+      New on this site: an animation that follows GRADFLEX, our first space
+      experiment, from launch to landing, with narration and captions.
+    url: https://rcerbino.github.io/gradflex/
   - date: 2026-11
     text: >-
       New on this site: DDM, hands on, a page that simulates Differential

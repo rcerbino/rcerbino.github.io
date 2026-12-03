@@ -78,6 +78,8 @@ hide:
 - tutorial for the growth and development of myxococcus
 - 'gradflex: a microgravity experiment for gradient driven fluctuations'
 patch:
+  10.1103/physrevlett.106.244502:
+    title: Thermal Fluctuations in a Layer of Liquid CS2 Subjected to Temperature Gradients with and without the Influence of Gravity
   10.15011/jasma.25.3.617:
     authors: A. Vailati, R. Cerbino, S. Mazzoni, C. J. Takacs, M. Giglio, D. S. Cannell
   10.48550/arxiv.cond-mat/0309093:

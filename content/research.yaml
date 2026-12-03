@@ -70,6 +70,11 @@ themes:
       Sedimenting Colloids experiment, planned for the International Space
       Station, which will look at how particles settle when the effective
       gravity can be tuned.
+    watch:
+      href: gradflex/
+      img: img/gradflex/poster.jpg
+      label: Watch GRADFLEX's journey, from launch to landing
+      meta: An animation with narration and captions, 2 min 43 s
     papers:
       - 10.1038/ncomms1290
       - 10.1038/s41526-022-00246-z

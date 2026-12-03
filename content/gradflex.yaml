@@ -1,0 +1,45 @@
+# The GRADFLEX page (/gradflex/): an animation of the experiment, from launch to
+# landing. Linked from the Research page (space theme), the Approach page (space
+# section), the Funding page (the GRADFLEX entry) and News; not in the main menu.
+#
+# The player is one self-contained file, static/gradflex/animation.html: the
+# drawings, the captions, the transcript with sources and the voice (an MP3
+# stored inside the file). How the voice was made, and how to redo it:
+# gradflex/README.md. No outside service is contacted.
+#
+# Site text rules apply: plain words, ASCII only, no working notes on the page.
+
+title: "GRADFLEX: from launch to landing"
+
+intro: >-
+  GRADFLEX, our first space experiment, flew on the Russian FOTON-M3 satellite
+  in September 2007 to find out how large the fluctuations in a thin liquid
+  layer grow when gravity is gone. This animation follows it from the launch to
+  the landing, the recovery and what it showed.
+
+player: gradflex/animation.html
+player_title: "GRADFLEX: from launch to landing (animation with narration and captions)"
+
+notes:
+  - >-
+    The drawings are schematic and not to scale, and the fluctuation patterns
+    are computer simulations with the expected statistics, not flight images.
+    The narration is a computer-generated voice. The captions follow it, and
+    the full transcript and the sources open under the player.
+  - >-
+    GRADFLEX was an experiment of the European Space Agency with NASA
+    participation. The science teams were at the University of Milan and
+    CNR-INFM in Italy and at the University of California, Santa Barbara.
+
+papers:
+  - 10.1038/ncomms1290
+  - 10.1103/physrevlett.106.244502
+  - 10.1038/srep14486
+  - 10.1007/s12217-016-9501-1
+  - 10.1364/ao.45.002155
+
+links:
+  - label: Fluctuations, on Earth and in space
+    href: research/#space
+  - label: Why I keep going back to space
+    href: approach/#space

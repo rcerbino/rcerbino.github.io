@@ -34,6 +34,9 @@ heads:
   News:
     src: img/lab/bioprinting.jpg
     caption: From our work on rheology for 3D bioprinting.
+  GRADFLEX:
+    src: img/gradflex/orbit-pattern.jpg
+    caption: Fluctuations in a liquid layer in orbit, as simulated for the animation.
   Contact:
     src: img/lab/entrance.jpg
     position: 50% 35%

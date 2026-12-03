@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% from "macros.html" import pub_ref, page_head, plate, grant_item %}
+{% from "macros.html" import pub_ref, page_head, plate, grant_item, watch_card %}
 {% block content %}
 {{ page_head("Research", research.intro, visuals.heads[page], root) }}
 
@@ -16,6 +16,7 @@
   <div class="theme-body">
     <div class="theme-text">
       <p>{{ t.text | linkify(root) }}</p>
+      {% if t.watch %}{{ watch_card(t.watch, root) }}{% endif %}
       {{ plate(visuals.themes[t.id], root) }}
     </div>
     {% if t.papers %}
@@ -51,7 +52,7 @@
   {% set cur = (funding.groups | selectattr('id', 'equalto', 'current') | first) %}
   <h3>{{ cur.title }}</h3>
   <ul class="grants">
-  {% for g in cur['items'] %}{{ grant_item(g) }}{% endfor %}
+  {% for g in cur['items'] %}{{ grant_item(g, root) }}{% endfor %}
   </ul>
   <p class="funding-more"><a href="{{ root }}{{ link('funding/') }}">All grants, fellowships and contracts, past and present</a></p>
 </section>

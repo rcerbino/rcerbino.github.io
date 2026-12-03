@@ -65,6 +65,8 @@ sections:
     links:
       - label: Fluctuations, on Earth and in space
         href: research/#space
+      - label: GRADFLEX, from launch to landing (animation)
+        href: gradflex/
 
   - id: communities
     title: Building communities

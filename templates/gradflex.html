@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% from "macros.html" import page_head, pub_ref %}
+{% block content %}
+{% set g = gradflex %}
+{{ page_head(g.title, g.intro, visuals.heads[page], root) }}
+
+{# The player is a self-contained page; it tells this page its height (postMessage). #}
+<section class="gx-embed" aria-label="Animation">
+  <iframe id="gradflex-anim" src="{{ root }}{{ g.player }}" title="{{ g.player_title }}" allow="autoplay; fullscreen" allowfullscreen></iframe>
+</section>
+
+<div class="gx-notes">
+  {% for p in g.notes %}<p>{{ p | linkify(root) }}</p>
+  {% endfor %}
+</div>
+
+{% if g.papers %}
+<section class="gx-papers">
+  <h2>Key papers</h2>
+  <ul class="pub-list compact">{% for d in g.papers %}{{ pub_ref(d) }}{% endfor %}</ul>
+</section>
+{% endif %}
+
+{% if g.links %}
+<p class="more gx-more">{% for l in g.links %}<a href="{{ root }}{{ link(l.href.split('#')[0]) }}{% if '#' in l.href %}#{{ l.href.split('#')[1] }}{% endif %}">{{ l.label }}</a>{% if not loop.last %}<span class="sep"></span>{% endif %}{% endfor %}</p>
+{% endif %}
+{% endblock %}
+
+{% block scripts %}
+<script>
+(function () {
+  var f = document.getElementById('gradflex-anim');
+  if (!f) return;
+  f.style.height = Math.round(f.clientWidth * 9 / 16 + 190) + 'px';
+  window.addEventListener('message', function (e) {
+    if (e.source === f.contentWindow && e.data && e.data.gradflexHeight) f.style.height = e.data.gradflexHeight + 'px';
+  });
+})();
+</script>
+{% endblock %}

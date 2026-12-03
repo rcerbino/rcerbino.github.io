@@ -136,6 +136,7 @@ groups:
         amount_note: Milan unit
         place: milan
       - title: "GRADFLEX: gradient-driven fluctuation experiment, flown on the FOTON-M3 capsule in 2007"
+        url: site:gradflex/
         funder: European Space Agency (ESA)
         years: 2003-2007
         role: Work-package manager for the flight instrument
