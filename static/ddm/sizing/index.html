@@ -1896,6 +1896,7 @@ html { scroll-padding-top: 3.5rem; }   /* set from the height of the strip by th
     const mode = cfg.mode;
     need(mode === "brightfield" || mode === "fluorescence" || mode === "spinning" || mode === "scanning", "unknown imaging mode " + mode);
     const confocal = mode === "spinning" || mode === "scanning", trans = mode === "brightfield";
+    if (Number.isInteger(cfg.seed) && cfg.seed > 4294967295) cfg.seed = cfg.seed % 4294967296;   // a seed derived from another (seed x 1000 + k) wraps round
     num(cfg, "seed", 0, 4294967295);
     const mag = num(cfg.objective, "mag", 1, 150), na = num(cfg.objective, "na", 0.02, 1.5);
     // immersion index (optional): with a liquid of another index, focusing hf into the cell adds spherical aberration
@@ -2936,9 +2937,8 @@ html { scroll-padding-top: 3.5rem; }   /* set from the height of the strip by th
 <script id="engine-src">
 /* DDM engine for the cerbino.eu DDM page.
  *
- * Two parts, kept separate on purpose:
- *   1. simulate(): a bright-field microscope movie of Brownian particles.
- *   2. analyse():  Differential Dynamic Microscopy on any movie, following the
+ * analyse(): Differential Dynamic Microscopy on any movie (the simulated movies come
+ * from movie.js, with optics.js for the image formation), following the
  *      steps of fastDDM (Lattuada et al., J. Chem. Phys. 163, 161501 (2025);
  *      github.com/somexlab/fastddm), so the page teaches the same procedure:
  *        - image structure function d(q, dt) = < |F(q, t+dt) - F(q, t)|^2 >_t
@@ -2967,25 +2967,9 @@ html { scroll-padding-top: 3.5rem; }   /* set from the height of the strip by th
   // ---- physical constants and fixed instrument settings -------------------
   const BOLTZMANN_J_PER_K = 1.380649e-23;      // exact (SI 2019)
   const ZERO_C_IN_K = 273.15;
-  const CAMERA_PIXEL_UM = 6.5;                  // sCMOS pixel (as in the fastDDM tutorials)
-  const WAVELENGTH_UM = 0.55;                   // green illumination
 
   function fail(msg) { throw new Error("DDM: " + msg); }
   function need(cond, msg) { if (!cond) fail(msg); }
-  function needNum(obj, key, lo, hi) {
-    const v = obj[key];
-    need(typeof v === "number" && Number.isFinite(v), "missing or invalid setting '" + key + "'");
-    need(v >= lo && v <= hi, "setting '" + key + "' = " + v + " is outside [" + lo + ", " + hi + "]");
-    return v;
-  }
-
-  // Water viscosity, Vogel equation: eta = A * 10^(B / (T - C)),
-  // A = 2.414e-5 Pa s, B = 247.8 K, C = 140 K (accurate to about 2.5 %, 0-100 C).
-  function waterViscosity_Pa_s(T_C) {
-    need(T_C > -1 && T_C < 101, "water temperature out of range: " + T_C);
-    const T_K = T_C + ZERO_C_IN_K;
-    return 2.414e-5 * Math.pow(10, 247.8 / (T_K - 140));
-  }
 
   // Stokes-Einstein: D = k T / (3 pi eta d)
   function diffusion_um2_s(diameter_um, T_C, viscosity_Pa_s) {
@@ -2998,7 +2982,7 @@ html { scroll-padding-top: 3.5rem; }   /* set from the height of the strip by th
     return BOLTZMANN_J_PER_K * (T_C + ZERO_C_IN_K) / (3 * Math.PI * viscosity_Pa_s * D_m2_s) * 1e6;
   }
 
-  // ---- random numbers (seeded, reproducible) ------------------------------
+  // ---- random numbers (seeded, reproducible; used by the checks in test-*.js) ---
   function makeRng(seed) {
     need(Number.isInteger(seed), "seed must be an integer");
     let a = seed >>> 0;
@@ -3019,14 +3003,6 @@ html { scroll-padding-top: 3.5rem; }   /* set from the height of the strip by th
       return r * Math.cos(2 * Math.PI * v);
     };
     return { uniform: uniform, gauss: gauss };
-  }
-
-  // erf, Abramowitz and Stegun 7.1.26 (absolute error below 1.5e-7)
-  function erf(x) {
-    const s = x < 0 ? -1 : 1; x = Math.abs(x);
-    const t = 1 / (1 + 0.3275911 * x);
-    const y = 1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-x * x);
-    return s * y;
   }
 
   // ---- FFT (radix 2, in place) ---------------------------------------------
@@ -3079,139 +3055,6 @@ html { scroll-padding-top: 3.5rem; }   /* set from the height of the strip by th
   }
   function makeWork(n) {
     return { re: new Float64Array(n * n), im: new Float64Array(n * n), cr: new Float64Array(n), ci: new Float64Array(n) };
-  }
-
-  // ---- 1. simulation --------------------------------------------------------
-  /* cfg (every field required, no defaults):
-   *   seed, n_px, n_frames, frame_rate_hz, magnification, na,
-   *   diameter_um, size_spread (relative standard deviation, 0 = identical),
-   *   n_particles, T_C, viscosity_factor (solvent viscosity / water viscosity),
-   *   noise_frac (camera noise, standard deviation / background),
-   *   exposure_frac (exposure time / frame interval, 0 to 1),
-   *   drift_um_s (uniform drift along x)
-   */
-  const SUBSTEPS = 4;                 // time sub-steps per frame (for exposure blur)
-  const CONTRAST_GAIN = 2.0;          // spot weight scale (dimensionless, sets visibility)
-  const CONTRAST_SAT_UM = 0.5;        // size where bright-field contrast stops growing as d^3
-
-  function checkSimConfig(c) {
-    needNum(c, "seed", 0, 4294967295);
-    const n = needNum(c, "n_px", 32, 512); makeFftTables(n);
-    needNum(c, "n_frames", 16, 2048);
-    needNum(c, "frame_rate_hz", 0.1, 10000);
-    needNum(c, "magnification", 1, 200);
-    needNum(c, "na", 0.05, 1.5);
-    needNum(c, "diameter_um", 0.005, 20);
-    needNum(c, "size_spread", 0, 0.6);
-    needNum(c, "n_particles", 1, 20000);
-    needNum(c, "T_C", 0, 100);
-    needNum(c, "viscosity_factor", 0.1, 2000);
-    needNum(c, "noise_frac", 0, 1);
-    needNum(c, "exposure_frac", 0, 1);
-    needNum(c, "drift_um_s", 0, 1000);
-    need(c.n_px * c.n_px * c.n_frames <= (1 << 23), "movie too large for the browser (pixels x frames above 8.4 million)");
-  }
-
-  function* simulate(cfg) {
-    checkSimConfig(cfg);
-    const n = cfg.n_px, T = cfg.n_frames;
-    const pixel_um = CAMERA_PIXEL_UM / cfg.magnification;
-    const L_um = n * pixel_um;
-    const dt_s = 1 / cfg.frame_rate_hz;
-    const sub_dt_s = dt_s / SUBSTEPS;
-    const exposedSubsteps = Math.max(1, Math.round(cfg.exposure_frac * SUBSTEPS));
-    const eta_Pa_s = waterViscosity_Pa_s(cfg.T_C) * cfg.viscosity_factor;
-    const psfSigma_um = 0.21 * WAVELENGTH_UM / cfg.na;   // Gaussian approximation of the Airy spot
-    const rng = makeRng(cfg.seed);
-
-    // particles: lognormal sizes with the requested mean and relative spread
-    const N = cfg.n_particles;
-    const x = new Float64Array(N), y = new Float64Array(N), d_um = new Float64Array(N);
-    const step_um = new Float64Array(N), w = new Float64Array(N), sig_px = new Float64Array(N);
-    const s2 = Math.log(1 + cfg.size_spread * cfg.size_spread);
-    for (let i = 0; i < N; i++) {
-      x[i] = rng.uniform() * L_um; y[i] = rng.uniform() * L_um;
-      d_um[i] = cfg.size_spread > 0 ? cfg.diameter_um * Math.exp(Math.sqrt(s2) * rng.gauss() - s2 / 2) : cfg.diameter_um;
-      const D = diffusion_um2_s(d_um[i], cfg.T_C, eta_Pa_s);
-      step_um[i] = Math.sqrt(2 * D * sub_dt_s);
-      const d3 = Math.pow(d_um[i], 3);
-      w[i] = CONTRAST_GAIN * d3 / (d3 + Math.pow(CONTRAST_SAT_UM, 3));    // dark spot weight
-      // spot width: optical blur and particle size combined
-      sig_px[i] = Math.sqrt(psfSigma_um * psfSigma_um + Math.pow(d_um[i] / 4, 2)) / pixel_um;
-    }
-
-    const frames = new Float32Array(n * n * T);     // intensity, background = 1
-    const fft = new Float32Array(2 * n * n * T);    // 2D FFT of every frame
-    const img = new Float64Array(n * n);
-    const tb = makeFftTables(n), work = makeWork(n);
-    const wx = new Float64Array(64), wy = new Float64Array(64);
-    const driftStep_um = cfg.drift_um_s * sub_dt_s;
-
-    for (let t = 0; t < T; t++) {
-      img.fill(0);
-      for (let s = 0; s < SUBSTEPS; s++) {
-        if (s < exposedSubsteps) {
-          for (let i = 0; i < N; i++) {
-            const sg = sig_px[i], R = Math.min(30, Math.ceil(3 * sg + 0.5));
-            const px = x[i] / pixel_um - 0.5, py = y[i] / pixel_um - 0.5;  // pixel centres at integer + 0.5
-            const cx = Math.round(px), cy = Math.round(py);
-            const k = 1 / (Math.SQRT2 * sg);
-            // pixel-integrated Gaussian: erf evaluated once per pixel edge
-            let ex0 = erf((cx - R - 0.5 - px) * k), ey0 = erf((cy - R - 0.5 - py) * k);
-            for (let j = -R; j <= R; j++) {
-              const ex1 = erf((cx + j + 0.5 - px) * k), ey1 = erf((cy + j + 0.5 - py) * k);
-              wx[j + R] = 0.5 * (ex1 - ex0); wy[j + R] = 0.5 * (ey1 - ey0);
-              ex0 = ex1; ey0 = ey1;
-            }
-            const amp = w[i] / exposedSubsteps;
-            for (let jy = -R; jy <= R; jy++) {
-              const row = ((cy + jy) % n + n) % n;
-              const wyv = amp * wy[jy + R];
-              for (let jx = -R; jx <= R; jx++) {
-                const col = ((cx + jx) % n + n) % n;
-                img[row * n + col] += wyv * wx[jx + R];
-              }
-            }
-          }
-        }
-        for (let i = 0; i < N; i++) {      // Brownian step (+ drift), periodic box
-          x[i] += step_um[i] * rng.gauss() + driftStep_um;
-          y[i] += step_um[i] * rng.gauss();
-          x[i] -= L_um * Math.floor(x[i] / L_um);
-          y[i] -= L_um * Math.floor(y[i] / L_um);
-        }
-      }
-      const off = t * n * n;
-      for (let p = 0; p < n * n; p++) {
-        const v = 1 - img[p] + cfg.noise_frac * rng.gauss();
-        frames[off + p] = v;
-        img[p] = v;
-      }
-      fft2dReal(img, n, tb, fft, 2 * off, work);
-      if ((t & 7) === 7) yield { stage: "Recording the movie", frac: (t + 1) / T };
-    }
-
-    // values the analysis must recover (kept apart from the movie)
-    let sw2 = 0, sw2D = 0, sd = 0;
-    for (let i = 0; i < N; i++) {
-      const D = diffusion_um2_s(d_um[i], cfg.T_C, eta_Pa_s);
-      sw2 += w[i] * w[i]; sw2D += w[i] * w[i] * D; sd += d_um[i];
-    }
-    const D_seen = sw2D / sw2;   // contrast-weighted mean (what DDM measures for a mixture)
-    return {
-      n: n, T: T, frames: frames, fft: fft,
-      pixel_um: pixel_um, L_um: L_um, frame_rate_hz: cfg.frame_rate_hz,
-      na: cfg.na, wavelength_um: WAVELENGTH_UM,
-      T_C: cfg.T_C, viscosity_Pa_s: eta_Pa_s,
-      truth: {
-        diameter_um: cfg.diameter_um,
-        mean_diameter_um: sd / N,
-        D_um2_s: diffusion_um2_s(cfg.diameter_um, cfg.T_C, eta_Pa_s),
-        D_seen_um2_s: D_seen,
-        diameter_seen_um: diameterFromD_um(D_seen, cfg.T_C, eta_Pa_s),
-        drift_um_s: cfg.drift_um_s
-      }
-    };
   }
 
   // ---- 2. analysis ----------------------------------------------------------
@@ -3450,6 +3293,9 @@ html { scroll-padding-top: 3.5rem; }   /* set from the height of the strip by th
    * as in the paper (no q correction, no wider exclusion of the widest patterns). */
   const PUBLISHED_ONLY = { noise: "fit", depth: false, exposure: false, outliers: false, var_floor: false, window_fix: false };
   function* analyse(movie, opts) {
+    // the corrections below hold while this analysis runs; start clean, in case an earlier run was abandoned before its
+    // finally (a generator dropped half way on the page without a worker)
+    BFIX = null; DEPTH = null; EXPO = 0; WIN_DQ2 = 0; VAR_FLOOR = true;
     if (opts.published_only === true) opts = Object.assign({}, opts, PUBLISHED_ONLY);
     need(["simple", "stretched", "schulz", "two", "three"].indexOf(opts.fit_model) >= 0, "fit_model must be simple, stretched, schulz, two or three");
     const rotFit = opts.fit_model === "two" || opts.fit_model === "three";
@@ -3469,7 +3315,28 @@ html { scroll-padding-top: 3.5rem; }   /* set from the height of the strip by th
     // image is not linear in the particles, nor with two image channels)
     const info = movie.info, useDepth = opts.depth !== false && !S.sg && info && info.kernel && info.kernel_q && info.cell_z_um && !info.split;
     if (useDepth) { const cache = new Map(); DEPTH = function (q) { const k = q.toPrecision(6); if (!cache.has(k)) cache.set(k, depthC(info, q)); return cache.get(k); }; }
-    try { const r = yield* analyseFits(movie, opts, S, noiseB); r.depth_model = !!useDepth && r.used.some(function (f) { return !f.no_depth; }); return r; } finally { BFIX = null; DEPTH = null; EXPO = 0; WIN_DQ2 = 0; VAR_FLOOR = true; }
+    try {
+      const r = yield* analyseFits(movie, opts, S, noiseB); r.depth_model = !!useDepth && r.used.some(function (f) { return !f.no_depth; });
+      sampleCurves(r);
+      return r;
+    } finally { BFIX = null; DEPTH = null; EXPO = 0; WIN_DQ2 = 0; VAR_FLOOR = true; }
+  }
+  // the fitted model of every q on a fine grid of delays (the measured ones plus 120 log-spaced from 0.8 x the first to
+  // 1.25 x the last, the span of the chart), so that the page draws exactly what was fitted: depth of field, exposure,
+  // Schulz or two modes included. Done here because the model reads the corrections that hold only while analyse runs,
+  // and because a function cannot leave the worker.
+  function sampleCurves(r) {
+    const taus = r.taus_s, L = taus.length, t0 = taus[0] * 0.8, t1 = taus[L - 1] * 1.25, a = Array.from(taus);
+    for (let k = 0; k <= 120; k++) a.push(t0 * Math.pow(t1 / t0, k / 120));
+    a.sort(function (x, y) { return x - y; });
+    const ct = a.filter(function (x, k) { return k === 0 || x > a[k - 1] * (1 + 1e-9); });
+    r.curve_taus_s = ct;
+    r.fits.forEach(function (f) {
+      if (typeof f.model !== "function") return;
+      const c = new Float64Array(ct.length);
+      for (let i = 0; i < ct.length; i++) c[i] = f.model(ct[i]);
+      f.curve = c;
+    });
   }
   function* analyseFits(movie, opts, S, noiseB) {
     const rotFit = opts.fit_model === "two" || opts.fit_model === "three";
@@ -4190,18 +4057,17 @@ html { scroll-padding-top: 3.5rem; }   /* set from the height of the strip by th
   }
 
   const api = {
-    CAMERA_PIXEL_UM: CAMERA_PIXEL_UM, WAVELENGTH_UM: WAVELENGTH_UM,
-    waterViscosity_Pa_s: waterViscosity_Pa_s, diffusion_um2_s: diffusion_um2_s, diameterFromD_um: diameterFromD_um,
+    diffusion_um2_s: diffusion_um2_s, diameterFromD_um: diameterFromD_um,
     detectorNoiseB: detectorNoiseB,
     // the few numbers the page shows for the published method alone (analysed with opts.published_only)
     publishedSummary: function (r) { return { diameter_um: r.diameter_um, rel_err: r.diameter_rel_err, D_um2_s: r.D ? r.D.D_um2_s : null, n_used: r.used ? r.used.length : 0 }; },
-    simulate: simulate, analyse: analyse, structure: structure, structureMap: structureMap, lm: lm, solve: solve, invert: invert, logspaceLags: logspaceLags, pairBins: pairBins, runToEnd: runToEnd,
+    analyse: analyse, structure: structure, structureMap: structureMap, lm: lm, solve: solve, invert: invert, logspaceLags: logspaceLags, pairBins: pairBins, runToEnd: runToEnd,
     // compact result of one analysis for repeated measurements: D from the main fit and the cumulants, the q used and the truth
     repeatSummary: function (r, mv) {
       return { main_D: r.D ? r.D.D_um2_s : null, cum_D: r.cumulants && r.cumulants.D_um2_s ? r.cumulants.D_um2_s : null, cum_pi: r.cumulants && r.cumulants.pi !== null && r.cumulants.pi !== undefined ? r.cumulants.pi : null, sch_pi: r.cumulants && r.cumulants.schulz_shared ? r.cumulants.schulz_shared.pi : null,
         qs: r.used.map(function (f) { return f.q_per_um; }), truth: mv.truth };
     },
-    _test: { makeFftTables: makeFftTables, fft1d: fft1d, fitOne: fitOne, fitTwo: fitTwo, cumulants: cumulants, sharedSchulz: sharedSchulz, erf: erf, makeRng: makeRng, depthC: depthC, depthFade: depthFade }
+    _test: { makeFftTables: makeFftTables, fft1d: fft1d, fitOne: fitOne, fitTwo: fitTwo, cumulants: cumulants, sharedSchulz: sharedSchulz, makeRng: makeRng, depthC: depthC, depthFade: depthFade }
   };
   if (typeof module !== "undefined" && module.exports) module.exports = api; else root.DDM = api;
 })(this);
@@ -5001,19 +4867,19 @@ html { scroll-padding-top: 3.5rem; }   /* set from the height of the strip by th
   }
   function startRepeat() {
     if (!cache.res || (repeat && !repeat.done)) return;
-    const token = runToken, cfg = cache.cfg, opts = cache.opts, base = (cfg.seed || 1) * 1000;
+    const token = runToken, cfg = cache.cfg, opts = cache.opts, base = ((cfg.seed || 1) % 4294967) * 1000;   // five new seeds, inside the simulator's range
     const seeds = [1, 2, 3, 4, 5].map(function (k) { return base + k; });
-    repeat = { runs: [], done: false, token: token };
+    repeat = { runs: [], done: false, token: token }; inflight = "repeat";
     renderResult(); progress(0, "Repeating: movie 1 of 5");
     const got = function (sm) { if (token !== runToken || !repeat || repeat.token !== token) return; const r = repeatRun(sm); if (r) repeat.runs.push(r); renderResult(); };
-    const end = function () { if (token !== runToken || !repeat) return; repeat.done = true; $("bar").style.width = "100%"; $("status").textContent = "Done. Five repeated movies analysed."; idle(); renderResult(); };
+    const end = function () { if (token !== runToken || !repeat) return; repeat.done = true; inflight = null; $("bar").style.width = "100%"; $("status").textContent = "Done. Five repeated movies analysed."; idle(); renderResult(); };
     if (worker) {
       worker.onmessage = function (ev) {
         const m = ev.data; if (m.token !== runToken) return;
         if (m.type === "progress") progress(m.frac, "Repeating: " + m.stage.toLowerCase() + " (movie " + Math.min(5, 1 + Math.floor(m.frac * 5)) + " of 5)");
         else if (m.type === "repeat-run") got(m.run);
         else if (m.type === "repeat-done") end();
-        else if (m.type === "error") { repeat = null; showError(m.message); }
+        else if (m.type === "error") { repeat = null; inflight = null; showError(m.message); }
       };
       worker.postMessage({ type: "repeat", token: token, cfg: cfg, opts: opts, seeds: seeds });
     } else {
@@ -5029,7 +4895,7 @@ html { scroll-padding-top: 3.5rem; }   /* set from the height of the strip by th
   }
   function start(kind) {
     runStart = performance.now();
-    if (kind === "analyse" && inflight === "simulate") kind = "simulate";   // the worker's movie would not match the page's
+    if (kind === "analyse" && (inflight === "simulate" || inflight === "repeat")) kind = "simulate";   // the worker's movie would not match the page's, or it is busy with repeats
     const token = ++runToken;
     inflight = kind;
     $("error").hidden = true;
@@ -5051,7 +4917,7 @@ html { scroll-padding-top: 3.5rem; }   /* set from the height of the strip by th
   function drive(gen, token, a, b) {
     return new Promise(function (resolve) {
       function step() {
-        if (token !== runToken) { resolve(null); return; }
+        if (token !== runToken) { try { gen.return(); } catch (e) { /* already ended */ } resolve(null); return; }   // let the generator run its finally
         const t0 = performance.now(); let r;
         try { do { r = gen.next(); if (!r.done) progress(a + (b - a) * r.value.frac, r.value.stage); } while (!r.done && performance.now() - t0 < 30); }
         catch (e) { showError(e.message); resolve(null); return; }
@@ -5084,7 +4950,19 @@ html { scroll-padding-top: 3.5rem; }   /* set from the height of the strip by th
     frameIdx = 0; playT = 0;
     renderAll();
   }
+  // the fitted model of one q, computed by the analysis on a fine grid of delays and interpolated in log delay; the
+  // formula below only when a result carries no curve
   function modelAt(f, t) {
+    const ct = f.curve_taus_s || (cache.res && cache.res.curve_taus_s), c = f.curve;   // a fit kept for a comparison carries its own grid
+    if (ct && c && c.length === ct.length) {
+      const L = ct.length;
+      if (t <= ct[0]) return c[0];
+      if (t >= ct[L - 1]) return c[L - 1];
+      let lo = 0, hi = L - 1;
+      while (hi - lo > 1) { const m = (lo + hi) >> 1; if (ct[m] <= t) lo = m; else hi = m; }
+      const g = Math.log(t / ct[lo]) / Math.log(ct[hi] / ct[lo]);
+      return c[lo] + g * (c[hi] - c[lo]);
+    }
     if (f.two) return f.A * (1 - f.frac_slow * Math.exp(-f.gamma_hz * t) - (1 - f.frac_slow) * Math.exp(-f.gamma2_hz * t)) + f.B;
     return f.A * (1 - Math.exp(-Math.pow(f.gamma_hz * t, f.beta))) + f.B;
   }
@@ -5466,7 +5344,7 @@ html { scroll-padding-top: 3.5rem; }   /* set from the height of the strip by th
     const mid = pool[Math.floor(pool.length / 2)].q_per_um, sf = res.fits.find(function (f) { return f.bin === selBin(); });
     const order = pool.slice().sort(function (a, b) { return Math.abs(Math.log(a.q_per_um / mid)) - Math.abs(Math.log(b.q_per_um / mid)); });
     if (sf && sf.ok && sf.gamma_hz > 0) order.unshift(sf);
-    compare = { kind: kind, label: COMPARE_LABEL[kind](), res0: res, fits: order.map(function (f) { return Object.assign({}, f); }) };
+    compare = { kind: kind, label: COMPARE_LABEL[kind](), res0: res, fits: order.map(function (f) { return Object.assign({}, f, { curve_taus_s: res.curve_taus_s }); }) };
   }
   // the delay at which a curve has gone halfway, from its fitted model
   function halfRise(f) {
@@ -6169,10 +6047,32 @@ html { scroll-padding-top: 3.5rem; }   /* set from the height of the strip by th
     });
     return { level: LEVEL_RANK[parts[0]] ? parts[0] : null, set: set };
   }
+  // a shared link holds what the address says: keep a value only if the page offers it (lists checked in the order of the
+  // controls, so that a material is checked against the shape the same link sets), numbers inside their slider's range
+  function cleanSet(set) {
+    const out = Object.assign({}, set), saved = state;
+    state = Object.assign({}, BASE, set);
+    try {
+      CONTROLS.forEach(function (c) {
+        if (!c.key || !Object.prototype.hasOwnProperty.call(out, c.key)) return;
+        const v = out[c.key];
+        if (c.kind === "select") {
+          let opts = null;
+          try { opts = typeof c.options === "function" ? c.options() : c.options; } catch (e) { opts = null; }
+          if (Array.isArray(opts) && !opts.some(function (o) { return String(o[0]) === String(v); })) { delete out[c.key]; state[c.key] = BASE[c.key]; }
+        } else if ((c.kind === "lin" || c.kind === "log") && typeof v === "number" && typeof c.min === "number" && typeof c.max === "number") {
+          out[c.key] = Math.min(c.max, Math.max(c.min, v)); state[c.key] = out[c.key];
+        }
+      });
+    } finally { state = saved; }
+    if (out.seed !== undefined) { const s = Math.floor(Math.abs(Number(out.seed))); if (isFinite(s)) out.seed = s % 4294967296; else delete out.seed; }
+    return out;
+  }
   function applySetup(p) {
     if (!Object.keys(p.set).length) return false;
-    applyPreset(p.set);
-    if (p.set.seed !== undefined) state.seed = p.set.seed;   // applyPreset keeps the seed only for researchers
+    const set = cleanSet(p.set);
+    applyPreset(set);
+    if (set.seed !== undefined) state.seed = set.seed;   // applyPreset keeps the seed only for researchers
     return true;
   }
   $("btn-share").addEventListener("click", function () {
@@ -6215,6 +6115,20 @@ html { scroll-padding-top: 3.5rem; }   /* set from the height of the strip by th
       return { key: c.key, kind: c.kind, lvl: c.lvl, min: c.min, max: c.max, options: opts };
     }); },
     truth: function () { return cache && cache.movie ? cache.movie.truth : null; },
+    // how far the drawn curves sit from the data, relative to A (median over the q used): the drawn model, and the plain
+    // formula without the corrections
+    curveCheck: function () {
+      const res = cache && cache.res; if (!res) return null;
+      const med = function (a) { a = a.slice().sort(function (x, y) { return x - y; }); return a[Math.floor(a.length / 2)]; };
+      const drawn = [], plain = [];
+      res.used.forEach(function (f) {
+        let s1 = 0, s2 = 0;
+        res.taus_s.forEach(function (t, li) { const y = res.dq[li][f.bin], p = f.two ? NaN : f.A * (1 - Math.exp(-Math.pow(f.gamma_hz * t, f.beta))) + f.B;
+          s1 += Math.pow((modelAt(f, t) - y) / f.A, 2); s2 += Math.pow((p - y) / f.A, 2); });
+        drawn.push(Math.sqrt(s1 / res.taus_s.length)); plain.push(Math.sqrt(s2 / res.taus_s.length));
+      });
+      return { n: res.used.length, drawn: med(drawn), plain: med(plain), curves: res.used.filter(function (f) { return f.curve; }).length };
+    },
     cfg: function () { return cache && cache.cfg ? JSON.parse(JSON.stringify(cache.cfg)) : null; },
     result: function () { return cache && cache.res ? { D: cache.res.D ? cache.res.D.D_um2_s : null, d: cache.res.diameter_um, rot: cache.res.rot && cache.res.rot.D_r_s ? cache.res.rot.D_r_s : null, reasons: cache.res.fits.map(function (f) { return f.reason; }) } : null; }
   };

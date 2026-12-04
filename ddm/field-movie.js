@@ -60,6 +60,7 @@
    *      protein: { diameter_um (volume diameter, for the optics), n (refractive index), number_density_um3, S0, Dc_um2_s } */
   function* simulate(cfg) {
     need(cfg.mode === "brightfield", "proteins are simulated in bright field only");
+    if (Number.isInteger(cfg.seed) && cfg.seed > 4294967295) cfg.seed = cfg.seed % 4294967296;   // a seed derived from another (seed x 1000 + k) wraps round
     num(cfg, "seed", 0, 4294967295);
     const mag = num(cfg.objective, "mag", 1, 150), na = num(cfg.objective, "na", 0.02, 1.5);
     const det = cfg.detector; need(det && det.kind === "camera", "a camera is needed");

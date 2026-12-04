@@ -704,7 +704,7 @@
   function drive(gen, token, a, b, pre) {
     return new Promise(function (resolve) {
       function step() {
-        if (token !== runToken) { resolve(null); return; }
+        if (token !== runToken) { try { gen.return(); } catch (e) { /* already ended */ } resolve(null); return; }   // let the generator run its finally
         const t0 = performance.now(); let r;
         try { do { r = gen.next(); if (!r.done) progress(a + (b - a) * r.value.frac, (pre || "") + (pre ? r.value.stage.charAt(0).toLowerCase() + r.value.stage.slice(1) : r.value.stage)); } while (!r.done && performance.now() - t0 < 30); }
         catch (e) { showError(e.message); resolve(null); return; }
@@ -1595,10 +1595,32 @@
     });
     return { level: LEVEL_RANK[parts[0]] ? parts[0] : null, set: set };
   }
+  // a shared link holds what the address says: keep a value only if the page offers it (lists checked in the order of the
+  // controls, so that a material is checked against the shape the same link sets), numbers inside their slider's range
+  function cleanSet(set) {
+    const out = Object.assign({}, set), saved = state;
+    state = Object.assign({}, BASE, set);
+    try {
+      CONTROLS.forEach(function (c) {
+        if (!c.key || !Object.prototype.hasOwnProperty.call(out, c.key)) return;
+        const v = out[c.key];
+        if (c.kind === "select") {
+          let opts = null;
+          try { opts = typeof c.options === "function" ? c.options() : c.options; } catch (e) { opts = null; }
+          if (Array.isArray(opts) && !opts.some(function (o) { return String(o[0]) === String(v); })) { delete out[c.key]; state[c.key] = BASE[c.key]; }
+        } else if ((c.kind === "lin" || c.kind === "log") && typeof v === "number" && typeof c.min === "number" && typeof c.max === "number") {
+          out[c.key] = Math.min(c.max, Math.max(c.min, v)); state[c.key] = out[c.key];
+        }
+      });
+    } finally { state = saved; }
+    if (out.seed !== undefined) { const s = Math.floor(Math.abs(Number(out.seed))); if (isFinite(s)) out.seed = s % 4294967296; else delete out.seed; }
+    return out;
+  }
   function applySetup(p) {
     if (!Object.keys(p.set).length) return false;
-    applyPreset(p.set);
-    if (p.set.seed !== undefined) state.seed = p.set.seed;   // applyPreset keeps the seed only for researchers
+    const set = cleanSet(p.set);
+    applyPreset(set);
+    if (set.seed !== undefined) state.seed = set.seed;   // applyPreset keeps the seed only for researchers
     return true;
   }
   $("btn-share").addEventListener("click", function () {
