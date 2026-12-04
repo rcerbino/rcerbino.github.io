@@ -26,10 +26,38 @@ notes:
     are computer simulations with the expected statistics, not flight images.
     The narration is a computer-generated voice. The captions follow it, and
     the full transcript and the sources open under the player.
-  - >-
-    GRADFLEX was an experiment of the European Space Agency with NASA
-    participation. The science teams were at the University of Milan and
-    CNR-INFM in Italy and at the University of California, Santa Barbara.
+
+# The people: names as they appear in the GRADFLEX papers; roles kept to what is
+# public (papers, the Stefano Mazzoni page). Roberto checks this list.
+people_heading: The people
+people_intro: >-
+  GRADFLEX was an experiment of the European Space Agency, with NASA taking
+  part. Two science teams prepared it, one in Milan and one in Santa Barbara.
+people:
+  - label: Milan
+    text: >-
+      Marzio Giglio, who led the Italian team, Alberto Vailati, Stefano Mazzoni
+      and I, at the University of Milan and CNR-INFM. Stefano later followed
+      GRADFLEX from the European Space Agency. He died in 2025, and [a page on
+      this site remembers him](site:supervision/stefano-mazzoni/).
+  - label: Santa Barbara
+    text: >-
+      David Cannell, who led the American team, Christopher Takacs and Gennady
+      Nikolaenko, at the University of California.
+  - label: With them
+    text: William Meyer, of NASA's Glenn Research Center, and Anthony Smart.
+  - label: European Space Agency
+    text: Antonio Verga, Frank Molster and Barbara Hirtz.
+  - label: Industry
+    text: >-
+      Ralf Greger and Carlos Pereira, of HTS AG (later RUAG Aerospace), the
+      company that built the flight instrument.
+  - label: Later analysis
+    text: >-
+      Yifei Sun and Aleksandar Donev, at the Courant Institute of New York
+      University, and Fabrizio Croccolo, Cédric Giraudet and Henri Bataller, at
+      the University of Pau.
+people_note: Many others at the two agencies and in industry helped along the way.
 
 papers:
   - 10.1038/ncomms1290

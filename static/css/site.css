@@ -425,6 +425,11 @@ address { font-style: normal; }
 .gx-embed { margin: 1.4rem 0 1.2rem; }
 .gx-embed iframe { display: block; width: 100%; max-width: 1280px; height: 720px; border: 0; border-radius: 12px; background: #0b1020; }
 .gx-notes { max-width: var(--measure); font-size: 0.95rem; color: var(--muted); }
+.gx-people { max-width: 46rem; }
+.gx-people dl { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; margin: 0 0 1rem; }
+.gx-people dt { font-family: var(--sans); font-size: 0.9rem; font-weight: 600; color: var(--muted); padding-top: 0.6rem; }
+.gx-people dd { margin: 0; padding: 0.1rem 0 0.6rem; border-bottom: 1px solid var(--rule); }
+@media (min-width: 40rem) { .gx-people dl { grid-template-columns: 11rem minmax(0, 1fr); } .gx-people dt, .gx-people dd { padding: 0.55rem 0; border-bottom: 1px solid var(--rule); } .gx-people dt { padding-top: 0.75rem; } }
 .gx-papers { margin-top: 2rem; max-width: var(--measure); }
 .gx-more { display: flex; flex-wrap: wrap; gap: 0.3rem 1.4rem; }
 

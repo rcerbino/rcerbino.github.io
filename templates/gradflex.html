@@ -14,6 +14,18 @@
   {% endfor %}
 </div>
 
+{% if g.people %}
+<section class="gx-people">
+  <h2>{{ g.people_heading }}</h2>
+  <p>{{ g.people_intro | linkify(root) }}</p>
+  <dl>
+    {% for p in g.people %}<dt>{{ p.label }}</dt><dd>{{ p.text | linkify(root) }}</dd>
+    {% endfor %}
+  </dl>
+  {% if g.people_note %}<p>{{ g.people_note | linkify(root) }}</p>{% endif %}
+</section>
+{% endif %}
+
 {% if g.papers %}
 <section class="gx-papers">
   <h2>Key papers</h2>
