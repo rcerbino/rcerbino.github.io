@@ -778,19 +778,19 @@
   function repeatRun(sm) { return sm.v === null ? null : sm; }
   function startRepeat() {
     if (!cache.res || (repeat && !repeat.done)) return;
-    const token = runToken, cfg = cache.cfg, opts = cache.opts, base = (cfg.seed || 1) * 1000;
+    const token = runToken, cfg = cache.cfg, opts = cache.opts, base = ((cfg.seed || 1) % 4294967) * 1000;   // five new seeds, inside the simulator's range
     const seeds = [1, 2, 3, 4, 5].map(function (k) { return base + k; });
-    repeat = { runs: [], done: false, token: token };
+    repeat = { runs: [], done: false, token: token }; inflight = "repeat";
     renderResult(); progress(0, "Repeating: movie 1 of 5");
     const got = function (sm) { if (token !== runToken || !repeat || repeat.token !== token) return; const r = repeatRun(sm); if (r) repeat.runs.push(r); renderResult(); };
-    const end = function () { if (token !== runToken || !repeat) return; repeat.done = true; $("bar").style.width = "100%"; $("status").textContent = "Done. Five repeated movies analysed."; idle(); renderResult(); };
+    const end = function () { if (token !== runToken || !repeat) return; repeat.done = true; inflight = null; $("bar").style.width = "100%"; $("status").textContent = "Done. Five repeated movies analysed."; idle(); renderResult(); };
     if (worker) {
       worker.onmessage = function (ev) {
         const m = ev.data; if (m.token !== runToken) return;
         if (m.type === "progress") progress(m.frac, "Repeating: " + m.stage.toLowerCase() + " (movie " + Math.min(5, 1 + Math.floor(m.frac * 5)) + " of 5)");
         else if (m.type === "repeat-run") got(m.run);
         else if (m.type === "repeat-done") end();
-        else if (m.type === "error") { repeat = null; showError(m.message); }
+        else if (m.type === "error") { repeat = null; inflight = null; showError(m.message); }
       };
       worker.postMessage({ type: "repeat", token: token, cfg: cfg, opts: opts, seeds: seeds });
     } else {
@@ -806,7 +806,7 @@
   }
   function start(kind) {
     runStart = performance.now();
-    if (kind === "analyse" && inflight === "simulate") kind = "simulate";   // the worker's movie would not match the page's
+    if (kind === "analyse" && (inflight === "simulate" || inflight === "repeat")) kind = "simulate";   // the worker's movie would not match the page's, or it is busy with repeats
     const token = ++runToken;
     inflight = kind;
     $("error").hidden = true;
@@ -828,7 +828,7 @@
   function drive(gen, token, a, b) {
     return new Promise(function (resolve) {
       function step() {
-        if (token !== runToken) { resolve(null); return; }
+        if (token !== runToken) { try { gen.return(); } catch (e) { /* already ended */ } resolve(null); return; }   // let the generator run its finally
         const t0 = performance.now(); let r;
         try { do { r = gen.next(); if (!r.done) progress(a + (b - a) * r.value.frac, r.value.stage); } while (!r.done && performance.now() - t0 < 30); }
         catch (e) { showError(e.message); resolve(null); return; }
@@ -1871,10 +1871,32 @@
     });
     return { level: LEVEL_RANK[parts[0]] ? parts[0] : null, set: set };
   }
+  // a shared link holds what the address says: keep a value only if the page offers it (lists checked in the order of the
+  // controls, so that a material is checked against the shape the same link sets), numbers inside their slider's range
+  function cleanSet(set) {
+    const out = Object.assign({}, set), saved = state;
+    state = Object.assign({}, BASE, set);
+    try {
+      CONTROLS.forEach(function (c) {
+        if (!c.key || !Object.prototype.hasOwnProperty.call(out, c.key)) return;
+        const v = out[c.key];
+        if (c.kind === "select") {
+          let opts = null;
+          try { opts = typeof c.options === "function" ? c.options() : c.options; } catch (e) { opts = null; }
+          if (Array.isArray(opts) && !opts.some(function (o) { return String(o[0]) === String(v); })) { delete out[c.key]; state[c.key] = BASE[c.key]; }
+        } else if ((c.kind === "lin" || c.kind === "log") && typeof v === "number" && typeof c.min === "number" && typeof c.max === "number") {
+          out[c.key] = Math.min(c.max, Math.max(c.min, v)); state[c.key] = out[c.key];
+        }
+      });
+    } finally { state = saved; }
+    if (out.seed !== undefined) { const s = Math.floor(Math.abs(Number(out.seed))); if (isFinite(s)) out.seed = s % 4294967296; else delete out.seed; }
+    return out;
+  }
   function applySetup(p) {
     if (!Object.keys(p.set).length) return false;
-    applyPreset(p.set);
-    if (p.set.seed !== undefined) state.seed = p.set.seed;   // applyPreset keeps the seed only for researchers
+    const set = cleanSet(p.set);
+    applyPreset(set);
+    if (set.seed !== undefined) state.seed = set.seed;   // applyPreset keeps the seed only for researchers
     return true;
   }
   $("btn-share").addEventListener("click", function () {

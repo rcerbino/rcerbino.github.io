@@ -692,19 +692,19 @@
   }
   function startRepeat() {
     if (!cache.res || (repeat && !repeat.done)) return;
-    const token = runToken, cfg = cache.cfg, opts = cache.opts, base = (cfg.seed || 1) * 1000;
+    const token = runToken, cfg = cache.cfg, opts = cache.opts, base = ((cfg.seed || 1) % 4294967) * 1000;   // five new seeds, inside the simulator's range
     const seeds = [1, 2, 3, 4, 5].map(function (k) { return base + k; });
-    repeat = { runs: [], done: false, token: token };
+    repeat = { runs: [], done: false, token: token }; inflight = "repeat";
     renderResult(); progress(0, "Repeating: movie 1 of 5");
     const got = function (sm) { if (token !== runToken || !repeat || repeat.token !== token) return; const r = repeatRun(sm); if (r) repeat.runs.push(r); renderResult(); };
-    const end = function () { if (token !== runToken || !repeat) return; repeat.done = true; $("bar").style.width = "100%"; $("status").textContent = "Done. Five repeated movies analysed."; idle(); renderResult(); };
+    const end = function () { if (token !== runToken || !repeat) return; repeat.done = true; inflight = null; $("bar").style.width = "100%"; $("status").textContent = "Done. Five repeated movies analysed."; idle(); renderResult(); };
     if (worker) {
       worker.onmessage = function (ev) {
         const m = ev.data; if (m.token !== runToken) return;
         if (m.type === "progress") progress(m.frac, "Repeating: " + m.stage.toLowerCase() + " (movie " + Math.min(5, 1 + Math.floor(m.frac * 5)) + " of 5)");
         else if (m.type === "repeat-run") got(m.run);
         else if (m.type === "repeat-done") end();
-        else if (m.type === "error") { repeat = null; showError(m.message); }
+        else if (m.type === "error") { repeat = null; inflight = null; showError(m.message); }
       };
       worker.postMessage({ type: "repeat", token: token, cfg: cfg, opts: opts, seeds: seeds });
     } else {
@@ -720,7 +720,7 @@
   }
   function start(kind) {
     runStart = performance.now();
-    if (kind === "analyse" && inflight === "simulate") kind = "simulate";   // the worker's movie would not match the page's
+    if (kind === "analyse" && (inflight === "simulate" || inflight === "repeat")) kind = "simulate";   // the worker's movie would not match the page's, or it is busy with repeats
     const token = ++runToken;
     inflight = kind;
     $("error").hidden = true;
@@ -742,7 +742,7 @@
   function drive(gen, token, a, b) {
     return new Promise(function (resolve) {
       function step() {
-        if (token !== runToken) { resolve(null); return; }
+        if (token !== runToken) { try { gen.return(); } catch (e) { /* already ended */ } resolve(null); return; }   // let the generator run its finally
         const t0 = performance.now(); let r;
         try { do { r = gen.next(); if (!r.done) progress(a + (b - a) * r.value.frac, r.value.stage); } while (!r.done && performance.now() - t0 < 30); }
         catch (e) { showError(e.message); resolve(null); return; }
@@ -775,7 +775,19 @@
     frameIdx = 0; playT = 0;
     renderAll();
   }
+  // the fitted model of one q, computed by the analysis on a fine grid of delays and interpolated in log delay; the
+  // formula below only when a result carries no curve
   function modelAt(f, t) {
+    const ct = f.curve_taus_s || (cache.res && cache.res.curve_taus_s), c = f.curve;   // a fit kept for a comparison carries its own grid
+    if (ct && c && c.length === ct.length) {
+      const L = ct.length;
+      if (t <= ct[0]) return c[0];
+      if (t >= ct[L - 1]) return c[L - 1];
+      let lo = 0, hi = L - 1;
+      while (hi - lo > 1) { const m = (lo + hi) >> 1; if (ct[m] <= t) lo = m; else hi = m; }
+      const g = Math.log(t / ct[lo]) / Math.log(ct[hi] / ct[lo]);
+      return c[lo] + g * (c[hi] - c[lo]);
+    }
     if (f.two) return f.A * (1 - f.frac_slow * Math.exp(-f.gamma_hz * t) - (1 - f.frac_slow) * Math.exp(-f.gamma2_hz * t)) + f.B;
     return f.A * (1 - Math.exp(-Math.pow(f.gamma_hz * t, f.beta))) + f.B;
   }
@@ -1157,7 +1169,7 @@
     const mid = pool[Math.floor(pool.length / 2)].q_per_um, sf = res.fits.find(function (f) { return f.bin === selBin(); });
     const order = pool.slice().sort(function (a, b) { return Math.abs(Math.log(a.q_per_um / mid)) - Math.abs(Math.log(b.q_per_um / mid)); });
     if (sf && sf.ok && sf.gamma_hz > 0) order.unshift(sf);
-    compare = { kind: kind, label: COMPARE_LABEL[kind](), res0: res, fits: order.map(function (f) { return Object.assign({}, f); }) };
+    compare = { kind: kind, label: COMPARE_LABEL[kind](), res0: res, fits: order.map(function (f) { return Object.assign({}, f, { curve_taus_s: res.curve_taus_s }); }) };
   }
   // the delay at which a curve has gone halfway, from its fitted model
   function halfRise(f) {
@@ -1860,10 +1872,32 @@
     });
     return { level: LEVEL_RANK[parts[0]] ? parts[0] : null, set: set };
   }
+  // a shared link holds what the address says: keep a value only if the page offers it (lists checked in the order of the
+  // controls, so that a material is checked against the shape the same link sets), numbers inside their slider's range
+  function cleanSet(set) {
+    const out = Object.assign({}, set), saved = state;
+    state = Object.assign({}, BASE, set);
+    try {
+      CONTROLS.forEach(function (c) {
+        if (!c.key || !Object.prototype.hasOwnProperty.call(out, c.key)) return;
+        const v = out[c.key];
+        if (c.kind === "select") {
+          let opts = null;
+          try { opts = typeof c.options === "function" ? c.options() : c.options; } catch (e) { opts = null; }
+          if (Array.isArray(opts) && !opts.some(function (o) { return String(o[0]) === String(v); })) { delete out[c.key]; state[c.key] = BASE[c.key]; }
+        } else if ((c.kind === "lin" || c.kind === "log") && typeof v === "number" && typeof c.min === "number" && typeof c.max === "number") {
+          out[c.key] = Math.min(c.max, Math.max(c.min, v)); state[c.key] = out[c.key];
+        }
+      });
+    } finally { state = saved; }
+    if (out.seed !== undefined) { const s = Math.floor(Math.abs(Number(out.seed))); if (isFinite(s)) out.seed = s % 4294967296; else delete out.seed; }
+    return out;
+  }
   function applySetup(p) {
     if (!Object.keys(p.set).length) return false;
-    applyPreset(p.set);
-    if (p.set.seed !== undefined) state.seed = p.set.seed;   // applyPreset keeps the seed only for researchers
+    const set = cleanSet(p.set);
+    applyPreset(set);
+    if (set.seed !== undefined) state.seed = set.seed;   // applyPreset keeps the seed only for researchers
     return true;
   }
   $("btn-share").addEventListener("click", function () {
@@ -1906,6 +1940,20 @@
       return { key: c.key, kind: c.kind, lvl: c.lvl, min: c.min, max: c.max, options: opts };
     }); },
     truth: function () { return cache && cache.movie ? cache.movie.truth : null; },
+    // how far the drawn curves sit from the data, relative to A (median over the q used): the drawn model, and the plain
+    // formula without the corrections
+    curveCheck: function () {
+      const res = cache && cache.res; if (!res) return null;
+      const med = function (a) { a = a.slice().sort(function (x, y) { return x - y; }); return a[Math.floor(a.length / 2)]; };
+      const drawn = [], plain = [];
+      res.used.forEach(function (f) {
+        let s1 = 0, s2 = 0;
+        res.taus_s.forEach(function (t, li) { const y = res.dq[li][f.bin], p = f.two ? NaN : f.A * (1 - Math.exp(-Math.pow(f.gamma_hz * t, f.beta))) + f.B;
+          s1 += Math.pow((modelAt(f, t) - y) / f.A, 2); s2 += Math.pow((p - y) / f.A, 2); });
+        drawn.push(Math.sqrt(s1 / res.taus_s.length)); plain.push(Math.sqrt(s2 / res.taus_s.length));
+      });
+      return { n: res.used.length, drawn: med(drawn), plain: med(plain), curves: res.used.filter(function (f) { return f.curve; }).length };
+    },
     cfg: function () { return cache && cache.cfg ? JSON.parse(JSON.stringify(cache.cfg)) : null; },
     result: function () { return cache && cache.res ? { D: cache.res.D ? cache.res.D.D_um2_s : null, d: cache.res.diameter_um, rot: cache.res.rot && cache.res.rot.D_r_s ? cache.res.rot.D_r_s : null, reasons: cache.res.fits.map(function (f) { return f.reason; }) } : null; }
   };

@@ -21,11 +21,10 @@ function check(name, cond, info) { console.log((cond ? "ok   " : "FAIL ") + name
 
 // 2. physical constants
 {
-  const eta = DDM.waterViscosity_Pa_s(20);
-  check("water viscosity at 20 C near 1.002 mPa s", Math.abs(eta - 1.002e-3) / 1.002e-3 < 0.01, (eta * 1e3).toFixed(4) + " mPa s");
-  const D = DDM.diffusion_um2_s(1.0, 25, DDM.waterViscosity_Pa_s(25));
+  const eta25 = 0.890e-3;   // water at 25 C (Pa s)
+  const D = DDM.diffusion_um2_s(1.0, 25, eta25);
   check("1 um sphere in water at 25 C: D near 0.49 um^2/s", Math.abs(D - 0.49) < 0.01, D.toFixed(4));
-  check("Stokes-Einstein round trip", Math.abs(DDM.diameterFromD_um(D, 25, DDM.waterViscosity_Pa_s(25)) - 1) < 1e-12);
+  check("Stokes-Einstein round trip", Math.abs(DDM.diameterFromD_um(D, 25, eta25) - 1) < 1e-12);
 }
 
 // 3. fit recovers Gamma from an exact curve

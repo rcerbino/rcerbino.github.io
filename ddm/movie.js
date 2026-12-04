@@ -166,6 +166,7 @@
     const mode = cfg.mode;
     need(mode === "brightfield" || mode === "fluorescence" || mode === "spinning" || mode === "scanning", "unknown imaging mode " + mode);
     const confocal = mode === "spinning" || mode === "scanning", trans = mode === "brightfield";
+    if (Number.isInteger(cfg.seed) && cfg.seed > 4294967295) cfg.seed = cfg.seed % 4294967296;   // a seed derived from another (seed x 1000 + k) wraps round
     num(cfg, "seed", 0, 4294967295);
     const mag = num(cfg.objective, "mag", 1, 150), na = num(cfg.objective, "na", 0.02, 1.5);
     // immersion index (optional): with a liquid of another index, focusing hf into the cell adds spherical aberration

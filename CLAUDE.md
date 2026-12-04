@@ -233,6 +233,10 @@ visitor's browser (nothing is uploaded, no outside service is contacted). Source
 - "Sizing particles" /ddm/sizing/ (`static/ddm/sizing/index.html`): `page.src.html` with the styles and text,
   `app.js` the page logic, `optics.js` image formation, `movie.js` the simulated movie, `ddm-engine.js` the
   analysis, `worker.js`, `data/` Nikon objectives.
+  The engine samples each fitted model on a fine grid of delays while the analysis runs (`curve_taus_s`, `f.curve`:
+  depth of field, exposure, Schulz and two modes included) and the page draws those curves (`modelAt`); `DDM_PAGE.curveCheck()`
+  gives how far drawn curves and the plain formula sit from the data. The old Gaussian-spot simulator and the Vogel
+  viscosity were removed from the engine (movies come from `movie.js`).
 - "Swimming cells" /ddm/swimmers/ (`static/ddm/swimmers/index.html`): `swim.src.html`, `app-swim.js`,
   `active-engine.js` and `worker-swim.js`; it shares the optics, movie and engine files.
 - "Drifting particles" /ddm/drift/ (`static/ddm/drift/index.html`): `drift.src.html`, `app-drift.js`,
@@ -325,6 +329,11 @@ power map's label where the signal is strongest and where the camera noise takes
 pixel size and frame rate in `cal-px` and `cal-fps` spans, filled in from the run. `build.py` writes the revision (git commit)
 into a meta tag and the footer of every page and versions the style sheet of the DDM pages.
 
+Shared links (`cleanSet` in every app): a value from the address is kept only if its list offers it (checked in the order
+of the controls), numbers are held inside their slider's range, and the seed wraps into 0 to 2^32 - 1. Derived seeds (repeats:
+seed x 1000 + k) also wrap in `movie.js` and `field-movie.js`. A run abandoned on the page without a worker is closed
+(`gen.return()`), and the engine resets its per-run corrections at the start of each analysis. A new analysis started during
+"Repeat 5 times" stops the repeats (the movie is simulated again from the same settings).
 Shared links: the address of an application page holds the level and every setting that differs from `BASE`
 (`#student/diameter_um=0.5&mode=fluorescence`, objectives by name); a new setting must live in `BASE` to be
 shareable. "Download the movie" writes the analysed frames as a 32-bit TIFF (`tiff.js`, used by all application pages).
