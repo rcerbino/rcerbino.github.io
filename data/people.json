@@ -143,6 +143,17 @@
   "url": "https://somexlab.github.io/author/remi-pinchede/"
  },
  {
+  "slug": "carlo-marietti",
+  "name": "Carlo Marietti",
+  "group": "visitors",
+  "current": true,
+  "role": "MSc Student",
+  "period": "Nov 2026 - Dec 2026",
+  "institution": "University of Milan (Italy)",
+  "graduated": "",
+  "url": "https://somexlab.github.io/author/carlo-marietti/"
+ },
+ {
   "slug": "enrico-lattuada",
   "name": "Enrico Lattuada",
   "group": "postdocs",
@@ -284,17 +295,6 @@
   "institution": "Yachay Tech University (Ecuador)",
   "graduated": "",
   "url": "https://somexlab.github.io/author/alejandro-cobo/"
- },
- {
-  "slug": "carlo-marietti",
-  "name": "Carlo Marietti",
-  "group": "visitors",
-  "current": false,
-  "role": "MSc Student",
-  "period": "Feb 2026 - Aug 2026",
-  "institution": "University of Milan (Italy)",
-  "graduated": "",
-  "url": "https://somexlab.github.io/author/carlo-marietti/"
  },
  {
   "slug": "nora-kohlmayer",

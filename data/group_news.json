@@ -1,5 +1,12 @@
 [
  {
+  "title": "Showcasing research at VSMD and ÖGR",
+  "date": "2026-11-27",
+  "url": "https://somexlab.github.io/post/2026/26-11-27-vsmd_oegr/",
+  "summary": "The end of the year has been an eventful one for SoMeX, with several group members presenting their latest research and engaging with the wider Soft Matter community at major scientific meetings. Sakshi , Barnali and...",
+  "image": ""
+ },
+ {
   "title": "Congratulations on the aws Proof of Concept Grant!",
   "date": "2026-11-11",
   "url": "https://somexlab.github.io/post/2026/26-11-11-maxime_aws_grant/",
@@ -14,7 +21,7 @@
   "image": "https://somexlab.github.io/post/2026/26-10-01-vincenzo_welcome/featured_hub99212397a1cd37690dd609624390539_5000231_50639bc5924c7820ae63d611a8772042.webp"
  },
  {
-  "title": "Now hiring! - 1 PhD",
+  "title": "Now hiring! - 1 PhD (closed)",
   "date": "2026-09-25",
   "url": "https://somexlab.github.io/post/2026/26-09-25-job-ad/",
   "summary": "PhD student (University Assistant prae-doc, 4 years) About the project: The successful candidate will develop an original doctoral project at the interface of soft matter physics, biophysics and methodological...",
@@ -74,13 +81,6 @@
   "date": "2026-05-26",
   "url": "https://somexlab.github.io/post/2026/26-05-26-jor_most_downloaded/",
   "summary": "We are excited to share that our publication, “ShearView: A Compact Stress- and Strain-Controlled Linear Rheometer for Integrated Rheomicroscopy,” has been recognized as one of the most downloaded articles of 2025 in...",
-  "image": ""
- },
- {
-  "title": "Welcome to our new student visitor!",
-  "date": "2026-05-04",
-  "url": "https://somexlab.github.io/post/2026/26-05-04-samuel_welcome/",
-  "summary": "We’re delighted to welcome Samuel Meriadec from École Normale Supérieure de Lyon to our research group at the University of Vienna! Samuel will be joining us as an intern, working under the supervision of Roberto and...",
   "image": ""
  }
 ]
