@@ -85,7 +85,7 @@ social:
 # scheduled task when a newer figure is available.
 metrics:
   source: Google Scholar
-  as_of: Nov 2026
-  citations: 6588
+  as_of: Dec 2026
+  citations: 6658
   h_index: 45
-  i10_index: 77
+  i10_index: 78

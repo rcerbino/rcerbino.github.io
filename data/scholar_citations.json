@@ -1,47 +1,47 @@
 {
- "updated": "2026-11-11",
+ "updated": "2026-12-11",
  "source": "Google Scholar",
  "profile": "https://scholar.google.com/citations?user=2Iq2JPIAAAAJ",
  "papers": [
   {
    "title": "Differential dynamic microscopy: probing wave vector dependent dynamics with a microscope",
    "year": 2008,
-   "citations": 485
+   "citations": 493
   },
   {
    "title": "Functional transcription promoters at DNA double-strand breaks mediate RNA-driven phase separation of damage-response factors",
    "year": 2019,
-   "citations": 443
+   "citations": 446
   },
   {
    "title": "Endocytic reawakening of motility in jammed epithelia",
    "year": 2017,
-   "citations": 367
+   "citations": 369
   },
   {
    "title": "Phase behavior and critical activated dynamics of limited-valence DNA nanostars",
    "year": 2013,
-   "citations": 301
+   "citations": 306
   },
   {
    "title": "Two-dimensional x-ray beam phase sensing",
    "year": 2012,
-   "citations": 260
+   "citations": 261
   },
   {
    "title": "Scattering information obtained by optical microscopy: differential dynamic microscopy and beyond",
    "year": 2009,
-   "citations": 233
+   "citations": 234
   },
   {
    "title": "Unjamming overcomes kinetic and proliferation arrest in terminally differentiated cells and promotes collective motility of carcinoma",
    "year": 2019,
-   "citations": 225
+   "citations": 227
   },
   {
    "title": "Flocking transitions in confluent tissues",
    "year": 2018,
-   "citations": 221
+   "citations": 222
   },
   {
    "title": "Bistable heat transfer in a nanofluid",
@@ -51,27 +51,32 @@
   {
    "title": "X-ray-scattering information obtained from near-field speckle",
    "year": 2008,
-   "citations": 150
+   "citations": 151
   },
   {
    "title": "Digital Fourier microscopy for soft matter dynamics",
    "year": 2014,
-   "citations": 146
+   "citations": 149
   },
   {
    "title": "Fractal fronts of diffusion in microgravity",
    "year": 2011,
-   "citations": 143
+   "citations": 145
   },
   {
    "title": "Characterizing concentrated, multiply scattering, and actively driven fluorescent systems with confocal differential dynamic microscopy",
    "year": 2012,
-   "citations": 137
+   "citations": 139
   },
   {
    "title": "Right-handed double-helix ultrashort DNA yields chiral nematic phases with both right-and left-handed director twist",
    "year": 2010,
-   "citations": 136
+   "citations": 138
+  },
+  {
+   "title": "Tissue fluidification promotes a cGAS–STING cytosolic DNA response in invasive breast cancer",
+   "year": 2023,
+   "citations": 116
   },
   {
    "title": "New trends in light scattering",
@@ -79,29 +84,24 @@
    "citations": 115
   },
   {
-   "title": "Tissue fluidification promotes a cGAS–STING cytosolic DNA response in invasive breast cancer",
-   "year": 2023,
-   "citations": 113
+   "title": "Perspective: Differential dynamic microscopy extracts multi-scale activity in complex fluids and biological systems",
+   "year": 2017,
+   "citations": 107
   },
   {
    "title": "Liquid crystal self-assembly of random-sequence DNA oligomers",
    "year": 2012,
-   "citations": 105
-  },
-  {
-   "title": "Perspective: Differential dynamic microscopy extracts multi-scale activity in complex fluids and biological systems",
-   "year": 2017,
-   "citations": 104
+   "citations": 106
   },
   {
    "title": "A fast and simple label-free immunoassay based on a smartphone",
    "year": 2014,
-   "citations": 103
+   "citations": 104
   },
   {
    "title": "Differential dynamic microscopy microrheology of soft materials: A tracking-free determination of the frequency-dependent loss and storage moduli",
    "year": 2017,
-   "citations": 94
+   "citations": 97
   },
   {
    "title": "Re-entrant DNA gels",
@@ -111,7 +111,7 @@
   {
    "title": "Equilibrium gels of low-valence DNA nanostars: a colloidal model for strong glass formers",
    "year": 2015,
-   "citations": 84
+   "citations": 85
   },
   {
    "title": "Noise in laser speckle correlation and imaging techniques",
@@ -124,29 +124,29 @@
    "citations": 77
   },
   {
+   "title": "Soft matter roadmap",
+   "year": 2024,
+   "citations": 76
+  },
+  {
+   "title": "Active diffusion and advection in Drosophila oocytes result from the interplay of actin and microtubules",
+   "year": 2017,
+   "citations": 75
+  },
+  {
    "title": "Near-field scattering techniques: Novel instrumentation and results from time and spatially resolved investigations of soft matter systems",
    "year": 2009,
    "citations": 75
   },
   {
-   "title": "Active diffusion and advection in Drosophila oocytes result from the interplay of actin and microtubules",
-   "year": 2017,
-   "citations": 74
+   "title": "Viscoelasticity of nematic liquid crystals at a glance",
+   "year": 2014,
+   "citations": 75
   },
   {
    "title": "Introduction to nonextensive statistical mechanics and thermodynamics",
    "year": 2003,
    "citations": 74
-  },
-  {
-   "title": "Viscoelasticity of nematic liquid crystals at a glance",
-   "year": 2014,
-   "citations": 74
-  },
-  {
-   "title": "Soft matter roadmap",
-   "year": 2024,
-   "citations": 73
   },
   {
    "title": "Soret driven convection in a colloidal solution heated from above at very large solutal Rayleigh number",
@@ -156,12 +156,12 @@
   {
    "title": "Differential dynamic microscopy for the characterization of polymer systems",
    "year": 2022,
-   "citations": 67
+   "citations": 69
   },
   {
    "title": "Giant fluctuations and structural effects in a flocking epithelium",
    "year": 2017,
-   "citations": 65
+   "citations": 67
   },
   {
    "title": "Scaling behavior for the onset of convection in a colloidal suspension",
@@ -186,7 +186,7 @@
   {
    "title": "Kinetics of colloidal fractal aggregation by differential dynamic microscopy",
    "year": 2011,
-   "citations": 54
+   "citations": 55
   },
   {
    "title": "Thermal Fluctuations in a Layer of Liquid  Subjected to Temperature Gradients <?format ?>with and without the Influence of Gravity",
@@ -206,7 +206,7 @@
   {
    "title": "DNA-Based soft phases",
    "year": 2012,
-   "citations": 49
+   "citations": 50
   },
   {
    "title": "Gradient-driven fluctuations experiment: fluid fluctuations in microgravity",
@@ -216,7 +216,7 @@
   {
    "title": "Image windowing mitigates edge effects in Differential Dynamic Microscopy",
    "year": 2017,
-   "citations": 48
+   "citations": 49
   },
   {
    "title": "Topological defects of nematic liquid crystals confined in porous networks",
@@ -244,14 +244,19 @@
    "citations": 43
   },
   {
+   "title": "Simultaneous characterization of rotational and translational diffusion of optically anisotropic particles by optical microscopy",
+   "year": 2016,
+   "citations": 43
+  },
+  {
    "title": "How archer fish achieve a powerful impact: hydrodynamic instability of a pulsed jet in Toxotes jaculatrix",
    "year": 2012,
    "citations": 42
   },
   {
-   "title": "Simultaneous characterization of rotational and translational diffusion of optically anisotropic particles by optical microscopy",
-   "year": 2016,
-   "citations": 42
+   "title": "Diffusion in liquid mixtures",
+   "year": 2023,
+   "citations": 40
   },
   {
    "title": "Multispot, label-free biodetection at a phantom plastic–water interface",
@@ -261,12 +266,7 @@
   {
    "title": "The NEUF-DIX space project-Non-EquilibriUm Fluctuations during DIffusion in compleX liquids",
    "year": 2016,
-   "citations": 39
-  },
-  {
-   "title": "Diffusion in liquid mixtures",
-   "year": 2023,
-   "citations": 38
+   "citations": 40
   },
   {
    "title": "Deformation profiles and microscopic dynamics of complex fluids during oscillatory shear experiments",
@@ -299,14 +299,14 @@
    "citations": 29
   },
   {
-   "title": "Multiple dynamic regimes in a coarsening foam",
-   "year": 2021,
+   "title": "Multi-spot, label-free immunoassay on reflectionless glass",
+   "year": 2015,
    "citations": 29
   },
   {
-   "title": "Multi-spot, label-free immunoassay on reflectionless glass",
-   "year": 2015,
-   "citations": 28
+   "title": "Multiple dynamic regimes in a coarsening foam",
+   "year": 2021,
+   "citations": 29
   },
   {
    "title": "Transient oscillations in Soret-driven convection in a colloidal suspension",
@@ -319,19 +319,19 @@
    "citations": 26
   },
   {
-   "title": "Quantitative optical microscopy of colloids: the legacy of Jean Perrin",
-   "year": 2018,
-   "citations": 25
-  },
-  {
    "title": "Introduction to viscoelasticity and plasticity, and their relation to the underlying microscopic dynamics in soft matter systems",
    "year": 2023,
    "citations": 24
   },
   {
+   "title": "Quantitative optical microscopy of colloids: the legacy of Jean Perrin",
+   "year": 2018,
+   "citations": 24
+  },
+  {
    "title": "Quantitative rheo-microscopy of soft matter",
    "year": 2022,
-   "citations": 23
+   "citations": 24
   },
   {
    "title": "Hecw controls oogenesis and neuronal homeostasis by promoting the liquid state of ribonucleoprotein particles",
@@ -346,22 +346,22 @@
   {
    "title": "Protein sizing with differential dynamic microscopy",
    "year": 2023,
-   "citations": 18
+   "citations": 19
   },
   {
    "title": "The hitchhiker’s guide to differential dynamic microscopy",
    "year": 2025,
-   "citations": 18
+   "citations": 19
+  },
+  {
+   "title": "Dynamics of anisotropic colloidal systems: What to choose, DLS, DDM or XPCS?",
+   "year": 2024,
+   "citations": 16
   },
   {
    "title": "Mutual Voronoi tessellation in spoke pattern convection",
    "year": 2008,
    "citations": 16
-  },
-  {
-   "title": "Dynamics of anisotropic colloidal systems: What to choose, DLS, DDM or XPCS?",
-   "year": 2024,
-   "citations": 15
   },
   {
    "title": "Fluctuations in diffusion processes in microgravity",
@@ -391,7 +391,7 @@
   {
    "title": "Restoring the tumour mechanophenotype of vocal fold cancer reverts its malignant properties",
    "year": 2026,
-   "citations": 9
+   "citations": 10
   },
   {
    "title": "Multiscale dynamics in yield stress fluids during homogeneous and shear-banded yielding",
@@ -414,13 +414,18 @@
    "citations": 5
   },
   {
-   "title": "Liquid Crystals: Nematic Liquid Crystals Embedded in Cubic Microlattices: Memory Effects and Bistable Pixels (Adv. Funct. Mater. 32/2013)",
-   "year": 2013,
+   "title": "One-and two-particle microrheology of soft materials based on optical-flow image analysis",
+   "year": 2025,
+   "citations": 5
+  },
+  {
+   "title": "Bistability of dielectrically anisotropic nematic crystals and the adaptation of endothelial collectives to stress fields",
+   "year": 2022,
    "citations": 4
   },
   {
-   "title": "One-and two-particle microrheology of soft materials based on optical-flow image analysis",
-   "year": 2025,
+   "title": "Liquid crystals: nematic liquid crystals embedded in cubic microlattices: memory effects and bistable pixels (Adv. Funct. Mater. 32/2013)",
+   "year": 2013,
    "citations": 4
   },
   {
@@ -434,11 +439,6 @@
    "citations": 4
   },
   {
-   "title": "Bistability of dielectrically anisotropic nematic crystals and the adaptation of endothelial collectives to stress fields",
-   "year": 2022,
-   "citations": 3
-  },
-  {
    "title": "De Novo Gene Transcription of Connexin Mediates Cytoplasmic Fluid Exchange and Flocking Transitions in Physiological and Cancerous Epithelial Systems",
    "year": 2026,
    "citations": 3
@@ -446,6 +446,11 @@
   {
    "title": "Optical generation of Voronoi diagram",
    "year": 2008,
+   "citations": 3
+  },
+  {
+   "title": "Probing early-stage casein micelle aggregation during milk acidification with differential dynamic microscopy",
+   "year": 2026,
    "citations": 3
   },
   {
@@ -501,11 +506,6 @@
   {
    "title": "Non-equilibrium fluctuations in microgravity: initial results of GRADFLEX aboard FOTON-M3",
    "year": 2008,
-   "citations": 1
-  },
-  {
-   "title": "Probing early-stage casein micelle aggregation during milk acidification with differential dynamic microscopy",
-   "year": 2026,
    "citations": 1
   },
   {
@@ -586,6 +586,11 @@
   {
    "title": "Non-equilibrium fluctuations on earth and in micro-gravity. The GRADFLEX experiment",
    "year": 2011,
+   "citations": 0
+  },
+  {
+   "title": "Non-Universality of Jamming in Cellular Monolayers",
+   "year": 2025,
    "citations": 0
   },
   {
