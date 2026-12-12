@@ -17,6 +17,9 @@ sections:
         this. Research is demanding, uncertain and often frustrating, but it is
         also one of the few jobs where curiosity is the job description. The
         rest of this page is, in a way, about how to keep it that way.
+    links:
+      - label: How archer fish hit so hard (animation)
+        href: archerfish/
 
   - id: funding
     title: Ambition and realism in research funding

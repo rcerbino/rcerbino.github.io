@@ -1,0 +1,41 @@
+# The archer fish page (/archerfish/): an animation of our 2012 study of how
+# archer fish hit insects so hard with a jet of water, and of the work that
+# followed. Linked from the Research page (Living matter theme), the Approach
+# page (Have fun and enjoy the ride) and News; not in the main menu.
+#
+# The player is static/archerfish/animation.html, with its media in
+# static/archerfish/media/ (footage, photos, drawings, voice). How it was made,
+# and how to redo the voice: archerfish/README.md. No outside service is
+# contacted.
+#
+# Site text rules apply: plain words, ASCII only, no working notes on the page.
+
+title: How archer fish hit so hard
+
+intro: >-
+  Archer fish knock insects off leaves with a jet of water, and the power of that
+  blow has puzzled scientists since 1764. In 2012, with Alberto Vailati and Luca
+  Zinnato in Milan, we filmed the jets at a thousand frames per second and found
+  that the punch builds up in the water, outside the fish. This animation tells
+  the story, and what came after.
+
+player: archerfish/animation.html
+player_title: "How archer fish hit so hard (animation with narration and captions)"
+
+notes:
+  - >-
+    The footage comes from our experiments at the University of Milan; the colour
+    movie is the supporting video of the paper. Photographs by Luca Zinnato. The
+    drawings are schematic and not to scale. The narration is a computer-generated
+    voice. The captions follow it, and the full transcript and the sources open
+    under the player.
+
+papers_heading: The paper
+papers:
+  - 10.1371/journal.pone.0047867
+
+links:
+  - label: Living matter
+    href: research/#living
+  - label: Have fun and enjoy the ride
+    href: approach/#fun

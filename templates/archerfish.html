@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% from "macros.html" import page_head, pub_ref %}
+{% block content %}
+{% set a = archerfish %}
+{{ page_head(a.title, a.intro, visuals.heads[page], root) }}
+
+{# The player loads its media from static/archerfish/media/; it tells this page its height (postMessage). #}
+<section class="gx-embed" aria-label="Animation">
+  <iframe id="archerfish-anim" src="{{ root }}{{ a.player }}" title="{{ a.player_title }}" allow="autoplay; fullscreen" allowfullscreen></iframe>
+</section>
+
+<div class="gx-notes">
+  {% for p in a.notes %}<p>{{ p | linkify(root) }}</p>
+  {% endfor %}
+</div>
+
+{% if a.papers %}
+<section class="gx-papers">
+  <h2>{{ a.papers_heading or "Key papers" }}</h2>
+  <ul class="pub-list compact">{% for d in a.papers %}{{ pub_ref(d) }}{% endfor %}</ul>
+</section>
+{% endif %}
+
+{% if a.links %}
+<p class="more gx-more">{% for l in a.links %}<a href="{{ root }}{{ link(l.href.split('#')[0]) }}{% if '#' in l.href %}#{{ l.href.split('#')[1] }}{% endif %}">{{ l.label }}</a>{% if not loop.last %}<span class="sep"></span>{% endif %}{% endfor %}</p>
+{% endif %}
+{% endblock %}
+
+{% block scripts %}
+<script>
+(function () {
+  var f = document.getElementById('archerfish-anim');
+  if (!f) return;
+  f.style.height = Math.round(f.clientWidth * 9 / 16 + 190) + 'px';
+  window.addEventListener('message', function (e) {
+    if (e.source === f.contentWindow && e.data && e.data.archerfishHeight) f.style.height = e.data.archerfishHeight + 'px';
+  });
+})();
+</script>
+{% endblock %}

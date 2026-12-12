@@ -52,12 +52,20 @@ themes:
       Giorgio Scita in Milan, we measure how epithelial and cancer cells move
       collectively, how they unjam, and how these physical transitions are tied
       to development and disease. Our methods also quantify motion inside cells
-      and the mechanics of the cell nucleus.
+      and the mechanics of the cell nucleus. Sometimes the living system is a
+      whole animal: with Alberto Vailati and Luca Zinnato we showed how archer
+      fish shape a jet of water to hit insects hard.
+    watch:
+      href: archerfish/
+      img: img/archerfish/poster.jpg
+      label: Watch how archer fish hit so hard
+      meta: An animation with narration and captions, 3 min 35 s
     papers:
       - 10.1038/nmat4848
       - 10.1038/s41563-019-0425-1
       - 10.1039/c8sm00126j
       - 10.1038/s41467-026-77357-8
+      - 10.1371/journal.pone.0047867
 
   - id: space
     title: Fluctuations, on Earth and in space

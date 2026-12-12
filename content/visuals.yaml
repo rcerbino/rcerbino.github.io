@@ -37,6 +37,9 @@ heads:
   GRADFLEX:
     src: img/gradflex/orbit-pattern.jpg
     caption: Fluctuations in a liquid layer in orbit, as simulated for the animation.
+  Archer fish:
+    src: img/archerfish/head.jpg
+    caption: An archer fish. Photo by Luca Zinnato.
   Contact:
     src: img/lab/entrance.jpg
     position: 50% 35%

@@ -1,0 +1,1139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, indexifembedded">
+<title>How archer fish hit so hard</title>
+<meta name="claude:search" content="A narrated, animated explainer of how archer fish knock insects off leaves with a jet of water, mixing drawings, high-speed lab footage and photographs. It is played like a short video, with chapters, captions, a voice and a transcript with sources. It tells what a 2012 study measured about the jet and how later research built on it, like a science documentary short or a museum explainer.">
+<meta name="description" content="Educational animation of the archer fish's water jet and of the 2012 study by Vailati, Zinnato and Cerbino (PLOS ONE): high-speed footage, the physics of the jet, and the work that followed.">
+<style>
+:root{--bg:#0b1020;--panel:#121a31;--ink:#f3f5fa;--muted:#a9b3c7;--accent:#4fd1ff}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:transparent}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink)}
+.gx{max-width:1280px;margin:0 auto;background:var(--bg);border-radius:12px;overflow:hidden}
+.gx-stage{position:relative;width:100%;aspect-ratio:16/9;background:#03050c;cursor:pointer}
+.gx-stage canvas{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
+.gx-big{position:absolute;left:50%;top:66%;width:80px;height:80px;margin:-40px 0 0 -40px;border:0;border-radius:50%;background:rgba(79,209,255,.92);color:#04121c;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 6px 24px rgba(0,0,0,.45);transition:transform .15s}
+.gx-big:hover,.gx-big:focus-visible{transform:scale(1.07);outline:none}
+.gx-big svg{width:36px;height:36px;margin-left:5px;fill:currentColor}
+.gx-big[hidden]{display:none}
+.gx-bar{display:flex;align-items:center;gap:6px;padding:6px 10px;background:var(--panel)}
+.gx-btn{flex:none;width:38px;height:38px;border:0;border-radius:8px;background:transparent;color:var(--ink);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.gx-btn:hover,.gx-btn:focus-visible{background:rgba(255,255,255,.1);outline:none}
+.gx-btn svg{width:20px;height:20px;fill:currentColor}
+.gx-st{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.gx-unmute{position:absolute;right:12px;bottom:12px;display:flex;align-items:center;gap:6px;border:0;border-radius:18px;padding:7px 14px 7px 10px;background:rgba(8,13,28,.85);color:var(--ink);font:600 14px/1 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.4)}
+.gx-unmute svg{width:18px;height:18px;fill:currentColor}
+.gx-unmute:hover,.gx-unmute:focus-visible{background:rgba(20,32,60,.95);outline:none}
+.gx-unmute[hidden]{display:none}
+.gx-vnote{position:absolute;left:50%;top:12px;transform:translateX(-50%);width:max-content;max-width:calc(100% - 24px);padding:8px 14px;border-radius:10px;background:rgba(8,13,28,.92);color:var(--ink);font:500 14px/1.35 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;text-align:center;box-shadow:0 2px 10px rgba(0,0,0,.4);pointer-events:none}
+.gx-vnote[hidden]{display:none}
+.gx-track{position:relative;flex:1;height:30px;cursor:pointer;touch-action:none;outline:none;margin:0 6px}
+.gx-rail,.gx-fill{position:absolute;left:0;top:13px;height:4px;border-radius:2px}
+.gx-rail{right:0;background:rgba(255,255,255,.16)}
+.gx-fill{background:var(--accent);width:0}
+.gx-tick{position:absolute;top:10px;width:2px;height:10px;margin-left:-1px;background:rgba(255,255,255,.45);border-radius:1px}
+.gx-knob{position:absolute;top:8px;left:0;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--ink)}
+.gx-track:focus-visible .gx-knob{box-shadow:0 0 0 3px rgba(79,209,255,.6)}
+.gx-time{flex:none;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;min-width:82px;text-align:right}
+.gx-cap{padding:10px 16px 14px;min-height:5.6em}
+.gx-chap{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:4px}
+.gx-text{font-size:clamp(14px,2.1vw,18px);line-height:1.45}
+.gx-more{border-top:1px solid rgba(255,255,255,.08);padding:0 16px}
+.gx-more summary{cursor:pointer;padding:10px 0;color:var(--muted);font-size:14px}
+.gx-more ol{margin:0 0 8px;padding-left:20px;font-size:14px;line-height:1.5;color:#d6dcea}
+.gx-more li{margin-bottom:6px}
+.gx-more p{font-size:13px;color:var(--muted);line-height:1.5;margin:6px 0 14px}
+.gx:fullscreen{max-width:none;border-radius:0;display:flex;flex-direction:column;justify-content:center;background:#000}
+.gx:fullscreen .gx-stage{width:min(100vw,calc((100vh - 150px) * 16 / 9));margin:0 auto}
+.af-media{position:absolute;width:2px;height:2px;overflow:hidden;opacity:0;pointer-events:none;left:0;top:0}
+@media (max-width:520px){.gx-time{display:none}.gx-btn{width:34px;height:34px}.gx-cap{padding:8px 12px 12px}}
+</style>
+</head>
+<body>
+<div class="gx" id="gx" role="region" aria-label="Animation: how archer fish hit so hard">
+  <div class="gx-stage" id="stage">
+    <canvas id="cv" role="img" aria-label="Animated story of the archer fish's water jet, with drawings, high-speed footage and photographs. The captions below describe each scene."></canvas>
+    <button class="gx-unmute" id="unmute" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9.2h4.3L12.2 5v14l-4.9-4.2H3z"/><g class="gx-st"><path d="M15.4 9.1a4.2 4.2 0 0 1 0 5.8"/><path d="M18 6.6a7.8 7.8 0 0 1 0 10.8"/></g></svg>Turn on voice</button>
+    <div class="gx-vnote" id="vnote" role="status" hidden></div>
+    <button class="gx-big" id="big" type="button" aria-label="Play animation"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></button>
+  </div>
+  <div class="gx-bar">
+    <button class="gx-btn" id="prev" type="button" aria-label="Previous chapter" title="Previous chapter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2.5v14H6zM20 5v14L9.5 12z"/></svg></button>
+    <button class="gx-btn" id="play" type="button" aria-label="Play" title="Play or pause"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="playIcon" d="M7 4.5v15l13-7.5z"/></svg></button>
+    <button class="gx-btn" id="next" type="button" aria-label="Next chapter" title="Next chapter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 5H18v14h-2.5zM4 5v14l10.5-7z"/></svg></button>
+    <div class="gx-track" id="track" role="slider" tabindex="0" aria-label="Position in the animation" aria-valuemin="0" aria-valuemax="186" aria-valuenow="0" aria-valuetext="0:00">
+      <div class="gx-rail"></div><div class="gx-fill" id="fill"></div><div id="ticks"></div><div class="gx-knob" id="knob"></div>
+    </div>
+    <div class="gx-time" id="time">0:00 / 3:06</div>
+    <button class="gx-btn" id="voice" type="button" aria-label="Voice" aria-pressed="true" title="Voice on or off"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9.2h4.3L12.2 5v14l-4.9-4.2H3z"/><g id="vOn" class="gx-st"><path d="M15.4 9.1a4.2 4.2 0 0 1 0 5.8"/><path d="M18 6.6a7.8 7.8 0 0 1 0 10.8"/></g><g id="vOff" class="gx-st" display="none"><path d="M15.8 9.6l4.8 4.8M20.6 9.6l-4.8 4.8"/></g></svg></button>
+    <button class="gx-btn" id="fs" type="button" aria-label="Full screen" title="Full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5v2H6v3zm11-5h5v5h-2V6h-3zM4 15h2v3h3v2H4zm14 3v-3h2v5h-5v-2z"/></svg></button>
+  </div>
+  <div class="gx-cap" aria-live="polite">
+    <div class="gx-chap" id="chap"></div>
+    <div class="gx-text" id="cap"></div>
+  </div>
+  <details class="gx-more" id="more">
+    <summary>Transcript and sources</summary>
+    <ol id="transcript"></ol>
+    <p>The study: A. Vailati, L. Zinnato and R. Cerbino, "How archer fish achieve a powerful impact: hydrodynamic instability of a pulsed jet in Toxotes jaculatrix", PLOS ONE 7(10): e47867 (2012), doi:10.1371/journal.pone.0047867. All numbers on the jet and the setup come from it.</p>
+    <p>Earlier work cited in the study: J. A. Schlosser, Philosophical Transactions 54, 89 (1764), the first account; G. C. A. Elshoud and P. Koomen, Zoomorphology 105, 240 (1985), anatomy and muscle recordings; J. H. de Groot and J. L. van Leeuwen (2004) and U. K. Mueller and S. Kranenbarg, Science (2004), chameleon tongues; T. Weis-Fogh and R. McN. Alexander (1977) and H. R. Frith and R. W. Blake (1995), muscle power; N. E. Stork, J. Exp. Biol. 88, 91 (1980), and S. N. Gorb and colleagues (2001, 2004), insect grip; Lord Rayleigh (1879) and J. Eggers and E. Villermaux (2008), jets breaking into drops; J. R. Castrejon-Pita et al., Phys. Rev. E 83, 036306 (2011), drop-on-demand inkjet printing.</p>
+    <p>Later work shown, all citing the 2012 study: P. Gerullis and S. Schuster, Current Biology (2014), doi:10.1016/j.cub.2014.07.059; M. F. Burnette and M. A. Ashley-Ross, Zoology (2015), doi:10.1016/j.zool.2015.04.001; A. M. Shih, L. Mendelson and A. H. Techet, J. Exp. Biol. (2017), doi:10.1242/jeb.145623; S. Schuster, J. Exp. Biol. (2018), doi:10.1242/jeb.159723; P. Gerullis, C. P. Reinel and S. Schuster, J. Exp. Biol. (2021), doi:10.1242/jeb.233718; M. Hein, J.-B. Fleury and R. Seemann, Soft Matter (2015), doi:10.1039/c5sm00736d; B. R. Mitchell et al., Phys. Rev. Fluids (2019), doi:10.1103/PhysRevFluids.4.113603; H. Gonzalez et al., Phys. Rev. Applied (2021), doi:10.1103/PhysRevApplied.15.014054; M. Finster, H. Chaves and R. Schwarze, Int. J. Multiphase Flow (2022), doi:10.1016/j.ijmultiphaseflow.2022.104356; S. M. Lee et al., J. Field Robotics (2022), doi:10.1002/rob.22079; A. Spitzenberger et al., Fouling and Cleaning in Food Processing (2025), doi:10.25368/2025.107; H. Chen et al., Electronics (2026), doi:10.3390/electronics15184069; F. Zhang, F. Ye and B. Chen, Youth Academic Annual Conference of the Chinese Association of Automation (2026), doi:10.1109/YAC71005.2026.11616005; A. Concha et al., Nature Communications (2015), doi:10.1038/ncomms7292; E. J. Challita et al., Nature Communications (2023), doi:10.1038/s41467-023-36376-5; E. J. Challita, P. Rohilla and M. S. Bhamla, Annu. Rev. Chem. Biomol. Eng. (2024), doi:10.1146/annurev-chembioeng-100722-113148. OpenAlex lists 37 works citing the study (December 2026).</p>
+    <p>Footage: the authors' high-speed movies, filmed at the University of Milan; the colour movie is the study's supporting Video S1 (CC BY). Photographs by Luca Zinnato. The drawings are schematic and not to scale; the four cases under "How the water does it" are thought experiments from the study's discussion. The narration is a computer-generated voice.</p>
+  </details>
+</div>
+<noscript><p style="color:#333;font-family:sans-serif">This animation needs JavaScript. It tells how archer fish hit insects with a jet of water, as filmed by Vailati, Zinnato and Cerbino (PLOS ONE, 2012).</p></noscript>
+<div class="af-media" id="mediaBox" aria-hidden="true"></div>
+<script>
+(function () {
+'use strict';
+var W = 1280, H = 720, PI = Math.PI, TAU = 2 * Math.PI;
+var FONT = 'system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif';
+var cv = document.getElementById('cv');
+var ctx = cv.getContext('2d');
+var Q = new URLSearchParams(location.search);
+var BURN = Q.get('burn') === '1', LOOP = Q.get('loop') === '1', AUTO = Q.get('autoplay') === '1';
+var REDUCED = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+var LS = 1, SC = 1, GT = 0;
+var BASE = (document.currentScript && document.currentScript.dataset.base) || 'media/';
+
+/* ---------- helpers ---------- */
+function clamp(x, a, b) { return x < a ? a : x > b ? b : x; }
+function lerp(a, b, t) { return a + (b - a) * t; }
+function seg(t, a, b) { return clamp((t - a) / (b - a), 0, 1); }
+function ease(t) { return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; }
+function eout(t) { return 1 - Math.pow(1 - t, 3); }
+function win(t, a, b, f) { f = f || 0.4; return Math.min(seg(t, a, a + f), 1 - seg(t, b - f, b)); }
+function rng(s) { return function () { s |= 0; s = s + 0x6D2B79F5 | 0; var x = Math.imul(s ^ s >>> 15, 1 | s); x = x + Math.imul(x ^ x >>> 7, 61 | x) ^ x; return ((x ^ x >>> 14) >>> 0) / 4294967296; }; }
+function rr(x, y, w, h, r) { r = Math.min(r, w / 2, h / 2); ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
+function circ(x, y, r) { ctx.beginPath(); ctx.arc(x, y, Math.max(0, r), 0, TAU); }
+function txt(s, x, y, o) {
+  o = o || {}; var a = o.a == null ? 1 : o.a; if (a <= 0.004) return;
+  ctx.save(); ctx.globalAlpha *= a;
+  ctx.font = (o.i ? 'italic ' : '') + (o.w || 400) + ' ' + (o.s || 20) + 'px ' + FONT;
+  ctx.fillStyle = o.c || '#f3f5fa'; ctx.textAlign = o.al || 'left'; ctx.textBaseline = o.b || 'alphabetic';
+  if (o.ls && ('letterSpacing' in ctx)) ctx.letterSpacing = o.ls + 'px';
+  if (o.sh) { ctx.shadowColor = 'rgba(0,0,0,0.65)'; ctx.shadowBlur = 10; }
+  if (o.mw) ctx.fillText(s, x, y, o.mw); else ctx.fillText(s, x, y); ctx.restore();
+}
+function lines(arr, x, y, lh, o) { for (var i = 0; i < arr.length; i++) txt(arr[i], x, y + i * lh, o); }
+function tag(s, x, y, o) {
+  o = o || {}; var a = o.a == null ? 1 : o.a; if (a <= 0.004) return;
+  var sz = Math.round((o.s || 18) * LS), px = 10 * LS, h = sz + 12 * LS;
+  ctx.save(); ctx.globalAlpha *= a; ctx.font = (o.w || 600) + ' ' + sz + 'px ' + FONT;
+  var w = ctx.measureText(s).width, bw = w + 2 * px, al = o.al || 'left';
+  var bx = al === 'right' ? x - bw : al === 'center' ? x - bw / 2 : x;
+  bx = clamp(bx, 8, W - 8 - bw); var by = clamp(y - h / 2, 8, H - 8 - h);
+  if (o.to) {
+    var ex, ey, x1 = bx + bw;
+    if (o.to[0] > x1) { ex = x1; ey = by + h / 2; } else if (o.to[0] < bx) { ex = bx; ey = by + h / 2; } else { ex = clamp(o.to[0], bx + h / 2, x1 - h / 2); ey = o.to[1] < by ? by : by + h; }
+    ctx.strokeStyle = o.lc || 'rgba(255,255,255,0.85)'; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.moveTo(ex, ey); ctx.lineTo(o.to[0], o.to[1]); ctx.stroke();
+    ctx.fillStyle = o.lc || '#ffffff'; circ(o.to[0], o.to[1], 3.6); ctx.fill();
+  }
+  ctx.fillStyle = o.bg || 'rgba(8,13,28,0.84)'; rr(bx, by, bw, h, h / 2); ctx.fill();
+  ctx.strokeStyle = o.edge || 'rgba(255,255,255,0.22)'; ctx.lineWidth = 1; ctx.stroke();
+  ctx.fillStyle = o.c || '#f3f5fa'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillText(s, bx + px, by + h / 2 + 1);
+  ctx.restore();
+}
+function cite(s, x, y, o) { o = o || {}; txt(s, x, y, { s: Math.round(14 * Math.min(LS, 1.25)), c: o.c || 'rgba(214,222,236,0.85)', al: o.al || 'left', a: o.a, i: true }); }
+function kick(n, title, sub, a, light) {
+  if (a <= 0.004) return; var k = Math.min(LS, 1.35);
+  if (light) {
+    var y2 = 46 + Math.round(31 * k), y3 = 46 + Math.round(59 * k), T = title.toUpperCase();
+    ctx.save(); ctx.font = '800 ' + Math.round(26 * k) + 'px ' + FONT;
+    var bw = ctx.measureText(T).width + (('letterSpacing' in ctx) ? 1.5 * T.length : 0);
+    if (sub) { ctx.font = Math.round(17 * k) + 'px ' + FONT; bw = Math.max(bw, ctx.measureText(sub).width); }
+    ctx.globalAlpha *= a; ctx.fillStyle = 'rgba(255,255,255,0.93)'; ctx.shadowColor = 'rgba(0,0,0,0.2)'; ctx.shadowBlur = 14;
+    rr(22, 14, bw + 38, (sub ? y3 : y2) + Math.round(14 * k) - 14, 12); ctx.fill(); ctx.restore();
+    txt(n + ' / ' + (CH.length - 1), 40, 46, { s: Math.round(15 * k), w: 700, c: '#0a6fa8', ls: 2, a: a });
+    txt(T, 40, y2, { s: Math.round(26 * k), w: 800, ls: 1.5, a: a, c: '#0b1730' });
+    if (sub) txt(sub, 40, y3, { s: Math.round(17 * k), c: '#3d4d66', a: a });
+    return;
+  }
+  ctx.save(); ctx.globalAlpha *= a; ctx.scale(1, 0.32);
+  var bg = ctx.createRadialGradient(170, 180, 0, 170, 180, 640); bg.addColorStop(0, 'rgba(3,6,16,0.62)'); bg.addColorStop(1, 'rgba(3,6,16,0)');
+  ctx.fillStyle = bg; ctx.fillRect(0, 0, 820, 820); ctx.restore();
+  txt(n + ' / ' + (CH.length - 1), 40, 46, { s: Math.round(15 * k), w: 700, c: '#4fd1ff', ls: 2, a: a, sh: 1 });
+  txt(title.toUpperCase(), 40, 46 + Math.round(31 * k), { s: Math.round(26 * k), w: 800, ls: 1.5, a: a, sh: 1 });
+  if (sub) txt(sub, 40, 46 + Math.round(59 * k), { s: Math.round(17 * k), c: '#c9d3e6', a: a, sh: 1 });
+}
+function xfade(t, t0, t1, A, B) { var f = seg(t, t0, t1); if (f < 1) A(t); if (f > 0) { ctx.save(); ctx.globalAlpha *= f; B(t); ctx.restore(); } }
+function navy() { var g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#0d1528'); g.addColorStop(1, '#070b16'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); }
+function arrow(x0, y0, x1, y1, col, w, hd) {
+  hd = hd || 12; var a = Math.atan2(y1 - y0, x1 - x0);
+  ctx.save(); ctx.strokeStyle = col; ctx.fillStyle = col; ctx.lineWidth = w || 3; ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1 - Math.cos(a) * hd * 0.6, y1 - Math.sin(a) * hd * 0.6); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x1 - hd * Math.cos(a - 0.42), y1 - hd * Math.sin(a - 0.42)); ctx.lineTo(x1 - hd * Math.cos(a + 0.42), y1 - hd * Math.sin(a + 0.42)); ctx.closePath(); ctx.fill();
+  ctx.restore();
+}
+function drop(x, y, r, a, col) {
+  if (a <= 0.004 || r <= 0) return; ctx.save(); ctx.globalAlpha *= a;
+  var g = ctx.createRadialGradient(x - r * 0.35, y - r * 0.4, r * 0.1, x, y, r); g.addColorStop(0, '#e7f4ff'); g.addColorStop(0.35, col || '#5aa9e6'); g.addColorStop(1, '#1d5d97');
+  ctx.fillStyle = g; circ(x, y, r); ctx.fill(); ctx.restore();
+}
+
+/* ---------- images and footage ---------- */
+var IMG = {}, IMGSRC = { fish: 'fish.webp', insect: 'insect.webp', setup: 'setup.webp', mech: 'mechanism.webp', photoFish: 'photo_fish.webp', photoPair: 'photo_pair.webp' };
+Object.keys(IMGSRC).forEach(function (k) { var im = new Image(); im.onload = function () { IMG[k] = im; draw(); }; im.src = BASE + IMGSRC[k]; });
+function pic(k, x, y, w, h, a) { var im = IMG[k]; if (!im || a <= 0.004) return false; ctx.save(); ctx.globalAlpha *= (a == null ? 1 : a); ctx.drawImage(im, x, y, w, h); ctx.restore(); return true; }
+function cover(k, zoom, dx, dy) {
+  var im = IMG[k]; if (!im) { ctx.fillStyle = '#1b2433'; ctx.fillRect(0, 0, W, H); return; }
+  var w = W * zoom, h = H * zoom; ctx.drawImage(im, (W - w) / 2 + (dx || 0), (H - h) / 2 + (dy || 0), w, h);
+}
+// fish sprite: snout at (x, y), heading ang (radians, 0 = right), body length len px
+function fishAt(x, y, ang, len, a) {
+  var im = IMG.fish; if (!im || a <= 0.004) return;
+  var w = len * 112 / 104, h = w * 141.732 / 317.48;
+  ctx.save(); ctx.globalAlpha *= (a == null ? 1 : a); ctx.translate(x, y); ctx.rotate(ang);
+  ctx.drawImage(im, -0.96875 * w, -0.41 * h, w, h); ctx.restore();
+}
+// insect sprite, facing left, feet line at (x, y); flip = hanging under a leaf
+function bugAt(x, y, w, rot, a, glow) {
+  var im = IMG.insect; if (!im || a <= 0.004) return;
+  var h = w * 17.008 / 45.354;
+  ctx.save(); ctx.globalAlpha *= (a == null ? 1 : a); ctx.translate(x, y); ctx.rotate(rot || 0);
+  if (glow) {
+    var hx = -0.125 * w, hy = -0.433 * h, hg = ctx.createRadialGradient(hx, hy, 0, hx, hy, 0.62 * w);
+    hg.addColorStop(0, 'rgba(225,238,255,0.55)'); hg.addColorStop(1, 'rgba(225,238,255,0)');
+    ctx.fillStyle = hg; circ(hx, hy, 0.62 * w); ctx.fill();
+    ctx.shadowColor = 'rgba(255,255,255,0.9)'; ctx.shadowBlur = 6;
+  }
+  ctx.drawImage(im, -0.625 * w, -0.933 * h, w, h); ctx.restore();
+}
+/* Media are fetched whole and played from memory: seeking then works even where a server
+   ignores range requests. If fetching fails (a page opened from disk), the plain file is used. */
+function memSrc(url, set) {
+  if (window.fetch && window.URL && URL.createObjectURL) fetch(url).then(function (r) { if (!r.ok) throw new Error(String(r.status)); return r.blob(); }).then(function (b) { set(URL.createObjectURL(b)); }, function () { set(url); });
+  else set(url);
+}
+var CLIP = { hunt: 'hunt.mp4', jetRaw: 'jet_raw.mp4', jetSub: 'jet_sub.mp4', s1: 's1.mp4', comp: 'composite.mp4' };
+var VID = {}, mbox = document.getElementById('mediaBox');
+Object.keys(CLIP).forEach(function (k) {
+  var v = document.createElement('video');
+  v.muted = true; v.defaultMuted = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.setAttribute('muted', ''); v.preload = 'auto';
+  v.addEventListener('loadeddata', function () { draw(); });
+  v.addEventListener('seeked', function () { if (!playing) draw(); });
+  mbox.appendChild(v); VID[k] = v;
+  memSrc(BASE + CLIP[k], function (u) { v.src = u; });
+});
+function vid(k, x, y, w, h, a, o) {
+  o = o || {}; a = a == null ? 1 : a; if (a <= 0.004) return;
+  var v = VID[k];
+  ctx.save(); ctx.globalAlpha *= a;
+  ctx.shadowColor = 'rgba(0,0,0,0.5)'; ctx.shadowBlur = 18; ctx.fillStyle = '#05080f'; rr(x, y, w, h, 10); ctx.fill(); ctx.shadowBlur = 0;
+  ctx.save(); rr(x, y, w, h, 10); ctx.clip();
+  if (v && v.readyState >= 2) { if (o.src) ctx.drawImage(v, o.src[0], o.src[1], o.src[2], o.src[3], x, y, w, h); else ctx.drawImage(v, x, y, w, h); }
+  else txt('loading footage', x + w / 2, y + h / 2, { s: 15, c: '#8090a8', al: 'center' });
+  ctx.restore();
+  ctx.strokeStyle = o.edge || 'rgba(255,255,255,0.35)'; ctx.lineWidth = 1.5; rr(x, y, w, h, 10); ctx.stroke();
+  ctx.restore();
+}
+/* Footage schedule, in chapter-local seconds: keys map chapter time to clip time. */
+var SCHED = [
+  { ch: 1, k: 'hunt', t0: 11.5, t1: 16.7, keys: [[11.5, 0], [16.7, 5.2]] },
+  { ch: 3, k: 's1', t0: 15.0, t1: 20.9, keys: [[15.0, 0.9], [20.9, 4.0]] },
+  { ch: 3, k: 'jetRaw', t0: 15.0, t1: 20.9, keys: [[15.0, 0.6], [20.9, 6.5]] },
+  { ch: 4, k: 'jetSub', t0: 0, t1: 21, keys: [[0, 0.3], [0.6, 0.4], [6.2, 2.8], [15.0, 6.0], [21, 9.7]] },
+  { ch: 4, k: 'comp', t0: 7.0, t1: 15.3, keys: [[7.0, 0], [13.0, 1.9], [15.3, 1.9]] }
+];
+function clipAt(s, tl) {
+  var K = s.keys, i = 0; if (tl <= K[0][0]) return { c: K[0][1], r: 0 };
+  while (i < K.length - 2 && tl > K[i + 1][0]) i++;
+  var u = clamp((tl - K[i][0]) / (K[i + 1][0] - K[i][0]), 0, 1), r = (K[i + 1][1] - K[i][1]) / (K[i + 1][0] - K[i][0]);
+  return { c: lerp(K[i][1], K[i + 1][1], u), r: tl >= K[K.length - 1][0] ? 0 : r };
+}
+function wanted(tt) {
+  var i = idx(Math.min(tt, TOT - 0.001)), tl = tt - CH[i].t0, out = {};
+  for (var j = 0; j < SCHED.length; j++) { var s = SCHED[j]; if (s.ch === i && tl >= s.t0 - 0.3 && tl < s.t1) { var q = clipAt(s, tl); out[s.k] = q; } }
+  return out;
+}
+function syncVideos() {
+  var want = wanted(t);
+  Object.keys(VID).forEach(function (k) {
+    var v = VID[k], q = want[k];
+    if (!q) { if (!v.paused) v.pause(); return; }
+    var d = Math.max(0, Math.min(q.c, (v.duration || 99) - 0.05));
+    if (playing && q.r > 0.02) {
+      try { if (Math.abs(v.playbackRate - q.r) > 0.01) v.playbackRate = q.r; } catch (err) {}
+      if (Math.abs(v.currentTime - d) > 0.25) { try { v.currentTime = d; } catch (err) {} }
+      if (v.paused) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+    } else {
+      if (!v.paused) v.pause();
+      if (Math.abs(v.currentTime - d) > 0.03) { try { v.currentTime = d; } catch (err) {} }
+    }
+  });
+}
+
+/* ---------- scene 0: title ---------- */
+function sTitle(t) {
+  cover('photoFish', 1.04 + 0.03 * t / 7, -12 * t / 7, 0);
+  var g = ctx.createLinearGradient(0, 0, W * 0.75, 0); g.addColorStop(0, 'rgba(4,9,20,0.86)'); g.addColorStop(0.55, 'rgba(4,9,20,0.45)'); g.addColorStop(1, 'rgba(4,9,20,0)');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  var a = eout(seg(t, 0.1, 1.1));
+  txt('HOW ARCHER FISH', 70, 300, { s: 58, w: 800, ls: 1, a: a, sh: 1 });
+  txt('HIT SO HARD', 70, 364, { s: 58, w: 800, ls: 1, a: a, sh: 1, c: '#7fd6ff' });
+  txt('A jet of water, a high-speed camera and some physics', 72, 414, { s: 23, c: '#dbe4f2', a: eout(seg(t, 0.6, 1.6)), sh: 1 });
+  txt('Vailati, Zinnato and Cerbino, PLOS ONE 2012', 72, 452, { s: 18, w: 600, c: '#4fd1ff', a: eout(seg(t, 1.0, 2.0)), sh: 1 });
+  // the question: a drop flies toward the corner
+  var q = seg(t, 3.9, 5.6);
+  if (q > 0 && q < 1) drop(lerp(640, 1020, eout(q)), lerp(560, 140, eout(q)), 9 + 6 * q, 1 - seg(q, 0.85, 1));
+  txt('Photo: Luca Zinnato', W - 18, H - 16, { s: 13, c: 'rgba(255,255,255,0.7)', al: 'right' });
+}
+
+/* ---------- scene 1: the hunt ---------- */
+var SURF = 352;
+function mangrove(t) {
+  var g = ctx.createLinearGradient(0, 0, 0, SURF); g.addColorStop(0, '#f3e6c8'); g.addColorStop(1, '#d9e4d8'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, SURF);
+  var r = rng(4); ctx.fillStyle = 'rgba(92,120,96,0.45)';
+  for (var i = 0; i < 26; i++) { var x = i * 52 + r() * 30, h = 40 + r() * 50; ctx.beginPath(); ctx.ellipse(x, SURF - 18, 46 + r() * 30, h, 0, PI, TAU); ctx.fill(); }
+  ctx.fillStyle = 'rgba(70,96,74,0.55)';
+  for (i = 0; i < 18; i++) { x = i * 75 + r() * 30; h = 26 + r() * 30; ctx.beginPath(); ctx.ellipse(x, SURF - 4, 50, h, 0, PI, TAU); ctx.fill(); }
+  // underwater
+  g = ctx.createLinearGradient(0, SURF, 0, H); g.addColorStop(0, '#5f9e9a'); g.addColorStop(1, '#173f47'); ctx.fillStyle = g; ctx.fillRect(0, SURF, W, H - SURF);
+  ctx.save(); ctx.globalAlpha = 0.12; ctx.fillStyle = '#ffffff';
+  for (i = 0; i < 6; i++) { var x0 = 120 + i * 210 + 30 * Math.sin(t * 0.4 + i); ctx.beginPath(); ctx.moveTo(x0, SURF); ctx.lineTo(x0 + 60, SURF); ctx.lineTo(x0 - 40, H); ctx.lineTo(x0 - 120, H); ctx.closePath(); ctx.fill(); }
+  ctx.restore();
+  // mangrove tree, left: trunk, arching prop roots into the water, canopy
+  ctx.lineCap = 'round';
+  ctx.fillStyle = '#5b4632'; ctx.beginPath(); ctx.moveTo(150, 60); ctx.lineTo(186, 60); ctx.lineTo(180, 205); ctx.lineTo(156, 205); ctx.closePath(); ctx.fill();
+  var FEET = [26, 78, 128, 214, 268, 330, 392];
+  for (i = 0; i < FEET.length; i++) {
+    var fx0 = FEET[i], sx0 = 168 + (fx0 - 168) * 0.08, sy0 = 150 + Math.abs(fx0 - 168) * 0.22;
+    ctx.strokeStyle = i % 2 ? '#5b4632' : '#6b5440'; ctx.lineWidth = 8 - Math.abs(fx0 - 168) * 0.012;
+    ctx.beginPath(); ctx.moveTo(sx0, sy0); ctx.bezierCurveTo(sx0 + (fx0 - 168) * 0.55, sy0 - 26, fx0, SURF - 150, fx0, SURF + 64); ctx.stroke();
+  }
+  var CAN = [[40, 30, 110, 70], [150, 6, 120, 74], [262, 34, 110, 62], [92, 84, 104, 50], [214, 92, 100, 48], [344, 52, 76, 46]];
+  for (i = 0; i < CAN.length; i++) { ctx.fillStyle = i % 2 ? '#3f6b3e' : '#4d7d47'; ctx.beginPath(); ctx.ellipse(CAN[i][0], CAN[i][1], CAN[i][2], CAN[i][3], 0, 0, TAU); ctx.fill(); }
+  ctx.fillStyle = 'rgba(120,170,100,0.35)'; for (i = 0; i < 14; i++) { ctx.beginPath(); ctx.ellipse(20 + i * 27, 70 + 30 * Math.sin(i * 1.7), 18, 9, 0.6 * Math.sin(i), 0, TAU); ctx.fill(); }
+  // overhanging branch with leaves, right
+  ctx.strokeStyle = '#5b4632'; ctx.lineWidth = 12; ctx.beginPath(); ctx.moveTo(W + 10, 70); ctx.bezierCurveTo(1080, 110, 980, 150, 760, 170); ctx.stroke();
+  var L = [[1180, 100, -0.4], [1110, 140, 0.5], [1040, 120, -0.6], [990, 170, 0.4], [920, 150, -0.3], [870, 190, 0.6], [800, 175, -0.2]];
+  for (i = 0; i < L.length; i++) leaf(L[i][0], L[i][1], 46, L[i][2]);
+}
+function leaf(x, y, s, rot) {
+  ctx.save(); ctx.translate(x, y); ctx.rotate(rot);
+  var g = ctx.createLinearGradient(0, -s * 0.4, 0, s * 0.4); g.addColorStop(0, '#7fb36a'); g.addColorStop(1, '#3f7a3c');
+  ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(-s, 0); ctx.quadraticCurveTo(0, -s * 0.55, s, 0); ctx.quadraticCurveTo(0, s * 0.55, -s, 0); ctx.fill();
+  ctx.strokeStyle = 'rgba(30,60,30,0.6)'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(-s, 0); ctx.lineTo(s, 0); ctx.stroke();
+  ctx.restore();
+}
+function ripple(x, y, age, a) { if (age < 0 || age > 1.6) return; ctx.save(); ctx.globalAlpha = a * (1 - age / 1.6); ctx.strokeStyle = '#eaf6ff'; ctx.lineWidth = 2; ctx.beginPath(); ctx.ellipse(x, y, 10 + age * 60, 3 + age * 10, 0, 0, TAU); ctx.stroke(); ctx.restore(); }
+function huntA(t) {
+  mangrove(t);
+  var insX = 872, insY = 210, sx = 846, sy = SURF + 2;
+  // fish: cruises, then rises to the surface under the insect and aims
+  var p1 = ease(seg(t, 4.6, 7.0));
+  var fx = lerp(500 + 40 * Math.sin(t * 0.6), sx, p1), fy = lerp(470 + 8 * Math.sin(t * 1.3), sy, p1);
+  var ang = lerp(0.08 * Math.sin(t), Math.atan2(insY - sy, insX - sx), p1);
+  // after the catch the fish sinks back a little
+  var p3 = ease(seg(t, 10.4, 12.0)); fy += 40 * p3; fx += 30 * p3; ang = lerp(ang, -0.3, p3);
+  // shot: jet from the mouth to the insect
+  var T0 = 7.7, T1 = 8.15, hit = t >= T1;
+  // insect falls after the hit, lands on the water, then is eaten
+  var fall = seg(t, 8.15, 8.9), bx = insX + 30 * fall, by = insY + 4 + (SURF - insY - 6) * fall * fall;
+  var eaten = t > 9.75;
+  if (!eaten) bugAt(hit ? bx : insX, hit ? by : insY, 78, hit ? PI + fall * 2.4 : PI, 1);
+  if (t > 8.9) ripple(insX + 30, SURF, t - 8.9, 1);
+  if (t > 9.7) ripple(insX + 30, SURF, t - 9.7, 0.8);
+  // fish lunges at the fallen insect
+  var lunge = ease(seg(t, 9.0, 9.7)) * (1 - ease(seg(t, 9.8, 10.4)));
+  fishAt(fx + 22 * lunge, fy - 2 * lunge, ang + 0.25 * lunge, 190, 1);
+  if (t > T0 && t < T1 + 0.25) {
+    var q = seg(t, T0, T1), hx = lerp(sx, insX, q), hy = lerp(sy, insY + 10, q), tail = seg(t, T0 + 0.12, T1 + 0.25);
+    ctx.save(); ctx.strokeStyle = 'rgba(120,190,240,0.9)'; ctx.lineWidth = 3; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(lerp(sx, insX, tail), lerp(sy, insY + 10, tail)); ctx.lineTo(hx, hy); ctx.stroke(); ctx.restore();
+    if (q < 1) drop(hx, hy, 7, 1);
+  }
+  if (t > T1 && t < T1 + 0.5) { var sp = seg(t, T1, T1 + 0.5); ctx.save(); ctx.globalAlpha = 1 - sp; ctx.fillStyle = '#bfe3ff'; for (var i = 0; i < 9; i++) { var an = -PI / 2 + (i - 4) * 0.35; circ(insX + Math.cos(an) * 40 * sp, insY + 10 + Math.sin(an) * 40 * sp, 3); ctx.fill(); } ctx.restore(); }
+  tag('archer fish', 300, 560, { to: [fx - 60, fy + 20], a: win(t, 1.0, 5.8, 0.5) });
+  tag('insect on a leaf', 640, 120, { to: [insX - 14, insY + 2], a: win(t, 1.6, 6.4, 0.5) });
+  tag('jet of water', 960, 300, { to: [sx + 12, sy - 60], a: win(t, 7.6, 9.6, 0.4) });
+}
+function huntB(t) {
+  navy();
+  vid('hunt', 230, 50, 413, 620, 1);
+  txt('In the lab', 720, 300, { s: 34, w: 800 });
+  txt('shot after shot at a cricket', 720, 342, { s: 22, c: '#c9d3e6' });
+  txt('Footage: Alberto Vailati', 720, 382, { s: 15, c: '#8fa0b8' });
+}
+function sHunt(t) { xfade(t, 11.6, 12.3, huntA, huntB); kick(1, 'A hunter that shoots water', 'Toxotes jaculatrix', win(t, 0, 4.2, 0.6), true); }
+
+/* ---------- scene 2: the puzzle ---------- */
+function chameleon(x, y, s, tongue, a) {
+  if (a <= 0.004) return; ctx.save(); ctx.globalAlpha *= a; ctx.translate(x, y); ctx.scale(s, s);
+  // branch
+  ctx.strokeStyle = '#6b5440'; ctx.lineWidth = 8; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(-170, 64); ctx.lineTo(90, 52); ctx.stroke();
+  // tail spiral
+  ctx.strokeStyle = '#5c9c4a'; ctx.lineWidth = 12; ctx.beginPath();
+  for (var k = 0; k <= 60; k++) { var th = k / 60 * 3.2 * PI, rr0 = 34 * (1 - k / 75); var px = -120 - rr0 * Math.cos(th), py = 30 + rr0 * Math.sin(th); if (k === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py); }
+  ctx.stroke();
+  // body and casque head
+  var g = ctx.createLinearGradient(0, -40, 0, 50); g.addColorStop(0, '#8cc56a'); g.addColorStop(1, '#4b8a3e');
+  ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(-110, 20); ctx.bezierCurveTo(-90, -40, 10, -50, 40, -18); ctx.lineTo(78, -22); ctx.lineTo(70, 4); ctx.bezierCurveTo(50, 30, -60, 46, -110, 20); ctx.fill();
+  ctx.fillStyle = '#6aa755'; ctx.beginPath(); ctx.moveTo(26, -24); ctx.lineTo(40, -52); ctx.lineTo(60, -20); ctx.fill();
+  // legs
+  ctx.strokeStyle = '#4b8a3e'; ctx.lineWidth = 7; ctx.beginPath(); ctx.moveTo(-70, 30); ctx.lineTo(-80, 58); ctx.moveTo(10, 24); ctx.lineTo(20, 52); ctx.stroke();
+  // eye turret
+  ctx.fillStyle = '#7fbf60'; circ(50, -14, 11); ctx.fill(); ctx.fillStyle = '#1b1f22'; circ(54, -14, 4); ctx.fill();
+  // tongue
+  if (tongue > 0) { ctx.strokeStyle = '#d9707d'; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(74, -8); ctx.lineTo(74 + tongue, -8); ctx.stroke(); ctx.fillStyle = '#d9707d'; circ(74 + tongue, -8, 8); ctx.fill(); }
+  ctx.restore();
+}
+function spring(x, y, w, h, n, col, lw) {
+  ctx.save(); ctx.strokeStyle = col; ctx.lineWidth = lw || 3; ctx.lineJoin = 'round'; ctx.beginPath(); ctx.moveTo(x, y);
+  for (var i = 1; i <= 2 * n; i++) ctx.lineTo(x + w * i / (2 * n), y + (i % 2 ? -h / 2 : h / 2)); ctx.lineTo(x + w, y); ctx.stroke(); ctx.restore();
+}
+var STUDIES = [[1764, 'Schlosser'], [1902, 'Zolotnitsky'], [1936, 'Smith'], [1952, 'Myers'], [1958, 'Luling'], [1976, 'Milburn and Alexander'], [1985, 'Elshoud and Koomen'], [2004, 'Timmermans and Souren']];
+function sPuzzle(t) {
+  navy();
+  // part 1: an insect clinging under a leaf
+  var a1 = 1 - seg(t, 11.0, 11.8), up = ease(seg(t, 4.7, 5.8));
+  ctx.save(); ctx.globalAlpha = a1; ctx.translate(0, -60 * up);
+  ctx.save(); ctx.translate(640, 200); ctx.scale(1 - 0.25 * up, 1 - 0.25 * up); ctx.translate(-640, -200);
+  leaf(640, 180, 260, -0.03);
+  bugAt(650, 214, 230, PI, 1);
+  // pull of the jet vs grip
+  var gp = win(t, 0.8, 4.9, 0.5);
+  if (gp > 0) { ctx.save(); ctx.globalAlpha *= gp; arrow(640, 380, 640, 300, '#5aa9e6', 5, 16); ctx.restore(); }
+  ctx.restore(); ctx.restore();
+  tag('grip: about 10 times its own weight', 820, 300, { to: [700, 218], a: win(t, 0.9, 4.9, 0.5) * a1 });
+  // part 2: a timeline of earlier studies
+  var a2 = seg(t, 4.9, 5.6) * (1 - seg(t, 11.0, 11.8));
+  if (a2 > 0) {
+    var X = function (yr) { return 120 + (yr - 1750) / (2020 - 1750) * 1040; }, yA = 560;
+    ctx.save(); ctx.globalAlpha = a2;
+    var grow = ease(seg(t, 5.2, 9.5)), xEnd = lerp(X(1750), X(2012), grow);
+    ctx.strokeStyle = 'rgba(200,214,236,0.6)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(X(1750), yA); ctx.lineTo(xEnd, yA); ctx.stroke();
+    for (var yr = 1750; yr <= 2000; yr += 50) if (X(yr) <= xEnd) { ctx.fillStyle = 'rgba(200,214,236,0.45)'; ctx.fillRect(X(yr) - 1, yA - 4, 2, 8); }
+    for (var i = 0; i < STUDIES.length; i++) {
+      var s = STUDIES[i], xs = X(s[0]); if (xs > xEnd) continue;
+      var aa = seg(xEnd, xs, xs + 20), lab = s[0] + '  ' + s[1];
+      ctx.save(); ctx.globalAlpha *= aa; ctx.fillStyle = i === 0 ? '#ffd166' : '#9fc5ff'; circ(xs, yA, i === 0 ? 8 : 6); ctx.fill();
+      if (i < 2) { ctx.restore(); txt(lab, xs, yA + 40, { s: 15, w: i === 0 ? 700 : 500, c: i === 0 ? '#ffd166' : '#c9d8f0', al: 'center', a: aa }); continue; }
+      // later studies crowd together: a staircase of labels, each ending at its own leader line
+      var ry = yA - 34 - 26 * (i - 2);
+      ctx.strokeStyle = 'rgba(159,197,255,0.55)'; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(xs, yA - 8); ctx.lineTo(xs, ry - 4); ctx.stroke(); ctx.restore();
+      txt(lab, xs - 7, ry, { s: 15, c: '#c9d8f0', al: 'right', a: aa });
+    }
+    if (xEnd >= X(2012) - 2) { txt('?', X(2012), yA + 8, { s: 34, w: 800, c: '#4fd1ff', al: 'center', a: seg(t, 9.5, 10.2) }); }
+    txt('1764', 120, 380, { s: 64, w: 800, c: '#ffd166', a: win(t, 5.0, 11.2, 0.5) });
+    txt('first account of the shooting', 124, 414, { s: 20, c: '#e6d7a6', a: win(t, 5.3, 11.2, 0.5) });
+    ctx.restore();
+  }
+  // part 3: a spring inside, like a chameleon's tongue?
+  var a3 = seg(t, 11.4, 12.2);
+  if (a3 > 0) {
+    var tg = ease(seg(t, 13.0, 13.5)) * (1 - ease(seg(t, 14.2, 14.8)));
+    chameleon(300, 330, 1.25, 230 * tg, a3);
+    // prey waits on a twig at the tongue's full reach, then rides the tongue back
+    var tipX = 392.5 + 287.5 * tg, perchX = 684;
+    ctx.save(); ctx.globalAlpha = a3; ctx.strokeStyle = '#6b5440'; ctx.lineWidth = 4; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(perchX - 18, 337); ctx.lineTo(perchX + 64, 327); ctx.stroke(); ctx.restore();
+    if (t < 14.75) bugAt(t > 13.5 ? tipX + 6 : perchX + 4, t > 13.5 ? 330 : 335, 54, 0, a3);
+    spring(150, 470, 160, 24, 6, '#ffd166', 3);
+    txt('elastic catapult', 230, 520, { s: 20, w: 700, c: '#ffd166', al: 'center', a: a3 });
+    cite('chameleon tongue: de Groot and van Leeuwen 2004; Mueller and Kranenbarg 2004', 60, 690, { a: a3 });
+    fishAt(1110, 400, 0, 330, a3);
+    // dashed probe on the fish's head
+    var a4 = seg(t, 13.6, 14.4);
+    ctx.save(); ctx.globalAlpha = a3 * a4; ctx.setLineDash([7, 6]); ctx.strokeStyle = '#ffd166'; ctx.lineWidth = 2.5; circ(1010, 402, 62); ctx.stroke(); ctx.setLineDash([]);
+    spring(975, 405, 70, 18, 4, 'rgba(255,209,102,' + (0.85 * (1 - seg(t, 18.4, 19.4))) + ')', 3);
+    if (t < 18.2) txt('?', 1010, 352, { s: 30, w: 800, c: '#ffd166', al: 'center' });
+    ctx.restore();
+    // part 4: none found
+    var a5 = seg(t, 18.2, 18.9);
+    if (a5 > 0) {
+      ctx.save(); ctx.globalAlpha = a5; ctx.strokeStyle = '#ff6b6b'; ctx.lineWidth = 7; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(968, 360); ctx.lineTo(1052, 444); ctx.moveTo(1052, 360); ctx.lineTo(968, 444); ctx.stroke(); ctx.restore();
+      tag('no spring found', 860, 560, { to: [1000, 450], a: a5, c: '#ffd0d0' });
+      cite('anatomy and muscle recordings: Elshoud and Koomen 1985', 1220, 690, { a: a5, al: 'right' });
+    }
+  }
+  kick(2, 'A 250-year-old puzzle', 'Where does the power come from?', win(t, 0, 4.2, 0.6));
+}
+
+/* ---------- scene 3: filming the jet (setup figure, then footage) ---------- */
+var SN = [667.8, 283.0], PR = [710.5, 96.3], FOV = [627.6, 96.8, 197.3, 237.3];
+function filmA(t) {
+  ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, W, H);
+  // zoom into the camera's field of view before the footage
+  var z = ease(seg(t, 14.4, 15.4)), cx = FOV[0] + FOV[2] / 2, cy = FOV[1] + FOV[3] / 2, k = 1 + 1.9 * z;
+  ctx.save(); ctx.translate(lerp(W / 2, W / 2, z), lerp(H / 2, H / 2, z)); ctx.scale(k, k); ctx.translate(-lerp(W / 2, cx, z), -lerp(H / 2, cy, z));
+  pic('setup', 0, 0, W, H, 1);
+  // the slit lights up
+  var sl = win(t, 9.2, 14.6, 0.6) * (0.55 + 0.45 * Math.sin((t - 9.2) * 5));
+  if (sl > 0) { ctx.save(); ctx.globalAlpha = sl; ctx.strokeStyle = '#ffd34d'; ctx.lineWidth = 8; ctx.shadowColor = '#ffd34d'; ctx.shadowBlur = 16; ctx.beginPath(); ctx.moveTo(116, 188.3); ctx.lineTo(809, 188.3); ctx.stroke(); ctx.restore(); }
+  // drops flying along the path of the jet
+  if (t > 9.6 && t < 14.8) {
+    var ph = ((t - 9.6) % 1.7) / 0.7;
+    if (ph < 1) { var q = eout(ph), x = lerp(SN[0], PR[0], q), y = lerp(SN[1], PR[1], q); drop(x, y, 7, 1); }
+  }
+  ctx.restore();
+  // the team
+  var at = win(t, 3.6, 8.9, 0.6);
+  if (at > 0) {
+    ctx.save(); ctx.globalAlpha = at; ctx.fillStyle = 'rgba(12,20,36,0.88)'; rr(36, 624, 540, 82, 14); ctx.fill(); ctx.restore();
+    txt('Alberto Vailati, Luca Zinnato, Roberto Cerbino', 56, 659, { s: 21, w: 700, a: at });
+    txt('University of Milan', 56, 689, { s: 18, c: '#4fd1ff', a: at });
+  }
+}
+function filmB(t) {
+  navy();
+  vid('s1', 120, 70, 303, 563, 1);
+  vid('jetRaw', 470, 70, 325, 563, 1);
+  cite('Video S1 of the study', 120 + 151, 52, { al: 'center', a: 0.9 });
+  txt('colour, 400 frames per second', 120 + 151, 664, { s: 16, c: '#c9d3e6', al: 'center' });
+  txt('1000 frames per second', 470 + 162, 664, { s: 16, w: 700, c: '#ffffff', al: 'center' });
+  txt('played 40 times slower', 470 + 162, 690, { s: 14, c: '#8fa0b8', al: 'center' });
+  var a = seg(t, 15.8, 16.5);
+  txt('30 shots', 870, 300, { s: 48, w: 800, c: '#7fd6ff', a: a });
+  txt('measured frame by frame', 874, 338, { s: 21, a: a });
+  txt('two fish, 61 and 67 mm long', 874, 380, { s: 17, c: '#9fb0c8', a: seg(t, 16.3, 17.0) });
+}
+function sFilm(t) { xfade(t, 15.0, 15.6, filmA, filmB); kick(3, 'Filming the jet', '', win(t, 0, 3.6, 0.6), true); }
+
+/* ---------- scene 4: what the camera saw ---------- */
+function miniJet(x, y, len, head, a) {
+  if (a <= 0.004) return; ctx.save(); ctx.globalAlpha *= a;
+  ctx.strokeStyle = '#7cc0f0'; ctx.lineWidth = 6; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x, y - len); ctx.stroke();
+  ctx.restore(); drop(x, y - len - head * 0.6, head, a);
+}
+function sSaw(t) {
+  navy();
+  vid('jetSub', 110, 128, 323, 560, 1, { edge: 'rgba(255,255,255,0.5)' });
+  txt('background removed: only the moving water is left', 110 + 161, 708, { s: 14, c: '#8fa0b8', al: 'center' });
+  var JX = 640, JY = 610;
+  // schematic jet beside the footage; it grows through lines 1 and 2
+  var aJ = seg(t, 0.6, 1.4) * (1 - seg(t, 14.8, 15.4));
+  var g1 = ease(seg(t, 0.6, 5.5)), g2 = ease(seg(t, 7.0, 12.0));
+  var len = lerp(60, 200, g1) + 150 * g2, R = lerp(10, 19, g1) + 11 * g2, hy = JY - len - R * 0.6;
+  miniJet(JX, JY, len, R, aJ);
+  ctx.save(); ctx.globalAlpha = aJ * 0.8; ctx.strokeStyle = 'rgba(150,210,240,0.7)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(JX - 70, JY); ctx.lineTo(JX + 70, JY); ctx.stroke(); ctx.restore();
+  txt('mouth', JX, JY + 26, { s: 15, c: '#9fb0c8', al: 'center', a: aJ });
+  // line 1: what the jet looks like
+  var a1 = aJ * (1 - seg(t, 6.0, 6.6));
+  tag('swelling head', JX + 70, hy, { to: [JX + R * 0.9, hy], a: a1 * seg(t, 0.9, 1.4) });
+  tag('thin tail', JX + 70, JY - len * 0.45, { to: [JX + 5, JY - len * 0.45], a: a1 * seg(t, 1.2, 1.7) });
+  txt('2 m/s', 900, 400, { s: 48, w: 800, c: '#7fd6ff', a: win(t, 1.6, 6.3, 0.4) });
+  txt('as it leaves the mouth', 904, 432, { s: 19, c: '#c9d3e6', a: win(t, 1.8, 6.3, 0.4) });
+  // line 2: the tail is faster, so the head grows and speeds up
+  var a2 = seg(t, 6.2, 6.9) * (1 - seg(t, 14.8, 15.4));
+  if (a2 > 0) {
+    ctx.save(); ctx.globalAlpha = a2;
+    var ty = JY - len * 0.4;
+    arrow(JX - 42, ty + 46, JX - 42, ty - 54, '#ffd166', 5, 16);
+    txt('tail: faster', JX - 58, ty + 6, { s: 18, w: 700, c: '#ffd166', al: 'right' });
+    arrow(JX - 42, hy + 20, JX - 42, hy - 18, '#7fd6ff', 5, 13);
+    txt('head: slower', JX - 58, hy + 6, { s: 18, w: 700, c: '#7fd6ff', al: 'right' });
+    var p = ease(seg(t, 7.0, 12.0));
+    txt(lerp(2.0, 4.0, p).toFixed(1) + ' m/s', 760, 300, { s: 48, w: 800, c: '#7fd6ff' });
+    txt('speed of the head', 764, 330, { s: 18, c: '#c9d3e6' });
+    txt(Math.round(lerp(0, 15, p)) + ' ms', 760, 430, { s: 48, w: 800 });
+    txt('since leaving the mouth', 764, 460, { s: 18, c: '#c9d3e6' });
+    ctx.restore();
+    var ac = seg(t, 7.0, 7.6) * (1 - seg(t, 14.8, 15.4));
+    vid('comp', 1064, 112, 160, 571, ac, { edge: 'rgba(255,255,255,0.45)', src: [130, 250, 140, 500] });
+    txt('the head, fitted', 1048, 620, { s: 15, c: '#c9d3e6', al: 'right', a: ac });
+    txt('with an ellipse,', 1048, 640, { s: 15, c: '#c9d3e6', al: 'right', a: ac });
+    txt('frame by frame', 1048, 660, { s: 15, c: '#c9d3e6', al: 'right', a: ac });
+  }
+  // line 3: almost straight flight; the tail breaks into drops
+  var a3 = seg(t, 15.1, 15.8);
+  if (a3 > 0) {
+    ctx.save(); ctx.globalAlpha = a3;
+    var x0 = 600, y0 = 640, x1 = 760, y1 = 150;
+    ctx.setLineDash([8, 7]); ctx.strokeStyle = 'rgba(127,214,255,0.6)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke(); ctx.setLineDash([]);
+    var q = ease(seg(t, 15.4, 19.5));
+    for (var i = 6; i >= 1; i--) { var b = Math.max(0, q - i * 0.065); drop(lerp(x0, x1, b), lerp(y0, y1, b), 6.5 - i * 0.6, seg(t, 15.7 + i * 0.25, 16.1 + i * 0.25)); }
+    drop(lerp(x0, x1, q), lerp(y0, y1, q), 22, 1);
+    txt('almost straight flight', 840, 300, { s: 26, w: 700 });
+    txt('for 20 to 30 thousandths of a second', 840, 334, { s: 19, c: '#c9d3e6' });
+    txt('the tail breaks into small drops', 840, 430, { s: 26, w: 700, c: '#ffd166', a: seg(t, 16.5, 17.2) });
+    ctx.restore();
+  }
+  kick(4, 'What the camera saw', 'Speeds measured on 30 shots', win(t, 0, 3.4, 0.6));
+}
+
+/* ---------- scene 5: a straight shot (many parabolas join two points; the fish picks the straight one) ---------- */
+var SA = [420, 560], STH = 62 * PI / 180, SD = 470;
+var SB = [SA[0] + SD * Math.cos(STH), SA[1] - SD * Math.sin(STH)];
+// point at fraction u of the horizontal distance, on the parabola launched at angle al through SA and SB
+function arcPt(al, u) { var X = SB[0] - SA[0], x = u * X, k = (Math.tan(al) - Math.tan(STH)) / X; return [SA[0] + x, SA[1] - (x * Math.tan(al) - k * x * x)]; }
+function arcPath(al, u1) { ctx.beginPath(); for (var i = 0; i <= 64; i++) { var p = arcPt(al, u1 * i / 64); if (i) ctx.lineTo(p[0], p[1]); else ctx.moveTo(p[0], p[1]); } }
+var ALS = [76, 71.8, 68.3, 65.5, 63.4].map(function (d) { return d * PI / 180; });
+var ACOL = ['#f2b880', '#e6c890', '#bfd3a8', '#93cbd9', '#74c4f0'];
+var FAN = [[54, 330], [58, 400], [63, 450], [67, 420], [71, 470], [74, 440], [77, 400], [81, 360]];
+function sStraight(t) {
+  navy();
+  var wg = ctx.createLinearGradient(0, SA[1], 0, H); wg.addColorStop(0, 'rgba(70,150,200,0.22)'); wg.addColorStop(1, 'rgba(70,150,200,0.08)');
+  ctx.fillStyle = wg; ctx.fillRect(0, SA[1], W, H - SA[1]);
+  ctx.strokeStyle = 'rgba(150,210,240,0.6)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(0, SA[1]); ctx.lineTo(W, SA[1]); ctx.stroke();
+  fishAt(SA[0], SA[1] + 2, -STH, 150, 1);
+  // the prey: knocked off by the straight shot, back for the close-up
+  var hitT = 16.6, fall = seg(t, hitT, hitT + 0.9), px = SB[0] - 6.5, py = SB[1] - 8.4;
+  leaf(SB[0] + 22, py - 6, 46, -0.15);
+  if (t >= hitT && t < 19.0) bugAt(px + 18 * fall, py + 330 * fall * fall, 52, PI + 2.2 * fall, 1 - seg(fall, 0.7, 1), true);
+  else bugAt(px, py, 52, PI, t < hitT ? 1 : seg(t, 19.0, 19.6), true);
+  var am = win(t, 0.8, 5.7, 0.4);
+  tag('mouth', SA[0] - 130, SA[1] - 36, { to: [SA[0] - 2, SA[1] - 2], a: am });
+  tag('prey', SB[0] + 90, SB[1] + 44, { to: [SB[0] + 4, SB[1] + 2], a: am });
+  // the family of parabolas through the two points (line 1), dimmed when the fish's choice is shown
+  var dimC = 1 - 0.78 * seg(t, 12.6, 13.2), gone = 1 - seg(t, 24.0, 24.6);
+  for (var i = 0; i < ALS.length; i++) {
+    var u1 = i === 0 ? seg(t, 1.4, 3.6) : seg(t, 6.3 + (i - 1) * 1.05, 7.0 + (i - 1) * 1.05);
+    if (u1 <= 0) continue;
+    ctx.save(); ctx.globalAlpha = dimC * gone; ctx.strokeStyle = ACOL[i]; ctx.lineWidth = 3; ctx.lineCap = 'round';
+    if (i === 0 && t < 3.6) ctx.setLineDash([7, 7]);
+    arcPath(ALS[i], u1); ctx.stroke(); ctx.setLineDash([]);
+    // aim: the launch direction of each throw
+    var aa = (i === 0 ? seg(t, 6.0, 6.6) : seg(t, 6.3 + (i - 1) * 1.05, 6.8 + (i - 1) * 1.05)) * (1 - seg(t, 12.6, 13.2));
+    if (aa > 0) { ctx.globalAlpha = aa * gone; ctx.setLineDash([5, 5]); ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(SA[0], SA[1]); ctx.lineTo(SA[0] + 92 * Math.cos(ALS[i]), SA[1] - 92 * Math.sin(ALS[i])); ctx.stroke(); ctx.setLineDash([]); }
+    ctx.restore();
+  }
+  // line 0: a slow throw, pulled down by gravity
+  var ub = seg(t, 1.4, 3.6);
+  if (ub > 0 && ub < 1) {
+    var bp = arcPt(ALS[0], ub); ctx.fillStyle = '#efe2c4'; circ(bp[0], bp[1], 8); ctx.fill();
+    ctx.save(); ctx.globalAlpha = seg(ub, 0.2, 0.35); arrow(bp[0] + 22, bp[1] - 6, bp[0] + 22, bp[1] + 46, '#ffd166', 3, 11); ctx.restore();
+    txt('gravity', bp[0] + 34, bp[1] + 30, { s: 16, w: 700, c: '#ffd166', a: seg(ub, 0.2, 0.35) });
+  }
+  tag('a parabola', 250, 250, { to: arcPt(ALS[0], 0.45), a: win(t, 3.7, 5.8, 0.4) });
+  // line 1: many paths join the two points
+  tag('slowest possible throw, aimed high', 170, 210, { to: arcPt(ALS[0], 0.55), a: win(t, 6.4, 12.5, 0.4) });
+  tag('faster throw, aimed lower', 760, 420, { to: arcPt(ALS[4], 0.5), a: win(t, 10.3, 12.5, 0.4) });
+  // line 2: the fish's choice, fast and pointed at the prey
+  var cl = seg(t, 12.8, 13.6);
+  if (cl > 0) {
+    ctx.save(); ctx.globalAlpha = gone; ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 3; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(SA[0], SA[1]); ctx.lineTo(lerp(SA[0], SB[0], cl), lerp(SA[1], SB[1], cl)); ctx.stroke(); ctx.restore();
+  }
+  tag('pointed straight at the prey', 760, 330, { to: [lerp(SA[0], SB[0], 0.5) + 3, lerp(SA[1], SB[1], 0.5)], a: win(t, 13.4, 19.2, 0.4) });
+  tag('the water speeds up at the mouth', 150, 470, { to: [SA[0] - 4, SA[1] - 6], a: win(t, 13.0, 17.4, 0.4) });
+  var s = seg(t, 14.0, hitT);
+  if (s > 0 && s < 1) {
+    var u = 0.5 * s + 0.5 * s * s, hx = lerp(SA[0], SB[0], u), hy = lerp(SA[1], SB[1], u), u0 = Math.max(0, u - 0.3);
+    ctx.strokeStyle = 'rgba(127,214,255,0.8)'; ctx.lineWidth = 4; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(lerp(SA[0], SB[0], u0), lerp(SA[1], SB[1], u0)); ctx.lineTo(hx, hy); ctx.stroke();
+    drop(hx, hy, lerp(5, 13, seg(u, 0, 0.6)), 1);
+  }
+  if (t > hitT && t < hitT + 0.6) { var sp = seg(t, hitT, hitT + 0.6); for (i = 0; i < 9; i++) { var an = -STH + PI + (i - 4) * 0.42; drop(SB[0] + Math.cos(an) * 40 * sp, SB[1] + Math.sin(an) * 40 * sp + 30 * sp * sp, 3.5, 1 - sp); } }
+  // line 3: the head, magnified: gravity moves it by about a tenth of its size
+  var am3 = seg(t, 19.6, 20.3) * (1 - seg(t, 24.0, 24.6));
+  if (am3 > 0) {
+    var M = [lerp(SA[0], SB[0], 0.85), lerp(SA[1], SB[1], 0.85)], C = [990, 300], R = 150, r0 = 60, dy = 0.1 * 2 * r0;
+    ctx.save(); ctx.globalAlpha = am3;
+    ctx.strokeStyle = 'rgba(255,255,255,0.55)'; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(M[0] + 16, M[1] - 16); ctx.lineTo(C[0] - R * 0.72, C[1] - R * 0.69); ctx.moveTo(M[0] + 16, M[1] + 16); ctx.lineTo(C[0] - R * 0.72, C[1] + R * 0.69); ctx.stroke();
+    circ(M[0], M[1], 23); ctx.stroke();
+    ctx.fillStyle = '#0a1222'; circ(C[0], C[1], R); ctx.fill(); ctx.strokeStyle = 'rgba(255,255,255,0.6)'; ctx.lineWidth = 2; ctx.stroke();
+    ctx.save(); circ(C[0], C[1], R - 1); ctx.clip();
+    var dx = Math.cos(STH), dyl = -Math.sin(STH);
+    ctx.setLineDash([8, 6]); ctx.strokeStyle = 'rgba(255,255,255,0.75)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(C[0] - dx * 300, C[1] - dyl * 300); ctx.lineTo(C[0] + dx * 300, C[1] + dyl * 300); ctx.stroke();
+    circ(C[0], C[1], r0); ctx.stroke(); ctx.setLineDash([]);
+    ctx.strokeStyle = 'rgba(127,214,255,0.8)'; ctx.lineWidth = 16; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(C[0] - dx * 300, C[1] + dy - dyl * 300); ctx.lineTo(C[0], C[1] + dy); ctx.stroke();
+    drop(C[0], C[1] + dy, r0, 0.92);
+    ctx.restore();
+    var bx = C[0] + r0 + 34;
+    ctx.strokeStyle = '#ffd166'; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(bx - 10, C[1]); ctx.lineTo(bx + 10, C[1]); ctx.moveTo(bx - 10, C[1] + dy); ctx.lineTo(bx + 10, C[1] + dy); ctx.moveTo(bx, C[1]); ctx.lineTo(bx, C[1] + dy); ctx.stroke();
+    txt('0.5 mm', bx + 16, C[1] + dy / 2 + 6, { s: 18, w: 800, c: '#ffd166' });
+    txt('head of the jet, magnified', C[0], C[1] - R - 16, { s: 16, c: '#c9d3e6', al: 'center' });
+    txt('dashed: a perfectly straight path', C[0], C[1] + R + 30, { s: 15, c: '#9fb0c8', al: 'center' });
+    txt('the shift caused by gravity is a tenth of the head\'s size', C[0], C[1] + R + 56, { s: 17, w: 700, al: 'center' });
+    ctx.restore();
+  }
+  // line 4: measured paths are straight at every angle, so aiming is simple
+  var a4 = seg(t, 24.5, 25.1);
+  if (a4 > 0) {
+    for (i = 0; i < FAN.length; i++) {
+      var fa = seg(t, 24.6 + i * 0.18, 25.0 + i * 0.18), an4 = FAN[i][0] * PI / 180, L4 = FAN[i][1] * fa;
+      if (fa <= 0) continue;
+      ctx.save(); ctx.globalAlpha = 0.85; ctx.strokeStyle = '#7fd6ff'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(SA[0], SA[1]); ctx.lineTo(SA[0] + L4 * Math.cos(an4), SA[1] - L4 * Math.sin(an4)); ctx.stroke();
+      ctx.fillStyle = '#bfe9ff'; for (var j = 1; j * 34 < L4; j++) { circ(SA[0] + j * 34 * Math.cos(an4), SA[1] - j * 34 * Math.sin(an4), 2.6); ctx.fill(); }
+      ctx.restore();
+    }
+    tag('measured paths, at many angles', 150, 300, { to: [SA[0] + 230 * Math.cos(77 * PI / 180), SA[1] - 230 * Math.sin(77 * PI / 180)], a: seg(t, 25.4, 26.0) });
+    txt('Aiming made simple:', 800, 330, { s: 32, w: 800, a: seg(t, 25.6, 26.3) });
+    txt('point at the prey, and shoot', 800, 372, { s: 24, c: '#7fd6ff', a: seg(t, 26.0, 26.7) });
+    cite('straight-line fits of the measured paths: r^2 from 0.996 to 0.9999', 1240, 692, { al: 'right', a: seg(t, 25.4, 26.0) });
+  }
+  if (am3 > 0) cite('gravity shift at impact: about 0.5 mm (this study)', 1240, 692, { al: 'right', a: am3 });
+  kick(5, 'A straight shot', 'Two fixed points, many possible paths', win(t, 0, 3.6, 0.6));
+}
+
+/* ---------- scene 6: power from outside the fish ---------- */
+function sPower(t) {
+  navy();
+  // part 1: power of the jet's head at impact, against the most a muscle can give
+  var aA = 1 - seg(t, 11.8, 12.4);
+  if (aA > 0) {
+    ctx.save(); ctx.globalAlpha = aA; ctx.translate(240, 0);
+    var base = 560, kk = 400 / 3000;
+    ctx.strokeStyle = 'rgba(200,214,236,0.5)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(110, base); ctx.lineTo(560, base); ctx.stroke();
+    var g1 = ease(seg(t, 0.8, 3.0)), h1 = 2950 * kk * g1;
+    var gr = ctx.createLinearGradient(0, base - 400, 0, base); gr.addColorStop(0, '#7fd6ff'); gr.addColorStop(1, '#2b7bbf'); ctx.fillStyle = gr; ctx.fillRect(160, base - h1, 140, h1);
+    txt(String(Math.round(3000 * g1 / 100) * 100), 230, base - h1 - 16, { s: 30, w: 800, c: '#7fd6ff', al: 'center', a: seg(t, 0.8, 1.2) });
+    lines(['jet head', 'at impact'], 230, base + 30, 22, { s: 18, c: '#dbe4f2', al: 'center' });
+    var g2 = ease(seg(t, 7.3, 8.6)), h2 = 500 * kk * g2;
+    ctx.fillStyle = '#8d97a6'; ctx.fillRect(360, base - h2, 140, h2);
+    txt('500', 430, base - h2 - 16, { s: 30, w: 800, c: '#c3cbd6', al: 'center', a: seg(t, 7.3, 7.8) });
+    lines(['muscle,', 'at most'], 430, base + 30, 22, { s: 18, c: '#dbe4f2', al: 'center', a: seg(t, 7.3, 7.8) });
+    var bk = seg(t, 9.0, 9.8);
+    if (bk > 0) { ctx.save(); ctx.globalAlpha *= bk; ctx.strokeStyle = '#ffd166'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(520, base - h2); ctx.lineTo(540, base - h2); ctx.lineTo(540, base - h1); ctx.lineTo(520, base - h1); ctx.stroke(); ctx.restore(); txt('6 times', 554, base - (h1 + h2) / 2 + 10, { s: 28, w: 800, c: '#ffd166', a: bk }); }
+    txt('watts per kilogram of muscle', 335, base + 96, { s: 18, c: '#9fb0c8', al: 'center', a: seg(t, 0.6, 1.4) });
+    ctx.restore();
+    cite('muscle limit: Weis-Fogh and Alexander 1977; Frith and Blake 1995', 640, 692, { a: aA * seg(t, 7.3, 8.0), al: 'center' });
+  }
+  // part 2: energy piles up in the head of the jet; the power fed in stays under the muscle limit
+  var aB = seg(t, 12.3, 13.0) * (1 - seg(t, 19.2, 19.8));
+  if (aB > 0) {
+    ctx.save(); ctx.globalAlpha = aB;
+    var sx = 330, sy = 480, dx = 0.4085, dy = -0.9128, D = 390, hitT = 18.4, hit = t >= hitT;
+    var wg = ctx.createLinearGradient(0, 0, 720, 0); wg.addColorStop(0, 'rgba(70,150,200,0.18)'); wg.addColorStop(0.75, 'rgba(70,150,200,0.16)'); wg.addColorStop(1, 'rgba(70,150,200,0)');
+    ctx.fillStyle = wg; ctx.fillRect(0, sy, 720, H - sy);
+    var lg = ctx.createLinearGradient(0, 0, 720, 0); lg.addColorStop(0, 'rgba(150,210,240,0.6)'); lg.addColorStop(0.75, 'rgba(150,210,240,0.55)'); lg.addColorStop(1, 'rgba(150,210,240,0)');
+    ctx.strokeStyle = lg; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(0, sy); ctx.lineTo(720, sy); ctx.stroke();
+    fishAt(sx, sy + 2, Math.atan2(dy, dx), 200, 1);
+    var tx = sx + dx * D, ty = sy + dy * D, fall = seg(t, hitT, hitT + 0.9);
+    leaf(tx + 34, ty - 30, 44, -0.2);
+    bugAt(tx + 10 + 20 * fall, ty - 14 + 300 * fall * fall, 54, PI + 2.2 * fall, 1 - seg(fall, 0.7, 1), true);
+    var q = seg(t, 12.6, hitT), s = D * q, hx = sx + dx * s, hy = sy + dy * s, R = lerp(6, 24, ease(seg(t, 12.6, 17.2)));
+    if (!hit) {
+      ctx.strokeStyle = 'rgba(127,214,255,0.75)'; ctx.lineWidth = 5; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(sx + dx * 4, sy + dy * 4); ctx.lineTo(hx, hy); ctx.stroke();
+      for (var i = 0; i < 7; i++) { var ph = (t * 0.8 + i / 7) % 1, ps = s * ph; ctx.fillStyle = 'rgba(255,209,102,' + (0.95 - 0.4 * ph) + ')'; circ(sx + dx * ps, sy + dy * ps, 4); ctx.fill(); }
+      ctx.save(); ctx.globalAlpha *= 0.3 + 0.2 * Math.sin(t * 5); ctx.fillStyle = '#ffd166'; circ(hx, hy, R + 10); ctx.fill(); ctx.restore();
+      drop(hx, hy, R, 1);
+    } else {
+      var sp = seg(t, hitT, hitT + 0.6);
+      for (i = 0; i < 12; i++) { var an = -PI / 2 + (i - 5.5) * 0.28; drop(tx + Math.cos(an) * 60 * sp, ty + Math.sin(an) * 60 * sp + 40 * sp * sp, 4, 1 - sp); }
+    }
+    tag('energy piles up in the head of the jet', 600, 200, { to: [hx + R * 0.7, hy - R * 0.2], a: seg(t, 14.6, 15.3) * (hit ? 0 : 1) });
+    var gx = 780, gy = 380, gw = 400, lim = 0.78;
+    txt('power fed into the head', gx, gy - 24, { s: 19, c: '#dbe4f2' });
+    ctx.fillStyle = 'rgba(255,255,255,0.1)'; rr(gx, gy, gw, 30, 8); ctx.fill();
+    var lv = hit ? 0.02 : 0.55 + 0.12 * Math.sin(t * 2.3) * Math.sin(t * 0.9 + 1) + 0.05 * Math.sin(t * 5.1);
+    ctx.fillStyle = '#7fd6ff'; rr(gx, gy, gw * lv, 30, 8); ctx.fill();
+    ctx.strokeStyle = '#ff6b6b'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(gx + gw * lim, gy - 8); ctx.lineTo(gx + gw * lim, gy + 38); ctx.stroke();
+    txt('most a muscle can give', gx + gw * lim, gy + 62, { s: 15, c: '#ff9b9b', al: 'center' });
+    txt('always below it', gx, gy + 112, { s: 22, w: 700, a: seg(t, 13.5, 14.2) });
+    ctx.restore();
+  }
+  // part 3: the blow against the grip of insects
+  var aC = seg(t, 19.7, 20.3);
+  if (aC > 0) {
+    ctx.save(); ctx.globalAlpha = aC;
+    var x0 = 300, kx = 400 / 200, rows = [['blow of the jet', 200, '#5aa9e6', 'about 200 mN'], ['grip of flies and bugs', 20, '#8d97a6', 'under 20 mN'], ['grip of beetles', 40, '#8d97a6', 'about 40 mN']];
+    for (var j = 0; j < rows.length; j++) {
+      var y = 210 + j * 120, gw2 = Math.max(6, rows[j][1] * kx * ease(seg(t, 20.0 + j * 0.3, 21.2 + j * 0.3)));
+      txt(rows[j][0], x0, y - 14, { s: 20, w: 700, c: '#dbe4f2' });
+      ctx.fillStyle = rows[j][2]; rr(x0, y, gw2, 36, 6); ctx.fill();
+      txt(rows[j][3], x0 + gw2 + 14, y + 26, { s: 19, c: '#c9d3e6' });
+    }
+    txt('at least 5 times', x0, 600, { s: 32, w: 800, c: '#ffd166', a: seg(t, 21.6, 22.3) });
+    txt('1 mN is about the weight of a tenth of a gram', x0, 638, { s: 15, c: '#8fa0b8' });
+    cite('insect grip: Stork 1980; Gorb et al. 2001; Gorb and Gorb 2004', x0, 690);
+    ctx.restore();
+  }
+  kick(6, 'Power from outside the fish', 'Numbers from the 30 shots', win(t, 0, 3.4, 0.6));
+}
+
+/* ---------- scene 6: how the water does it (mechanism figure, revealed in steps) ---------- */
+var REG = {
+  rowA0: [0, 85, 490, 160], rowA1: [0, 250, 490, 170], rowA2: [0, 420, 490, 175], legA: [0, 600, 490, 120],
+  header: [490, 70, 790, 48], rowHead: [490, 116, 132, 530], steady: [618, 116, 320, 263], chain: [934, 116, 330, 263],
+  sheet: [618, 377, 320, 265], bigdrop: [934, 377, 330, 265], afLabel: [934, 642, 330, 60]
+};
+function veil(r, a) { if (a <= 0.004) return; ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = '#ffffff'; ctx.fillRect(r[0], r[1], r[2], r[3]); ctx.restore(); }
+function pulse(r, t0, t1, t, col) {
+  var a = win(t, t0, t1, 0.4); if (a <= 0) return;
+  ctx.save(); ctx.globalAlpha = a * (0.55 + 0.45 * Math.sin((t - t0) * 6)); ctx.strokeStyle = col || '#ffb703'; ctx.lineWidth = 6; rr(r[0] + 6, r[1] + 6, r[2] - 12, r[3] - 12, 14); ctx.stroke(); ctx.restore();
+}
+function inkjet(x, y, t, a) {
+  if (a <= 0.004) return; ctx.save(); ctx.globalAlpha = a;
+  ctx.fillStyle = 'rgba(12,20,36,0.93)'; rr(x, y, 440, 112, 14); ctx.fill();
+  ctx.fillStyle = '#9aa6b5'; rr(x + 30, y + 14, 90, 30, 6); ctx.fill(); ctx.fillStyle = '#5c6775'; ctx.fillRect(x + 66, y + 44, 18, 9);
+  ctx.fillStyle = '#f1f1ec'; ctx.fillRect(x + 22, y + 92, 110, 7);
+  var ph = (t * 1.6) % 1; for (var i = 0; i < 3; i++) { var q = (ph + i / 3) % 1; ctx.fillStyle = '#8cc4f2'; circ(x + 75, lerp(y + 58, y + 88, q), 4.5 - q * 0.8); ctx.fill(); }
+  txt('drop-on-demand inkjet printing', x + 150, y + 42, { s: 18, w: 700 });
+  txt('each pulse fires a head with a thin tail', x + 150, y + 66, { s: 15, c: '#c9d3e6', mw: 280 });
+  cite('Castrejon-Pita et al. 2011', x + 150, y + 90, {});
+  ctx.restore();
+}
+function sHow(t) {
+  ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, W, H);
+  pic('mech', 0, 0, W, H, 1);
+  var V = 0.95;
+  veil(REG.rowA0, V * (1 - seg(t, 2.6, 3.2)));
+  veil(REG.rowA1, V * (1 - seg(t, 4.0, 4.6)));
+  veil(REG.rowA2, V * (1 - seg(t, 5.6, 6.2)));
+  veil(REG.legA, V * (1 - seg(t, 6.8, 7.4)));
+  var hdr = seg(t, 8.9, 9.6);
+  veil(REG.header, V * (1 - hdr)); veil(REG.rowHead, V * (1 - hdr));
+  veil(REG.steady, V * (1 - seg(t, 9.2, 9.9)));
+  veil(REG.chain, V * (1 - seg(t, 9.6, 10.3)));
+  veil(REG.sheet, V * (1 - seg(t, 13.4, 14.0)));
+  veil(REG.bigdrop, V * (1 - seg(t, 17.6, 18.3)));
+  veil(REG.afLabel, V * (1 - seg(t, 18.0, 18.6)));
+  pulse(REG.rowA2, 6.4, 8.6, t, '#2b7bbf');
+  pulse(REG.chain, 10.4, 13.0, t);
+  pulse(REG.sheet, 14.2, 15.9, t);
+  pulse(REG.chain, 16.0, 17.4, t);
+  pulse(REG.bigdrop, 18.4, 22.0, t, '#2b7bbf');
+  // opening: the two effects, named on a clean page
+  var o = 1 - seg(t, 2.2, 2.7);
+  if (o > 0) {
+    veil([0, 0, W, H], o);
+    txt('1   Faster water catches up', 330, 336, { s: 32, w: 700, c: '#2b7bbf', a: o * seg(t, 0.5, 1.0) });
+    txt('2   Surface tension makes drops', 330, 396, { s: 32, w: 700, c: '#1f2a3d', a: o * seg(t, 0.9, 1.4) });
+  }
+  inkjet(30, 598, t, seg(t, 22.4, 23.0));
+  kick(7, 'How the water does it', 'Two effects together', win(t, 0, 2.3, 0.5), true);
+}
+
+/* ---------- scene 7: what came next (works that cite the study) ---------- */
+var GRID = [
+  ['Archer fish biology', '#ffd166', [['Gerullis and Schuster, 2014', 'fish tune their jets to the distance'], ['Burnette and Ashley-Ross, 2015', 'force on distant targets'], ['Shih et al., 2017', 'jumping to catch prey'], ['Schuster, 2018', 'review of archerfish hunting'], ['Gerullis et al., 2021', 'fin movements during the shot']]],
+  ['Jets and drops', '#7fd6ff', [['Hein et al., 2015', 'how liquid threads break up'], ['Mitchell et al., 2019', 'impact force of jets of drops'], ['Gonzalez et al., 2021', 'a self-stimulated capillary jet'], ['Finster et al., 2022', 'pulsed jets that gather water']]],
+  ['Nozzles and robots', '#9be08f', [['Lee et al., 2022', 'a water-jetting flying robot'], ['Spitzenberger et al., 2025', 'spray cleaning modelled on the fish'], ['Chen et al., 2026', 'a nozzle inspired by the fish'], ['Zhang et al., 2026', 'a robotic fish that squirts water']]],
+  ['Other animals', '#f4a3c0', [['Concha et al., 2015', 'slime jets of velvet worms'], ['Challita et al., 2023', 'drop-flinging sharpshooter insects'], ['Challita et al., 2024', 'review: fluid ejections in nature']]]
+];
+var GRID_T = [22.5, 24.9, 26.7, 28.9];
+function nodeCard(a) {
+  if (a <= 0.004) return;
+  ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = 'rgba(79,209,255,0.12)'; rr(440, 124, 400, 80, 16); ctx.fill(); ctx.strokeStyle = '#4fd1ff'; ctx.lineWidth = 2; rr(440, 124, 400, 80, 16); ctx.stroke(); ctx.restore();
+  txt('PLOS ONE, 2012', 640, 158, { s: 24, w: 800, c: '#4fd1ff', al: 'center', a: a });
+  txt('Vailati, Zinnato and Cerbino', 640, 188, { s: 18, c: '#dbe4f2', al: 'center', a: a });
+}
+function linkTo(x1, y1, a, col) { if (a <= 0.004) return; ctx.save(); ctx.globalAlpha = a; ctx.strokeStyle = col; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(640, 204); ctx.bezierCurveTo(640, 232, x1, y1 - 30, x1, y1); ctx.stroke(); ctx.restore(); }
+function cardBox(a) { ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = 'rgba(16,27,50,0.96)'; rr(190, 250, 900, 405, 18); ctx.fill(); ctx.strokeStyle = 'rgba(255,209,102,0.5)'; ctx.lineWidth = 1.5; rr(190, 250, 900, 405, 18); ctx.stroke(); ctx.restore(); }
+function sNext(t) {
+  navy();
+  nodeCard(seg(t, 0.3, 1.0));
+  // 2014: the fish time the gathering of the water to the distance
+  var k1 = win(t, 2.9, 12.9, 0.5);
+  if (k1 > 0) {
+    linkTo(640, 250, k1, 'rgba(255,209,102,0.7)'); cardBox(k1);
+    txt('Current Biology, 2014', 220, 290, { s: 16, w: 700, c: '#ffd166', a: k1 });
+    txt('Fish tune their jets to the distance', 220, 324, { s: 25, w: 800, a: k1 });
+    cite('Peggy Gerullis and Stefan Schuster, University of Bayreuth', 220, 350, { a: k1 });
+    ctx.save(); ctx.globalAlpha = k1; rr(190, 250, 900, 405, 18); ctx.clip();
+    var WY = 575, TG = [[560, 462, 'near target'], [930, 402, 'far target']];
+    ctx.fillStyle = 'rgba(70,150,200,0.18)'; ctx.fillRect(190, WY, 900, 85);
+    ctx.strokeStyle = 'rgba(150,210,240,0.6)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(190, WY); ctx.lineTo(1090, WY); ctx.stroke();
+    var cyc = Math.max(0, (t - 3.2) / 2.4), n = Math.floor(cyc), k = n % 2, ph = (cyc - n) * 2.4;
+    var tgt = TG[k], sx = 300, sy = WY, q = seg(ph, 0.3, 1.5), ang = Math.atan2(tgt[1] - sy, tgt[0] - sx);
+    for (var j = 0; j < 2; j++) {
+      var f = 0, ia = 1;
+      if (j === k && ph > 1.5) { f = seg(ph, 1.5, 2.2); ia = 1 - seg(ph, 2.0, 2.3); }
+      else if (j !== k && n >= 1 && ph < 0.5) ia = seg(ph, 0.1, 0.5);
+      leaf(TG[j][0] + 34, TG[j][1] - 24, 50, -0.15);
+      bugAt(TG[j][0] + 10 + 14 * f, TG[j][1] - 8 + (WY - TG[j][1]) * f * f, 56, PI + 2.2 * f, ia, true);
+      txt(TG[j][2], TG[j][0] + 34, TG[j][1] - 62, { s: 15, c: '#c9d3e6', al: 'center' });
+    }
+    fishAt(sx, sy + 2, ang, 110, 1);
+    if (q > 0 && q < 1) {
+      var hx = lerp(sx, tgt[0], q), hy = lerp(sy, tgt[1], q), q0 = Math.max(0, q - 0.4);
+      ctx.strokeStyle = 'rgba(127,214,255,0.75)'; ctx.lineWidth = 3; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(lerp(sx, tgt[0], q0), lerp(sy, tgt[1], q0)); ctx.lineTo(hx, hy); ctx.stroke();
+      drop(hx, hy, lerp(3, 13, seg(q, 0.62, 0.93)), 1);
+    }
+    if (ph > 1.5 && ph < 1.9) { var sp = seg(ph, 1.5, 1.9); for (var i = 0; i < 8; i++) { var an = ang + PI + (i - 3.5) * 0.4; drop(tgt[0] + Math.cos(an) * 34 * sp, tgt[1] + Math.sin(an) * 34 * sp, 3, 1 - sp); } }
+    ctx.restore();
+    tag('the water gathers just before it hits', 740, 530, { to: [lerp(sx, tgt[0], 0.9), lerp(sy, tgt[1], 0.9)], a: k1 * win(ph, 1.0, 2.3, 0.2) * seg(t, 4.0, 4.5), s: 16 });
+  }
+  // 2015: force at the target barely drops with distance
+  var k2 = win(t, 13.3, 22.1, 0.5);
+  if (k2 > 0) {
+    linkTo(640, 250, k2, 'rgba(255,209,102,0.7)'); cardBox(k2);
+    txt('Zoology, 2015', 220, 290, { s: 16, w: 700, c: '#ffd166', a: k2 });
+    txt('Force measured at the target', 220, 324, { s: 25, w: 800, a: k2 });
+    cite('Morgan Burnette and Miriam Ashley-Ross, Wake Forest University', 220, 350, { a: k2 });
+    var rowsF = [['target 2.3 body lengths away', 1.0], ['target 5.8 body lengths away', 0.87]];
+    for (j = 0; j < 2; j++) {
+      var yy = 426 + j * 78, bw = Math.max(4, 620 * rowsF[j][1] * ease(seg(t, 14.0 + j * 0.6, 15.2 + j * 0.6)));
+      txt(rowsF[j][0], 220, yy - 10, { s: 17, c: '#dbe4f2', a: k2 });
+      ctx.save(); ctx.globalAlpha = k2; ctx.fillStyle = '#5aa9e6'; rr(220, yy, bw, 28, 6); ctx.fill(); ctx.restore();
+    }
+    txt('on average less than 15% lower', 220, 600, { s: 20, w: 700, c: '#ffd166', a: k2 * seg(t, 16.0, 16.6) });
+    txt('and still twice the grip of a 200-milligram insect', 220, 630, { s: 16, c: '#c9d3e6', a: k2 * seg(t, 17.0, 17.6) });
+  }
+  // today: four fields that cite the study
+  for (var c = 0; c < 4; c++) {
+    var col = GRID[c], ca = seg(t, GRID_T[c], GRID_T[c] + 0.6), cx = 36 + c * 306;
+    if (ca <= 0) continue;
+    linkTo(cx + 145, 262, ca, 'rgba(127,214,255,0.5)');
+    ctx.save(); ctx.globalAlpha = ca; ctx.fillStyle = 'rgba(16,27,50,0.95)'; rr(cx, 262, 290, 392, 16); ctx.fill(); ctx.globalAlpha = ca * 0.6; ctx.strokeStyle = col[1]; ctx.lineWidth = 1.5; rr(cx, 262, 290, 392, 16); ctx.stroke(); ctx.restore();
+    txt(col[0], cx + 18, 298, { s: 18, w: 800, c: col[1], a: ca });
+    for (var e = 0; e < col[2].length; e++) {
+      var ey = 342 + e * 60, ea = seg(t, GRID_T[c] + 0.2 + e * 0.15, GRID_T[c] + 0.6 + e * 0.15);
+      txt(col[2][e][0], cx + 18, ey, { s: 15, w: 700, c: '#eef3fb', a: ea, mw: 254 });
+      txt(col[2][e][1], cx + 18, ey + 21, { s: 14, c: '#9fb0c8', a: ea, mw: 254 });
+    }
+  }
+  cite('37 works cite the 2012 study (OpenAlex, December 2026); a selection', 640, 692, { a: seg(t, 23.0, 23.8), al: 'center' });
+  kick(8, 'What came next', 'Work that cites the 2012 study', win(t, 0, 2.7, 0.5));
+}
+
+/* ---------- scene 8: an archer and its bow ---------- */
+function sBow(t) {
+  cover('photoPair', 1.03 + 0.04 * t / 15.5, 10 * t / 15.5, 0);
+  var g = ctx.createLinearGradient(0, 0, W * 0.8, 0); g.addColorStop(0, 'rgba(4,9,20,0.88)'); g.addColorStop(0.6, 'rgba(4,9,20,0.5)'); g.addColorStop(1, 'rgba(4,9,20,0.15)');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  var dk = 0.5 * seg(t, 4.3, 5.1); if (dk > 0) { ctx.fillStyle = 'rgba(4,9,20,' + dk + ')'; ctx.fillRect(0, 0, W, H); }
+  var a1 = seg(t, 0.4, 1.2) * (1 - seg(t, 11.1, 11.7));
+  txt('Toxotes', 70, 230, { s: 70, w: 800, i: true, a: a1, sh: 1 });
+  txt('= archer, in Greek', 74, 278, { s: 28, c: '#7fd6ff', a: seg(t, 1.2, 2.0) * (1 - seg(t, 11.1, 11.7)), sh: 1 });
+  // the bow, and the arrow that becomes a drop
+  var a2 = seg(t, 4.8, 5.6) * (1 - seg(t, 11.1, 11.7));
+  if (a2 > 0) {
+    ctx.save(); ctx.globalAlpha = a2; ctx.translate(200, 520);
+    var pull = ease(seg(t, 5.6, 7.0)) * (1 - ease(seg(t, 7.2, 7.4)));
+    ctx.strokeStyle = '#e8d2a6'; ctx.lineWidth = 6; ctx.lineCap = 'round'; ctx.beginPath(); ctx.arc(0, 0, 110, -1.1, 1.1); ctx.stroke();
+    var tipX = 110 * Math.cos(1.1), tipY = 110 * Math.sin(1.1);
+    ctx.strokeStyle = 'rgba(255,255,255,0.85)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(tipX, -tipY); ctx.lineTo(tipX - 70 * pull, 0); ctx.lineTo(tipX, tipY); ctx.stroke();
+    var fly = seg(t, 7.3, 8.6);
+    if (fly <= 0) { ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(tipX - 70 * pull, 0); ctx.lineTo(tipX - 70 * pull + 170, 0); ctx.stroke(); }
+    else drop(tipX + 170 + 520 * eout(fly), -40 * Math.sin(fly * PI), 12, 1 - seg(fly, 0.9, 1));
+    ctx.restore();
+    txt('a tool outside the body', 340, 600, { s: 26, w: 700, a: seg(t, 6.0, 6.8) * (1 - seg(t, 11.1, 11.7)), sh: 1 });
+  }
+  // the paper and the credits
+  var a3 = seg(t, 11.5, 12.3);
+  if (a3 > 0) {
+    ctx.save(); ctx.globalAlpha = a3; ctx.fillStyle = 'rgba(8,13,28,0.9)'; rr(60, 360, 1160, 300, 18); ctx.fill(); ctx.restore();
+    txt('How archer fish achieve a powerful impact:', 96, 420, { s: 28, w: 800, a: a3 });
+    txt('hydrodynamic instability of a pulsed jet in Toxotes jaculatrix', 96, 458, { s: 28, w: 800, a: a3 });
+    txt('Alberto Vailati, Luca Zinnato, Roberto Cerbino', 96, 506, { s: 22, c: '#dbe4f2', a: a3 });
+    txt('PLOS ONE 7(10): e47867 (2012)   doi:10.1371/journal.pone.0047867', 96, 542, { s: 20, c: '#4fd1ff', a: a3 });
+    txt('Footage: the authors (University of Milan). Photos: Luca Zinnato. Drawings are schematic. Computer-generated voice.', 96, 618, { s: 15, c: '#9fb0c8', a: a3 });
+  }
+  txt('Photo: Luca Zinnato', W - 18, H - 16, { s: 13, c: 'rgba(255,255,255,0.7)', al: 'right' });
+  kick(9, 'An archer and its bow', 'PLOS ONE, 2012', win(t, 0, 3.6, 0.6) * (1 - seg(t, 11.1, 11.7)));
+}
+
+/* ---------- timeline and captions ---------- */
+function mkWarp(K) {
+  var n = K.length, x = [], y = [], h = [], s = [], m = [], i;
+  for (i = 0; i < n; i++) { x.push(K[i][0]); y.push(K[i][1]); }
+  for (i = 0; i < n - 1; i++) { h[i] = x[i + 1] - x[i]; s[i] = (y[i + 1] - y[i]) / h[i]; }
+  m[0] = s[0]; m[n - 1] = s[n - 2];
+  for (i = 1; i < n - 1; i++) { var w1 = 2 * h[i] + h[i - 1], w2 = h[i] + 2 * h[i - 1]; m[i] = s[i - 1] > 0 && s[i] > 0 ? (w1 + w2) / (w1 / s[i - 1] + w2 / s[i]) : 0; }
+  return function (tt) {
+    if (tt <= x[0]) return y[0];
+    if (tt >= x[n - 1]) return y[n - 1];
+    var j = 0; while (j < n - 2 && tt > x[j + 1]) j++;
+    var u = (tt - x[j]) / h[j], u2 = u * u, u3 = u2 * u;
+    return (2 * u3 - 3 * u2 + 1) * y[j] + (u3 - 2 * u2 + u) * h[j] * m[j] + (3 * u2 - 2 * u3) * y[j + 1] + (u3 - u2) * h[j] * m[j + 1];
+  };
+}
+var CH = [
+  { name: 'Archer fish', f: sTitle, d: 7.1, D: 7.1, k: [[0, 0], [3.83, 3.83], [7.1, 7.1]],
+    c: [[0, 'Archer fish shoot down insects with a jet of water.'], [3.83, 'How can a fish this small hit so hard?']] },
+  { name: 'A hunter that shoots water', f: sHunt, d: 16.6, D: 16.602, k: [[0, 0], [0.3, 0.3], [6.84, 6.84], [12.012, 12.01], [16.602, 16.6]],
+    c: [[0.3, 'In the mangrove swamps where it lives, the archer fish hunts insects resting on the leaves above the water.'], [6.84, 'It squirts a precisely aimed jet from its mouth, then eats the prey when it falls.'], [12.012, 'In the lab, a fish fires shot after shot at a cricket.']] },
+  { name: 'A 250-year-old puzzle', f: sPuzzle, d: 22, D: 22.005, k: [[0, 0], [0.3, 0.3], [4.92, 4.92], [11.585, 11.58], [18.045, 18.04], [22.005, 22]],
+    c: [[0.3, 'Insects hold on tight, with a grip of about ten times their own weight.'], [4.92, 'The shooting was first described in 1764, and its power has puzzled scientists ever since.'], [11.585, 'Many looked inside the fish for a spring, like the elastic catapult that launches a chameleon\'s tongue.'], [18.045, 'But studies of its anatomy and muscles found none.']] },
+  { name: 'Filming the jet', f: sFilm, d: 20.8, D: 20.808, k: [[0, 0], [0.3, 0.3], [8.91, 8.91], [15.298, 15.29], [20.808, 20.8]],
+    c: [[0.3, 'In Milan, Alberto Vailati, Luca Zinnato and Roberto Cerbino filmed the jets of two fish with a high-speed camera.'], [8.91, 'A narrow slit above the tank made each fish line up with the window, so every jet was filmed from the side.'], [15.298, 'Thirty shots were measured frame by frame, at 1000 frames per second.']] },
+  { name: 'What the camera saw', f: sSaw, d: 20.9, D: 20.904, k: [[0, 0], [0.3, 0.3], [6.16, 6.16], [15.044, 15.04], [20.904, 20.9]],
+    c: [[0.3, 'The water leaves the mouth at about 2 metres per second, as a thin tail with a swelling head.'], [6.16, 'The tail is faster than the head, so the head keeps growing and speeding up, to about 4 metres per second within 15 thousandths of a second.'], [15.044, 'Then the head flies on an almost straight line, while the tail breaks into small drops.']] },
+  { name: 'A straight shot', f: sStraight, d: 29.6, D: 29.6, k: [[0, 0], [0.3, 0.3], [5.9, 5.9], [12.6, 12.6], [19.4, 19.4], [24.3, 24.3], [29.6, 29.6]],
+    c: [[0.3, 'Anything thrown is pulled down by gravity, so it should fly along a curve, a parabola.'], [5.9, 'Many such curves join the mouth to the prey: the slower the throw, the higher the aim, and the more the path bends.'], [12.6, 'The fish speeds up the water at its mouth and points straight at the prey, choosing the path that is almost a straight line.'], [19.4, 'Gravity shifts the head by only about half a millimetre, a tenth of its size.'], [24.3, 'With a straight path, aiming is quick: the fish just points at the prey.']] },
+  { name: 'Power from outside the fish', f: sPower, d: 24.7, D: 24.701, k: [[0, 0], [0.3, 0.3], [7.18, 7.18], [12.16, 12.16], [19.551, 19.55], [24.701, 24.7]],
+    c: [[0.3, 'At impact, the head of the jet carries about 3000 watts per kilogram of the muscles that launched it.'], [7.18, 'A vertebrate muscle can deliver at most about 500: six times less.'], [12.16, 'Yet the power fed into the head stays below what the muscles can give: the boost happens in the water, outside the fish.'], [19.551, 'The force of the blow is at least five times the grip of most insects.']] },
+  { name: 'How the water does it', f: sHow, d: 27, D: 27.004, k: [[0, 0], [0.3, 0.3], [2.401, 2.4], [8.791, 8.79], [13.174, 13.17], [22.294, 22.29], [27.004, 27]],
+    c: [[0.3, 'Two effects work together.'], [2.401, 'Water that leaves the mouth later is faster: it catches up with the water ahead and piles up at the head.'], [8.791, 'Meanwhile, surface tension pulls the column of water into drops.'], [13.174, 'Alone, the first would spread the water into a sheet, the second into a spray of drops. Together, they make one big drop that strikes all at once.'], [22.294, 'The same physics shapes the drops fired by inkjet printers.']] },
+  { name: 'What came next', f: sNext, d: 31.7, D: 31.703, k: [[0, 0], [0.3, 0.3], [2.742, 2.74], [13.142, 13.14], [22.303, 22.3], [31.703, 31.7]],
+    c: [[0.3, 'Other groups took the story further.'], [2.742, 'In 2014, Peggy Gerullis and Stefan Schuster showed that the fish tune the opening of their mouth, so that the water gathers just before it hits, near or far.'], [13.142, 'In 2015, Morgan Burnette and Miriam Ashley-Ross found that the force at the target barely drops, even nearly six body lengths away.'], [22.303, 'Today the work is cited in studies of jets and drops, of nozzles and water-jetting robots, and of other animals that squirt fluids.']] },
+  { name: 'An archer and its bow', f: sBow, d: 15.5, D: 15.503, k: [[0, 0], [0.3, 0.3], [4.683, 4.68], [11.483, 11.48], [15.503, 15.5]],
+    c: [[0.3, 'Toxotes, the fish\'s scientific name, means archer in Greek.'], [4.683, 'Like an archer with a bow, the fish uses a tool outside its body: a jet of water shaped to hit hard.'], [11.483, 'The study was published in PLOS ONE in 2012.']] }
+];
+var TOT = 0; for (var ci = 0; ci < CH.length; ci++) { CH[ci].t0 = TOT; TOT += CH[ci].D; CH[ci].w = mkWarp(CH[ci].k); }
+function realAt(c, sc) { var a = 0, b = c.D; for (var j = 0; j < 40; j++) { var mm = (a + b) / 2; if (c.w(mm) < sc) a = mm; else b = mm; } return b; }
+var POSTER = realAt(CH[0], 3.2);
+function idx(tt) { for (var i = CH.length - 1; i >= 0; i--) if (tt >= CH[i].t0) return i; return 0; }
+function capAt(c, tl) { var s = c.c[0][1]; for (var k = 0; k < c.c.length; k++) if (tl >= c.c[k][0] - 0.001) s = c.c[k][1]; return s; }
+function burnCap(s) {
+  var g = ctx.createLinearGradient(0, 560, 0, H); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,0.8)'); ctx.fillStyle = g; ctx.fillRect(0, 560, W, 160);
+  ctx.font = '500 26px ' + FONT; var words = s.split(' '), ls = [], cur = '';
+  for (var i = 0; i < words.length; i++) { var tt = cur ? cur + ' ' + words[i] : words[i]; if (ctx.measureText(tt).width > 1080 && cur) { ls.push(cur); cur = words[i]; } else cur = tt; }
+  if (cur) ls.push(cur);
+  var y0 = H - 28 - (ls.length - 1) * 34; for (i = 0; i < ls.length; i++) txt(ls[i], 640, y0 + i * 34, { s: 26, w: 500, al: 'center', sh: 1 });
+}
+function render(tt) {
+  tt = clamp(tt, 0, TOT - 0.001); GT = tt; var i = idx(tt), c = CH[i], tl = tt - c.t0;
+  ctx.setTransform(SC, 0, 0, SC, 0, 0); ctx.globalAlpha = 1; ctx.fillStyle = '#000000'; ctx.fillRect(0, 0, W, H);
+  ctx.save(); c.f(c.w(tl)); ctx.restore();
+  var fin = i === 0 ? 0 : 1 - seg(tl, 0, 0.5), fout = i === CH.length - 1 ? 0 : seg(tl, c.D - 0.5, c.D), fa = Math.max(fin, fout);
+  if (fa > 0) { ctx.globalAlpha = fa; ctx.fillStyle = '#000000'; ctx.fillRect(0, 0, W, H); ctx.globalAlpha = 1; }
+  if (BURN) burnCap(capAt(c, tl));
+}
+
+/* ---------- player ---------- */
+function el(id) { return document.getElementById(id); }
+var gx = el('gx'), stage = el('stage'), big = el('big'), bPlay = el('play'), bPrev = el('prev'), bNext = el('next'), bFs = el('fs');
+var track = el('track'), fill = el('fill'), knob = el('knob'), ticks = el('ticks'), time = el('time'), chap = el('chap'), cap = el('cap'), icon = el('playIcon');
+var PLAY = 'M7 4.5v15l13-7.5z', PAUSE = 'M6 5h4v14H6zm8 0h4v14h-4z';
+var t = 0, playing = false, started = false, last = 0, raf = 0, lastCap = '';
+/* ---------- voice ----------
+   The MP3 sits next to this page. It plays through an audio element; where a viewer blocks
+   that, the same bytes are fetched and played through the Web Audio API. */
+var bVoice = el('voice'), vOn = el('vOn'), vOff = el('vOff'), unmute = el('unmute'), vnote = el('vnote');
+var VOICE = Q.get('voice') !== '0' && !BURN, ENG = 'none', vSync = 0, VSRC = BASE + 'voice.mp3';
+var au = null, auLive = false, auReady = false, auTimer = 0, wa = null, noteTimer = 0;
+function vNote(msg) { vnote.textContent = msg; vnote.hidden = false; clearTimeout(noteTimer); noteTimer = setTimeout(function () { vnote.hidden = true; }, 9000); }
+function vNoSound() { VOICE = false; vNote('The voice cannot play in this viewer. Open the page in a web browser to hear it.'); ui(); }
+function vFail() { ENG = 'none'; au = null; auLive = false; if (playing && VOICE) vNoSound(); else ui(); }
+function toWebAudio() {
+  if (ENG === 'webaudio') return;
+  if (au) { var old = au; au = null; auLive = false; try { old.pause(); } catch (err) {} }
+  var AC = window.AudioContext || window.webkitAudioContext;
+  if (!AC || !window.fetch) { vFail(); return; }
+  ENG = 'webaudio'; wa = { ctx: null, buf: null, src: null, at: 0, off: 0 };
+  try { wa.ctx = new AC(); } catch (err) { vFail(); return; }
+  fetch(VSRC).then(function (r) { return r.arrayBuffer(); }).then(function (ab) {
+    return new Promise(function (ok, bad) { var p = wa.ctx.decodeAudioData(ab, ok, bad); if (p && p.then) p.then(ok, bad); });
+  }).then(function (buf) { if (ENG === 'webaudio' && !wa.buf) { wa.buf = buf; vPlay(); } }, function () { if (ENG === 'webaudio' && !wa.buf) vFail(); });
+}
+(function () {
+  if (BURN) return;
+  try {
+    var a = new Audio(); a.preload = 'auto';
+    a.addEventListener('playing', function () { if (this === au) { auLive = true; clearTimeout(auTimer); } });
+    a.addEventListener('pause', function () { if (this === au) auLive = false; });
+    a.addEventListener('waiting', function () { if (this === au) auLive = false; });
+    a.addEventListener('seeking', function () { if (this === au) auLive = false; });
+    a.addEventListener('seeked', function () { if (this === au) auLive = !au.paused; });
+    a.addEventListener('error', function () { if (this === au) toWebAudio(); });
+    au = a; ENG = 'media';
+    memSrc(VSRC, function (u) { if (au !== a) return; a.src = u; auReady = true; if (playing && VOICE && ENG === 'media') vPlay(); });
+  } catch (err) { au = null; toWebAudio(); }
+})();
+if (BURN) { VOICE = false; bVoice.style.display = 'none'; }
+function waStop() { if (wa && wa.src) { var sn = wa.src; wa.src = null; try { sn.stop(); } catch (err) {} try { sn.disconnect(); } catch (err) {} } }
+function vPlay() {
+  if (!VOICE || !playing || t >= TOT - 0.05) return;
+  vSync = 3;
+  if (ENG === 'media') {
+    if (!auReady) return;
+    try { if (Math.abs(au.currentTime - t) > 0.05) au.currentTime = t; } catch (err) {}
+    if (au.paused) {
+      var p = au.play();
+      if (p && p.catch) p.catch(function (e) {
+        var nm = e && e.name;
+        if (nm === 'NotAllowedError') { VOICE = false; unmute.hidden = false; ui(); }
+        else if (nm !== 'AbortError') toWebAudio();
+      });
+      clearTimeout(auTimer);
+      auTimer = setTimeout(function () { if (ENG === 'media' && playing && VOICE && !auLive) toWebAudio(); }, 3000);
+    }
+  } else if (ENG === 'webaudio') {
+    var cx = wa.ctx;
+    if (cx.state !== 'running' && cx.resume) {
+      try { var r = cx.resume(); if (r && r.catch) r.catch(function () {}); } catch (err) {}
+      setTimeout(function () { if (ENG === 'webaudio' && playing && VOICE && wa.ctx.state !== 'running') unmute.hidden = false; }, 900);
+    }
+    if (!wa.buf) return;
+    waStop();
+    var sn = cx.createBufferSource(); sn.buffer = wa.buf; sn.connect(cx.destination);
+    var off = Math.max(0, Math.min(t, wa.buf.duration - 0.05)); sn.start(0, off);
+    wa.src = sn; wa.at = cx.currentTime; wa.off = off;
+  } else vNoSound();
+}
+function vPause() { clearTimeout(auTimer); if (ENG === 'media') { if (au && !au.paused) au.pause(); } else if (ENG === 'webaudio') waStop(); }
+function vNow() {
+  if (!VOICE) return -1;
+  if (ENG === 'media') return auLive && au && !au.paused ? au.currentTime : -1;
+  if (ENG === 'webaudio' && wa.src && wa.ctx.state === 'running') return wa.off + wa.ctx.currentTime - wa.at;
+  return -1;
+}
+function fmt(s) { s = Math.max(0, Math.floor(s)); return Math.floor(s / 60) + ':' + (s % 60 < 10 ? '0' : '') + (s % 60); }
+for (ci = 1; ci < CH.length; ci++) { var tk = document.createElement('div'); tk.className = 'gx-tick'; tk.style.left = (CH[ci].t0 / TOT * 100) + '%'; ticks.appendChild(tk); }
+track.setAttribute('aria-valuemax', String(Math.round(TOT)));
+var ol = el('transcript');
+for (ci = 0; ci < CH.length; ci++) { var li = document.createElement('li'), bb = document.createElement('strong'); bb.textContent = (ci === 0 ? 'Introduction' : CH[ci].name) + '. '; li.appendChild(bb); li.appendChild(document.createTextNode(CH[ci].c.map(function (x) { return x[1]; }).join(' '))); ol.appendChild(li); }
+function ui() {
+  var p = t / TOT * 100; fill.style.width = p + '%'; knob.style.left = p + '%'; time.textContent = fmt(t) + ' / ' + fmt(TOT);
+  var i = idx(Math.min(t, TOT - 0.001)), c = CH[i], s = capAt(c, Math.min(t, TOT - 0.001) - c.t0);
+  track.setAttribute('aria-valuenow', String(Math.round(t))); track.setAttribute('aria-valuetext', fmt(t) + ', ' + c.name);
+  if (s !== lastCap) { cap.textContent = s; chap.textContent = i === 0 ? 'Archer fish | PLOS ONE, 2012' : (i + ' / ' + (CH.length - 1) + ' | ' + c.name); lastCap = s; }
+  icon.setAttribute('d', playing ? PAUSE : PLAY); bPlay.setAttribute('aria-label', playing ? 'Pause' : 'Play');
+  vOn.setAttribute('display', VOICE ? 'inline' : 'none'); vOff.setAttribute('display', VOICE ? 'none' : 'inline');
+  cap.parentNode.setAttribute('aria-live', VOICE && playing ? 'off' : 'polite');
+  bVoice.setAttribute('aria-pressed', VOICE ? 'true' : 'false'); bVoice.title = VOICE ? 'Voice on (M)' : 'Voice off (M)';
+  big.hidden = playing || (started && t < TOT - 0.05);
+}
+function draw() { if (typeof TOT === 'undefined' || !CH.length) return; render(started ? t : POSTER); }
+function loop(now) {
+  raf = 0; if (!playing) return;
+  var dt = Math.min(0.1, (now - last) / 1000); last = now; t += dt;
+  var vt = vNow();
+  if (vt >= 0) {
+    var d = vt - t;
+    if (vSync > 0) { if (Math.abs(d) > 0.15) { vSync--; if (ENG === 'media') { try { au.currentTime = t; } catch (err) {} } } else vSync = 0; }
+    else if (Math.abs(d) > 0.3) t = vt; else t += d * 0.08;
+  }
+  if (t >= TOT) { if (LOOP) { t = 0; vPlay(); } else { t = TOT; playing = false; vPause(); } }
+  syncVideos(); draw(); ui(); if (playing) raf = requestAnimationFrame(loop);
+}
+function play() { if (t >= TOT - 0.05) t = 0; started = true; playing = true; last = performance.now(); vPlay(); syncVideos(); if (!raf) raf = requestAnimationFrame(loop); draw(); ui(); }
+function pause() { playing = false; vPause(); syncVideos(); draw(); ui(); }
+function toggle() { if (playing) pause(); else play(); }
+function seek(x) { t = clamp(x, 0, TOT); started = true; if (playing) vPlay(); syncVideos(); draw(); ui(); }
+function toggleVoice() { VOICE = !VOICE; unmute.hidden = true; vnote.hidden = true; if (VOICE) vPlay(); else vPause(); ui(); }
+function posToT(e) { var r = track.getBoundingClientRect(); return clamp((e.clientX - r.left) / r.width, 0, 1) * TOT; }
+var dragging = false;
+track.addEventListener('pointerdown', function (e) { dragging = true; try { track.setPointerCapture(e.pointerId); } catch (err) {} seek(posToT(e)); });
+track.addEventListener('pointermove', function (e) { if (dragging) seek(posToT(e)); });
+track.addEventListener('pointerup', function () { dragging = false; });
+track.addEventListener('pointercancel', function () { dragging = false; });
+track.addEventListener('keydown', function (e) {
+  if (e.key === 'ArrowRight') { seek(t + 5); e.preventDefault(); } else if (e.key === 'ArrowLeft') { seek(t - 5); e.preventDefault(); }
+  else if (e.key === 'Home') { seek(0); e.preventDefault(); } else if (e.key === 'End') { seek(TOT); e.preventDefault(); }
+  else if (e.key === ' ' || e.key === 'Enter') { toggle(); e.preventDefault(); }
+  else if (e.key === 'm' || e.key === 'M') { toggleVoice(); e.preventDefault(); }
+});
+bPlay.addEventListener('click', toggle);
+bVoice.addEventListener('click', toggleVoice);
+unmute.addEventListener('click', function (e) { e.stopPropagation(); VOICE = true; unmute.hidden = true; if (!playing) play(); else vPlay(); ui(); });
+document.addEventListener('visibilitychange', function () { if (document.hidden && playing) pause(); });
+big.addEventListener('click', function (e) { e.stopPropagation(); play(); });
+stage.addEventListener('click', toggle);
+bPrev.addEventListener('click', function () { var i = idx(Math.min(t, TOT - 0.001)), tl = t - CH[i].t0; seek(tl > 1.5 || i === 0 ? CH[i].t0 : CH[i - 1].t0); });
+bNext.addEventListener('click', function () { var i = idx(Math.min(t, TOT - 0.001)); if (i < CH.length - 1) seek(CH[i + 1].t0); });
+var canFs = !!(gx.requestFullscreen || gx.webkitRequestFullscreen);
+if (!canFs) bFs.style.display = 'none';
+bFs.addEventListener('click', function () {
+  if (document.fullscreenElement || document.webkitFullscreenElement) { (document.exitFullscreen || document.webkitExitFullscreen).call(document); }
+  else { (gx.requestFullscreen || gx.webkitRequestFullscreen).call(gx); }
+});
+function postH() { try { if (window.parent && window.parent !== window) window.parent.postMessage({ archerfishHeight: Math.ceil(gx.getBoundingClientRect().height) }, '*'); } catch (err) {} }
+el('more').addEventListener('toggle', postH);
+function resize() {
+  var w = cv.clientWidth || W, dpr = Math.min(window.devicePixelRatio || 1, 2), pw = Math.round(Math.min(w * dpr, 1920));
+  if (cv.width !== pw) { cv.width = pw; cv.height = Math.round(pw * 9 / 16); }
+  SC = cv.width / W; LS = BURN ? 1 : clamp(0.62 / (w / W), 1, 1.45);
+  draw(); postH();
+}
+window.addEventListener('resize', resize);
+document.addEventListener('fullscreenchange', resize);
+if (window.ResizeObserver) new ResizeObserver(resize).observe(stage);
+/* For checks and video export: render a moment once its footage frames are ready. */
+function renderAt(x) {
+  started = true; t = clamp(x, 0, TOT);
+  var want = wanted(t), keys = Object.keys(want), pend = [];
+  keys.forEach(function (k) {
+    var v = VID[k], d = Math.max(0, Math.min(want[k].c, (v.duration || 99) - 0.05));
+    if (!v.paused) v.pause();
+    if (Math.abs(v.currentTime - d) > 0.004 || v.readyState < 2) pend.push(new Promise(function (ok) { var done = false; var f = function () { if (!done) { done = true; v.removeEventListener('seeked', f); ok(); } }; v.addEventListener('seeked', f); setTimeout(f, 2500); try { v.currentTime = d; } catch (err) { f(); } }));
+  });
+  return Promise.all(pend).then(function () { render(t); ui(); return t; });
+}
+window.ARCHERFISH = { duration: TOT, time: function () { return t; }, voiceStatus: function () { return { engine: ENG, on: VOICE, clock: vNow() }; }, chapters: CH.map(function (c) { return { name: c.name, start: c.t0, duration: c.D }; }), render: function (x) { started = true; t = clamp(x, 0, TOT); render(t); ui(); }, renderAt: renderAt, imagesReady: function () { return Object.keys(IMGSRC).every(function (k) { return !!IMG[k]; }); } };
+resize(); ui();
+var st = parseFloat(Q.get('t')); if (st > 0) seek(st);
+if (AUTO && !REDUCED) {
+  if (window.IntersectionObserver) { var io = new IntersectionObserver(function (en) { if (en[0].isIntersecting && !started) { play(); io.disconnect(); } }, { threshold: 0.5 }); io.observe(gx); } else play();
+}
+})();
+</script>
+</body>
+</html>

@@ -32,6 +32,7 @@ PAGES = [
     ("research/index.html", "research.html", "Research"),
     ("funding/index.html", "funding.html", "Funding"),
     ("gradflex/index.html", "gradflex.html", "GRADFLEX"),
+    ("archerfish/index.html", "archerfish.html", "Archer fish"),
     ("publications/index.html", "publications.html", "Publications"),
     ("talks/index.html", "talks.html", "Talks"),
     ("teaching/index.html", "teaching.html", "Teaching"),
@@ -45,8 +46,8 @@ PAGES = [
 ]
 # Pages that are not in the main menu: the legal notice (reached from the footer), the page for
 # Stefano Mazzoni (reached from the Supervision page), the funding page (reached from the Research page)
-# and the GRADFLEX animation (reached from the Research, Approach and Funding pages)
-FOOTER_ONLY = {"Legal notice and privacy", "Stefano Mazzoni", "Funding", "GRADFLEX"}
+# and the GRADFLEX and archer fish animations (reached from the Research, Approach, Funding and News pages)
+FOOTER_ONLY = {"Legal notice and privacy", "Stefano Mazzoni", "Funding", "GRADFLEX", "Archer fish"}
 # Pages built outside the templates (copied from static/) that still get a place in the main menu:
 # (output path, menu label, put after this label). The DDM pages are assembled by ddm/build.py into
 # static/ddm/ (landing page index.html, sizing/ and swimmers/); this build writes the main menu into them.
@@ -243,6 +244,7 @@ def main(check=False, preview=False):
     research = load_yaml("research.yaml")
     funding = load_yaml("funding.yaml")
     gradflex = load_yaml("gradflex.yaml")
+    archerfish = load_yaml("archerfish.yaml")
     teaching = load_yaml("teaching.yaml")
     news = load_yaml("news.yaml")
     talks_doc = load_yaml("talks.yaml")
@@ -488,7 +490,7 @@ def main(check=False, preview=False):
         revision = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=ROOT, capture_output=True, text=True, check=True).stdout.strip()
     except (OSError, subprocess.CalledProcessError):
         revision = "local"
-    ctx = dict(profile=profile, about=about, research=research, funding=funding, gradflex=gradflex, teaching=teaching,
+    ctx = dict(profile=profile, about=about, research=research, funding=funding, gradflex=gradflex, archerfish=archerfish, teaching=teaching,
                news=news, pubs=pubs, pub_groups=pub_groups, selected=selected,
                years=years, stats=stats, current_roles=current_roles, people_groups=people_groups, visiting_scientists=visiting_scientists,
                approach=approach, review_chart=review_chart, review_max=review_max, papers_in_span=papers_in_span, review_ratio=review_ratio, ratio_max=ratio_max, group_news=group_news, nav=nav, visuals=visuals, pub_strip=pub_strip, pub_strip_max=pub_strip_max,
