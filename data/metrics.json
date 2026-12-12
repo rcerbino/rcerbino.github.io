@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07",
+ "updated": "2026-12-12",
  "total_citations": 5051,
  "papers": {
   "10.1038/s41467-026-77357-8": {
@@ -29,6 +29,7 @@
    "semantic_scholar": 3,
    "influential": 1,
    "s2_url": "https://www.semanticscholar.org/paper/cad7c3abd430e16269d6b0fb4a0e05184929044c",
+   "free_pdf": "https://www.sciencedirect.com/science/article/pii/S0021979726010192/pdf",
    "fwci": 7.08,
    "top1": false,
    "top10": true
@@ -88,6 +89,7 @@
    "semantic_scholar": 1,
    "influential": 0,
    "s2_url": "https://www.semanticscholar.org/paper/1eb5a417a227ebb949e0e3522e1681fbb6b58327",
+   "free_pdf": "https://pubs.rsc.org/en/content/articlepdf/2025/SM/D4SM01390E",
    "fwci": 0.93,
    "top1": false,
    "top10": false
@@ -293,6 +295,7 @@
    "semantic_scholar": 12,
    "influential": 0,
    "s2_url": "https://www.semanticscholar.org/paper/29250aa71c3502195b784000848f1777328b74c2",
+   "free_pdf": "https://www.frontiersin.org/articles/10.3389/fphy.2022.893777/pdf",
    "fwci": 0.9,
    "top1": false,
    "top10": false
@@ -723,7 +726,7 @@
   "10.1073/pnas.1304632110": {
    "citations": 238,
    "citation_source": "Crossref",
-   "semantic_scholar": 212,
+   "semantic_scholar": 215,
    "influential": 14,
    "s2_url": "https://www.semanticscholar.org/paper/96267e465df2a8ac629ad95aa09d39031a556568",
    "free_pdf": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3785745/",
@@ -980,7 +983,7 @@
   "10.1038/nphys837": {
    "citations": 113,
    "citation_source": "Crossref",
-   "semantic_scholar": 101,
+   "semantic_scholar": 102,
    "influential": 3,
    "s2_url": "https://www.semanticscholar.org/paper/412be7cfee199d71d9522995365dccfd7742d340",
    "fwci": 5.04,
