@@ -49,6 +49,9 @@ PAGES = [
 # these items or is reached from the footer (the legal notice) or from another page (Stefano Mazzoni,
 # from the Supervision page).
 MENU = ["Home", "About", "Research", "Publications", "Teaching", "Explore", "News", "Contact"]
+# Menu text where it differs from the page's own name: the Publications item covers the talks too
+# (the page keeps its name, in its title and its tab).
+MENU_TEXT = {"Publications": "Papers and talks"}
 # Pages grouped under a menu item: the menu item stays marked on each of them, and a row of tabs under
 # the page title links them (page label, tab text; the menu item's own page first).
 SECTIONS = {
@@ -493,12 +496,13 @@ def main(check=False, preview=False):
 
     env.globals["link"] = link
     path_of = {label: path for path, _, label in PAGES}
-    nav = [(link(path_of[label]), label) for label in MENU]
+    # (link, page label, text shown in the menu)
+    nav = [(link(path_of[label]), label, MENU_TEXT.get(label, label)) for label in MENU]
     for path, label, after in EXTRA_PAGES:
         if after is None:
             continue
-        i = next(k for k, (_, l) in enumerate(nav) if l == after)
-        nav.insert(i + 1, (link(path), label))
+        i = next(k for k, (_, l, _) in enumerate(nav) if l == after)
+        nav.insert(i + 1, (link(path), label, label))
 
     def tabs_for(label):
         """The tabs under the title of a page grouped under a menu item: (link, text, is this page)."""
@@ -528,6 +532,7 @@ def main(check=False, preview=False):
         depth = path.count("/")
         html = env.get_template(template).render(
             **ctx, page=label, section=SECTION_OF.get(label, label), tabs=tabs_for(label),
+            section_text=MENU_TEXT.get(SECTION_OF.get(label, label), SECTION_OF.get(label, label)),
             root="../" * depth, path=path.replace("index.html", ""))
         target = OUT / path
         target.parent.mkdir(parents=True, exist_ok=True)
@@ -547,7 +552,7 @@ def main(check=False, preview=False):
         menu = SECTION_OF.get(label, label)
         items = "\n".join(f'        <li><a href="{root}{href}"'
                           + (' aria-current="page"' if lab == label else ' aria-current="true"' if lab == menu else "")
-                          + f">{lab}</a></li>" for href, lab in nav if lab != "Home")
+                          + f">{text}</a></li>" for href, lab, text in nav if lab != "Home")
         html = html.replace("<!--SITE-NAV-->", items)
         # the same versioned style sheet as the template pages, and the revision in the head and the footer
         html = html.replace('css/fonts.css"', asset("css/fonts.css") + '"')

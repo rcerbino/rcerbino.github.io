@@ -190,14 +190,15 @@ approves them.
 
 ## Menu and sections
 
-The main menu has seven items (`MENU` in `build.py`): About, Research, Publications, Teaching,
-Explore, News, Contact. Keep it at seven. Every other page sits under one of them (`SECTIONS` and
+The main menu has seven items (`MENU` in `build.py`): About, Research, Papers and talks, Teaching,
+Explore, News, Contact. "Papers and talks" is the menu text of the Publications page (`MENU_TEXT`); the
+page itself keeps the name Publications, in its title and its tab. Keep the menu at seven items. Every other page sits under one of them (`SECTIONS` and
 `SECTION_OF` in `build.py`): the menu item stays marked on it, and the pages listed in `SECTIONS`
 show a row of tabs under their title:
 
 - About: About (tab "Bio and CV"), Approach, Service
 - Research: Research, Funding
-- Publications: Publications, Talks
+- Papers and talks: Publications, Talks
 - Teaching: Teaching, Supervision
 - Explore: the Explore page (/explore/, titled "Science in motion") shows one card per animation or
   interactive page (`content/explore.yaml`); the GRADFLEX, archer fish and DDM pages sit under it, without tabs.

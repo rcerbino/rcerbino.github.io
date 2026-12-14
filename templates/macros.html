@@ -52,7 +52,7 @@
   <div class="page-head-text">
     <h1>{{ title }}</h1>
     {% if tabs %}
-    <nav class="section-tabs" aria-label="Pages under {{ section }}">
+    <nav class="section-tabs" aria-label="Pages under {{ section_text or section }}">
       {% for href, text, here in tabs %}<a href="{{ root }}{{ href }}"{% if here %} aria-current="page"{% endif %}>{{ text }}</a>{% endfor %}
     </nav>
     {% endif %}
