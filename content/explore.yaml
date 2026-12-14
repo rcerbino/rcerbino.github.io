@@ -1,0 +1,51 @@
+# The Explore page (/explore/), "Explore" in the main menu: the animations and
+# the interactive pages, one card each. The pages of the cards (GRADFLEX, archer
+# fish, DDM) sit under Explore: the menu item stays marked on them.
+#
+# A new animation or interactive page gets: a card here, with a still of
+# 800 x 450 pixels (static/img/<page>/poster.jpg); its entry in PAGES and a line
+# in SECTION_OF in build.py; a round header in content/visuals.yaml; a search
+# description in content/profile.yaml.
+#
+# kind: "Watch" (a still with a play mark) or "Try it" (no play mark); length:
+# the running time of an animation, kept on one line after meta.
+# Site text rules apply: plain words, ASCII only, no working notes on the page.
+
+title: Science in motion
+
+intro: >-
+  Much of my research is about how things move. Here you can watch some of
+  that work, told in short animations, and try one of our methods on
+  experiments simulated in your browser.
+
+cards:
+  - href: ddm/
+    img: img/ddm/poster.jpg
+    kind: Try it
+    label: DDM, hands on
+    meta: Interactive pages that run in your browser
+    text: >-
+      Differential Dynamic Microscopy (DDM) turns an ordinary microscope movie
+      into a measurement of how things move. Choose a sample, record a
+      simulated movie and follow the analysis step by step, from sizing
+      particles to moving tissues.
+  - href: gradflex/
+    img: img/gradflex/poster.jpg
+    kind: Watch
+    label: "GRADFLEX: from launch to landing"
+    meta: An animation with narration and captions
+    length: 2 min 43 s
+    text: >-
+      Our first space experiment, flown on the FOTON-M3 satellite in 2007 to
+      find out how large the fluctuations in a thin liquid layer grow when
+      gravity is gone.
+  - href: archerfish/
+    img: img/archerfish/poster.jpg
+    kind: Watch
+    label: How archer fish hit so hard
+    meta: An animation with narration and captions
+    length: 3 min 35 s
+    text: >-
+      Our 2012 study, with Alberto Vailati and Luca Zinnato, of the jet of water
+      that archer fish use to knock insects off leaves, and the work that
+      followed.

@@ -45,11 +45,17 @@
 {% endif %}
 {% endmacro %}
 
-{# Page title, lede and the round picture, for every inner page. #}
+{# Page title, lede and the round picture, for every inner page. Pages grouped under a menu item
+   (SECTIONS in build.py) get a row of tabs under the title: import this macro "with context". #}
 {% macro page_head(title, lede, v, root) %}
 <header class="page-head">
   <div class="page-head-text">
     <h1>{{ title }}</h1>
+    {% if tabs %}
+    <nav class="section-tabs" aria-label="Pages under {{ section }}">
+      {% for href, text, here in tabs %}<a href="{{ root }}{{ href }}"{% if here %} aria-current="page"{% endif %}>{{ text }}</a>{% endfor %}
+    </nav>
+    {% endif %}
     {% if lede %}<p class="lede">{{ lede }}</p>{% endif %}
     {% if caller %}{{ caller() }}{% endif %}
   </div>

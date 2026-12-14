@@ -31,7 +31,7 @@
     <nav class="site-nav" aria-label="Main">
       <ul>
       {% for href, label in nav if label != "Home" %}
-        <li><a href="{{ root }}{{ href }}"{% if label == page %} aria-current="page"{% endif %}>{{ label }}</a></li>
+        <li><a href="{{ root }}{{ href }}"{% if label == page %} aria-current="page"{% elif label == section %} aria-current="true"{% endif %}>{{ label }}</a></li>
       {% endfor %}
       </ul>
     </nav>

@@ -13,6 +13,7 @@ GitHub (pencil icon), commit, and the site rebuilds in about a minute.
 - `research.yaml` - research themes, lab, grants
 - `teaching.yaml` - courses, teaching innovation, mentoring
 - `news.yaml` - news and talks
+- `explore.yaml` - the Explore page (Science in motion): one card per animation or interactive page
 
 Publications come from ORCID automatically. To mark a paper as selected, a
 review or a cover, or to hide one, edit `data/publications_overrides.yaml`.

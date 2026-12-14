@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% from "macros.html" import pub_item, page_head %}
+{% from "macros.html" import pub_item, page_head with context %}
 {% block content %}
 {% call page_head("Publications", None, visuals.heads[page], root) %}
   <p>{{ stats.total }} publications since {{ stats.first_year }}, including {{ stats.peer }} journal articles and reviews.

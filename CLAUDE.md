@@ -188,6 +188,26 @@ approves them.
   keeps the text and links to it. Reference letters and declined invitations are
   not listed. The page has no header image, and says that its lists are partial.
 
+## Menu and sections
+
+The main menu has seven items (`MENU` in `build.py`): About, Research, Publications, Teaching,
+Explore, News, Contact. Keep it at seven. Every other page sits under one of them (`SECTIONS` and
+`SECTION_OF` in `build.py`): the menu item stays marked on it, and the pages listed in `SECTIONS`
+show a row of tabs under their title:
+
+- About: About (tab "Bio and CV"), Approach, Service
+- Research: Research, Funding
+- Publications: Publications, Talks
+- Teaching: Teaching, Supervision
+- Explore: the Explore page (/explore/, titled "Science in motion") shows one card per animation or
+  interactive page (`content/explore.yaml`); the GRADFLEX, archer fish and DDM pages sit under it, without tabs.
+
+The page for Stefano Mazzoni has no tabs and no marked menu item; the legal notice is in the footer.
+The page addresses did not change when the menu was reorganized (December 2026). A new page goes in
+`PAGES` and then in `SECTIONS` (with a tab) or in `SECTION_OF` (no tab); a template that calls
+`page_head` imports it `with context`, or its tabs do not show. A new animation or interactive page
+also gets a card on the Explore page (the steps are at the top of `content/explore.yaml`).
+
 ## Where things live
 
 | What | File |
@@ -195,9 +215,10 @@ approves them.
 | Name, title, contact, IDs, citation figures | `content/profile.yaml` |
 | Biography, CV, service and roles | `content/about.yaml` |
 | Research themes, lab | `content/research.yaml` |
-| Funding page (/funding/, linked from the Research page, not in the menu) and the current projects shown on the Research page: grants, fellowships and contracts. Rules at the top of the file: amount = what came to the group or unit, with `amount_note` when it is something else; no amounts for team-member projects; companies never named; the figure at the top is counted by the template from the `place: vienna` amounts (never write it by hand); no working notes on the page. The full map with sources is the Sheet "Funding map - Roberto Cerbino" and `claude/funding-inventory.md` in the claude.ai project. Template `templates/funding.html` | `content/funding.yaml` |
-| GRADFLEX page (/gradflex/, linked from the Research space theme with a still, the Approach space section, the Funding entry and News; not in the menu): page text here, template `templates/gradflex.html`. The animation is the self-contained `static/gradflex/animation.html` (drawings, captions, transcript and voice inside it); how the voice is made and redone: `gradflex/README.md` | `content/gradflex.yaml` |
-| Archer fish page (/archerfish/, linked from the Research Living matter theme with a still, the Approach section "Have fun and enjoy the ride" and News; not in the menu): page text here, template `templates/archerfish.html`. The player is `static/archerfish/animation.html` with its media in `static/archerfish/media/` (footage, photos, drawings, voice); how it was made and how the voice is redone: `archerfish/README.md` | `content/archerfish.yaml` |
+| Explore page (/explore/, "Science in motion"): one card per animation or interactive page, each with a still of 800 x 450 pixels (the DDM card's still, `static/img/ddm/poster.jpg`, shows the first three steps drawn on the DDM landing page: movie, difference, Fourier map). Template `templates/explore.html` | `content/explore.yaml` |
+| Funding page (/funding/, under Research in the menu, with a tab beside Research, and linked from the Research page) and the current projects shown on the Research page: grants, fellowships and contracts. Rules at the top of the file: amount = what came to the group or unit, with `amount_note` when it is something else; no amounts for team-member projects; companies never named; the figure at the top is counted by the template from the `place: vienna` amounts (never write it by hand); no working notes on the page. The full map with sources is the Sheet "Funding map - Roberto Cerbino" and `claude/funding-inventory.md` in the claude.ai project. Template `templates/funding.html` | `content/funding.yaml` |
+| GRADFLEX page (/gradflex/, linked from the Research space theme with a still, the Approach space section, the Funding entry and News; under Explore in the menu, with a card on the Explore page): page text here, template `templates/gradflex.html`. The animation is the self-contained `static/gradflex/animation.html` (drawings, captions, transcript and voice inside it); how the voice is made and redone: `gradflex/README.md` | `content/gradflex.yaml` |
+| Archer fish page (/archerfish/, linked from the Research Living matter theme with a still, the Approach section "Have fun and enjoy the ride" and News; under Explore in the menu, with a card on the Explore page): page text here, template `templates/archerfish.html`. The player is `static/archerfish/animation.html` with its media in `static/archerfish/media/` (footage, photos, drawings, voice); how it was made and how the voice is redone: `archerfish/README.md` | `content/archerfish.yaml` |
 | Courses, teaching innovation, mentoring | `content/teaching.yaml` |
 | News | `content/news.yaml` |
 | Service page: boards, committees, juries, theses and habilitations evaluated, promotion and hiring cases; the rules for what may be named are at the top of the file | `content/service.yaml` |
@@ -219,7 +240,9 @@ approves them.
 "DDM, hands on" is a set of self-contained pages that simulate DDM experiments and analyse them in the
 visitor's browser (nothing is uploaded, no outside service is contacted). Sources are in `ddm/`;
 `python3 ddm/build.py` assembles them into `static/ddm/`, which is committed and copied to the site, and
-`build.py` then writes the main menu into each page (marker `<!--SITE-NAV-->`, entries in `EXTRA_PAGES`).
+`build.py` then writes the main menu into each page (marker `<!--SITE-NAV-->`, entries in `EXTRA_PAGES`),
+with Explore marked: the DDM pages sit under Explore and have no menu item of their own (each source page
+styles the marked item with `.site-nav a[aria-current]`).
 
 - Landing page /ddm/ (`static/ddm/index.html`, from `landing.src.html`): one card per application and the
   shared steps drawn live from a small sketch movie; no reader levels (each application page has its own).

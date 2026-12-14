@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% from "macros.html" import page_head with context %}
+{% block content %}
+{% set e = explore %}
+{{ page_head(e.title, e.intro, visuals.heads[page], root) }}
+
+{# One card per animation or interactive page (content/explore.yaml). #}
+<ul class="explore-grid">
+{% for c in e.cards %}
+  <li>
+    <a class="explore-card" href="{{ root }}{{ link(c.href) }}">
+      <span class="watch-pic"><img src="{{ root }}{{ c.img }}" alt="" loading="lazy" width="800" height="450">{% if c.kind == "Watch" %}<span class="watch-play" aria-hidden="true"></span>{% endif %}</span>
+      <span class="explore-text">
+        <span class="explore-kind">{{ c.kind }}</span>
+        <span class="explore-title">{{ c.label }}</span>
+        {% if c.meta %}<span class="explore-meta">{{ c.meta }}{% if c.length %}, <span class="len">{{ c.length }}</span>{% endif %}</span>{% endif %}
+        {% if c.text %}<span class="explore-desc">{{ c.text }}</span>{% endif %}
+      </span>
+    </a>
+  </li>
+{% endfor %}
+</ul>
+{% endblock %}

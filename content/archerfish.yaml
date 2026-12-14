@@ -1,7 +1,7 @@
 # The archer fish page (/archerfish/): an animation of our 2012 study of how
 # archer fish hit insects so hard with a jet of water, and of the work that
 # followed. Linked from the Research page (Living matter theme), the Approach
-# page (Have fun and enjoy the ride) and News; not in the main menu.
+# page (Have fun and enjoy the ride) and News; under Explore in the main menu.
 #
 # The player is static/archerfish/animation.html, with its media in
 # static/archerfish/media/ (footage, photos, drawings, voice). How it was made,

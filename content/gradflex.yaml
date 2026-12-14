@@ -1,6 +1,6 @@
 # The GRADFLEX page (/gradflex/): an animation of the experiment, from launch to
 # landing. Linked from the Research page (space theme), the Approach page (space
-# section), the Funding page (the GRADFLEX entry) and News; not in the main menu.
+# section), the Funding page (the GRADFLEX entry) and News; under Explore in the main menu.
 #
 # The player is one self-contained file, static/gradflex/animation.html: the
 # drawings, the captions, the transcript with sources and the voice (an MP3

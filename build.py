@@ -26,11 +26,12 @@ SITE_URL = "https://rcerbino.github.io"
 MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
 
 PAGES = [
-    # (output path, template, nav label)
+    # (output path, template, page label)
     ("index.html", "home.html", "Home"),
     ("about/index.html", "about.html", "About"),
     ("research/index.html", "research.html", "Research"),
     ("funding/index.html", "funding.html", "Funding"),
+    ("explore/index.html", "explore.html", "Explore"),
     ("gradflex/index.html", "gradflex.html", "GRADFLEX"),
     ("archerfish/index.html", "archerfish.html", "Archer fish"),
     ("publications/index.html", "publications.html", "Publications"),
@@ -44,16 +45,28 @@ PAGES = [
     ("contact/index.html", "contact.html", "Contact"),
     ("legal/index.html", "legal.html", "Legal notice and privacy"),
 ]
-# Pages that are not in the main menu: the legal notice (reached from the footer), the page for
-# Stefano Mazzoni (reached from the Supervision page), the funding page (reached from the Research page)
-# and the GRADFLEX and archer fish animations (reached from the Research, Approach, Funding and News pages)
-FOOTER_ONLY = {"Legal notice and privacy", "Stefano Mazzoni", "Funding", "GRADFLEX", "Archer fish"}
-# Pages built outside the templates (copied from static/) that still get a place in the main menu:
-# (output path, menu label, put after this label). The DDM pages are assembled by ddm/build.py into
-# static/ddm/ (landing page index.html, sizing/ and swimmers/); this build writes the main menu into them.
-# A page with None as the last entry gets the menu with that item marked as current, without a new item of its own
-# (the sizing and swimmers pages sit under the DDM landing page and are reached from it and from a switch under their titles).
-EXTRA_PAGES = [("ddm/index.html", "DDM", "Research"), ("ddm/sizing/index.html", "DDM", None), ("ddm/swimmers/index.html", "DDM", None), ("ddm/drift/index.html", "DDM", None), ("ddm/rheology/index.html", "DDM", None), ("ddm/crowded/index.html", "DDM", None), ("ddm/proteins/index.html", "DDM", None), ("ddm/exercises/index.html", "DDM", None), ("ddm/shear/index.html", "DDM", None), ("ddm/tissues/index.html", "DDM", None), ("ddm/it/index.html", "DDM", None), ("ddm/de/index.html", "DDM", None), ("ddm/notebooks/sizing/index.html", "DDM", None), ("ddm/notebooks/swimmers/index.html", "DDM", None), ("ddm/notebooks/drift/index.html", "DDM", None), ("ddm/notebooks/rheology/index.html", "DDM", None), ("ddm/notebooks/crowded/index.html", "DDM", None), ("ddm/notebooks/proteins/index.html", "DDM", None), ("ddm/notebooks/shear/index.html", "DDM", None), ("ddm/notebooks/tissues/index.html", "DDM", None)]
+# The main menu, in order ("Home" is the site name at the left). Every other page sits under one of
+# these items or is reached from the footer (the legal notice) or from another page (Stefano Mazzoni,
+# from the Supervision page).
+MENU = ["Home", "About", "Research", "Publications", "Teaching", "Explore", "News", "Contact"]
+# Pages grouped under a menu item: the menu item stays marked on each of them, and a row of tabs under
+# the page title links them (page label, tab text; the menu item's own page first).
+SECTIONS = {
+    "About": [("About", "Bio and CV"), ("Approach", "Approach"), ("Service", "Service")],
+    "Research": [("Research", "Research"), ("Funding", "Funding")],
+    "Publications": [("Publications", "Publications"), ("Talks", "Talks")],
+    "Teaching": [("Teaching", "Teaching"), ("Supervision", "Supervision")],
+}
+# Menu item marked on each page. The animations and the DDM pages sit under Explore, without tabs:
+# the Explore page shows them all as cards.
+SECTION_OF = {label: menu for menu, tabs in SECTIONS.items() for label, _ in tabs}
+SECTION_OF.update({"GRADFLEX": "Explore", "Archer fish": "Explore", "DDM": "Explore"})
+# Pages built outside the templates (copied from static/): (output path, page label, put after this
+# menu label, or None). The DDM pages are assembled by ddm/build.py into static/ddm/; this build writes
+# the main menu into them, with the menu item of their section (Explore) marked. With None the page
+# gets no menu item of its own: the DDM pages are reached from the Explore page, the DDM landing page
+# and the switch under each application title.
+EXTRA_PAGES = [("ddm/index.html", "DDM", None), ("ddm/sizing/index.html", "DDM", None), ("ddm/swimmers/index.html", "DDM", None), ("ddm/drift/index.html", "DDM", None), ("ddm/rheology/index.html", "DDM", None), ("ddm/crowded/index.html", "DDM", None), ("ddm/proteins/index.html", "DDM", None), ("ddm/exercises/index.html", "DDM", None), ("ddm/shear/index.html", "DDM", None), ("ddm/tissues/index.html", "DDM", None), ("ddm/it/index.html", "DDM", None), ("ddm/de/index.html", "DDM", None), ("ddm/notebooks/sizing/index.html", "DDM", None), ("ddm/notebooks/swimmers/index.html", "DDM", None), ("ddm/notebooks/drift/index.html", "DDM", None), ("ddm/notebooks/rheology/index.html", "DDM", None), ("ddm/notebooks/crowded/index.html", "DDM", None), ("ddm/notebooks/proteins/index.html", "DDM", None), ("ddm/notebooks/shear/index.html", "DDM", None), ("ddm/notebooks/tissues/index.html", "DDM", None)]
 
 TYPE_LABELS = {
     "preprint": "Preprints",
@@ -245,6 +258,7 @@ def main(check=False, preview=False):
     funding = load_yaml("funding.yaml")
     gradflex = load_yaml("gradflex.yaml")
     archerfish = load_yaml("archerfish.yaml")
+    explore = load_yaml("explore.yaml")
     teaching = load_yaml("teaching.yaml")
     news = load_yaml("news.yaml")
     talks_doc = load_yaml("talks.yaml")
@@ -478,19 +492,27 @@ def main(check=False, preview=False):
         return target
 
     env.globals["link"] = link
-    nav = [(link(path), label) for path, _, label in PAGES if label not in FOOTER_ONLY]
+    path_of = {label: path for path, _, label in PAGES}
+    nav = [(link(path_of[label]), label) for label in MENU]
     for path, label, after in EXTRA_PAGES:
         if after is None:
             continue
         i = next(k for k, (_, l) in enumerate(nav) if l == after)
         nav.insert(i + 1, (link(path), label))
+
+    def tabs_for(label):
+        """The tabs under the title of a page grouped under a menu item: (link, text, is this page)."""
+        menu = SECTION_OF.get(label)
+        if menu not in SECTIONS:
+            return None
+        return [(link(path_of[l]), text, l == label) for l, text in SECTIONS[menu]]
     # the commit this build comes from, shown in every footer: a reader who sees an older page can tell
     import subprocess
     try:
         revision = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=ROOT, capture_output=True, text=True, check=True).stdout.strip()
     except (OSError, subprocess.CalledProcessError):
         revision = "local"
-    ctx = dict(profile=profile, about=about, research=research, funding=funding, gradflex=gradflex, archerfish=archerfish, teaching=teaching,
+    ctx = dict(profile=profile, about=about, research=research, funding=funding, gradflex=gradflex, archerfish=archerfish, explore=explore, teaching=teaching,
                news=news, pubs=pubs, pub_groups=pub_groups, selected=selected,
                years=years, stats=stats, current_roles=current_roles, people_groups=people_groups, visiting_scientists=visiting_scientists,
                approach=approach, review_chart=review_chart, review_max=review_max, papers_in_span=papers_in_span, review_ratio=review_ratio, ratio_max=ratio_max, group_news=group_news, nav=nav, visuals=visuals, pub_strip=pub_strip, pub_strip_max=pub_strip_max,
@@ -505,7 +527,8 @@ def main(check=False, preview=False):
     for path, template, label in PAGES:
         depth = path.count("/")
         html = env.get_template(template).render(
-            **ctx, page=label, root="../" * depth, path=path.replace("index.html", ""))
+            **ctx, page=label, section=SECTION_OF.get(label, label), tabs=tabs_for(label),
+            root="../" * depth, path=path.replace("index.html", ""))
         target = OUT / path
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(html, encoding="utf-8")
@@ -521,8 +544,10 @@ def main(check=False, preview=False):
             problems.append(f"{path} has no menu marker")
             continue
         root = "../" * path.count("/")
-        items = "\n".join(f'        <li><a href="{root}{href}"' + (' aria-current="page"' if lab == label else "") + f">{lab}</a></li>"
-                          for href, lab in nav if lab != "Home")
+        menu = SECTION_OF.get(label, label)
+        items = "\n".join(f'        <li><a href="{root}{href}"'
+                          + (' aria-current="page"' if lab == label else ' aria-current="true"' if lab == menu else "")
+                          + f">{lab}</a></li>" for href, lab in nav if lab != "Home")
         html = html.replace("<!--SITE-NAV-->", items)
         # the same versioned style sheet as the template pages, and the revision in the head and the footer
         html = html.replace('css/fonts.css"', asset("css/fonts.css") + '"')

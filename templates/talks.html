@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% from "macros.html" import page_head %}
+{% from "macros.html" import page_head with context %}
 
 {% macro talk_item(t, with_year=false) %}
 <li class="talk" data-group="{{ t.group }}">
