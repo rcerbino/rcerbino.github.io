@@ -435,7 +435,7 @@ img_seq = fd.read_images(file_names)      # one frame every few minutes</pre>
         <div class="step-body split">
           <figure class="viz">
             <div class="pair">
-              <div><div class="imgbox"><canvas id="map" width="128" height="128" aria-label="Power spectrum of the differences; click to choose a pattern, or use the two sliders below the maps"></canvas><canvas id="map-ov" class="overlay" width="512" height="512" style="cursor:crosshair"></canvas></div><div class="cap">Strength of each pattern in the difference (click it, or use the sliders)</div></div>
+              <div><div class="imgbox"><canvas id="map" width="128" height="128" aria-label="Power spectrum of the differences; click to choose a pattern, or use the two sliders below the maps"></canvas><canvas id="map-ov" class="overlay" width="512" height="512" aria-hidden="true" style="cursor:crosshair"></canvas></div><div class="cap">Strength of each pattern in the difference (click it, or use the sliders)</div></div>
               <div><div class="imgbox"><canvas id="stripes" width="128" height="128" aria-label="The stripe pattern you selected"></canvas></div><div class="cap">The pattern you picked</div></div>
             </div>
             <div class="toolbar pickbar"><label for="pick-k">Stripes, wide to fine</label><input type="range" id="pick-k" min="1" max="63" step="1" value="10"><label for="pick-a">Direction</label><input type="range" id="pick-a" min="0" max="179" step="1" value="30"></div>
@@ -526,7 +526,7 @@ kww = lambda t, G, b: np.exp(-(G * t) ** b)
         <div class="step-title"><span class="num">7</span><h2 id="h-rates">How far the cells wander, and where the sheet goes</h2></div>
         <div class="step-body">
           <div class="text">
-            <p class="only-1">First the page finds out whether the whole sheet moves: the widest patterns shift together from one frame to the next, and how far gives the path of the sheet. Then it moves every frame back by that path, and reads from the patterns that remain how far each cell wanders relative to its neighbours. Cells that wander less than a fraction of their size over the whole movie are jammed; a sheet that moves together is a flock.</p>
+            <p class="only-1">First the page finds out whether the whole sheet moves: the widest patterns shift together from one frame to the next, and how far gives the path of the sheet. Then it moves every frame back by that path, and reads from the patterns that remain how far each cell wanders relative to its neighbours. Cells that wander less than a small fraction of their size over the whole movie are jammed; a sheet that moves together is a flock.</p>
             <p class="lvl-2">The sheet: from the phase of the widest patterns (|<i>k</i>| &le; 4) between consecutive frames, &minus;<b>q</b>&middot;&Delta;<b>R</b>, fitted for &Delta;<b>R</b> (phase differential microscopy, Colin et al. 2014); <b>V</b> from a straight line through <b>R</b>(<i>t</i>). The cells: every frame moved back, <i>F</i>(<b>q</b>, <i>t</i>) e<sup><i>i</i><b>q</b>&middot;<b>R</b>(<i>t</i>)</sup>, the structure function again, and the mean squared displacement from <i>f</i> as a Gaussian, &lang;&Delta;<i>r</i><sup>2</sup>&rang; = &minus;4 ln <i>f</i> / <i>q</i><sup>2</sup> (Giavazzi et al. 2018), over a band of <i>q</i> above the peak of <i>A</i>(<i>q</i>) where 0.1 &lt; <i>f</i> &lt; 0.95, combined by the mean of ln.</p>
           </div>
           <figure class="viz">
