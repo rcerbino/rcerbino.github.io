@@ -13,8 +13,8 @@
 <link rel="stylesheet" href="../../css/fonts.css">
 <script>
 /* links shared before the DDM pages split (rcerbino.github.io/ddm/#student and the like) pointed at the sizing page:
-   send them on to it, with the same reader level or anchor */
-if (location.hash.length > 1) location.replace("../sizing/" + location.hash);
+   send them on to it, with the same reader level or anchor. #main is this page's own "Skip to the content" link: stay here */
+if (location.hash.length > 1 && location.hash !== "#main") location.replace("../sizing/" + location.hash);
 </script>
 <style>
   [hidden] { display: none !important; }

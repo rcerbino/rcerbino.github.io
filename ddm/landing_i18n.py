@@ -64,7 +64,7 @@ TEXT = {
             "Misura come si dispongono particelle che si spingono a vicenda, e come si muove la folla, da un filmato confocale: il fattore di struttura e la diffusione collettiva, come nella diffusione della luce.",
         "Hard and charged spheres from dilute to 45 % of the volume, all dyed or only a few; the particles are simulated pushing each other, so what DDM finds is checked against what they really do.":
             "Sfere dure e cariche, da diluite fino al 45 % del volume, tutte colorate o solo alcune; nella simulazione le particelle si spingono davvero, così ciò che trova la DDM si confronta con ciò che fanno realmente.",
-        "Structure factor": "Fattore di struttura", "Collective diffusion": "Diffusione collettiva", "Self diffusion": "Autodiffusione",
+        "Structure factor": "Fattore di struttura", "Collective diffusion": "Diffusione collettiva", "Self-diffusion": "Autodiffusione",
         "Open Crowded particles": "Apri Crowded particles (in inglese)",
         "Proteins": "Proteine",
         "Do they attract or repel?": "Si attraggono o si respingono?",
@@ -199,7 +199,7 @@ TEXT = {
             "Messen Sie, wie sich Teilchen anordnen, die einander wegdrücken, und wie sich das Gedränge bewegt, aus einem Konfokalfilm: Strukturfaktor und kollektive Diffusion, wie bei der Lichtstreuung.",
         "Hard and charged spheres from dilute to 45 % of the volume, all dyed or only a few; the particles are simulated pushing each other, so what DDM finds is checked against what they really do.":
             "Harte und geladene Kugeln, von verdünnt bis 45 % des Volumens, alle gefärbt oder nur wenige; in der Simulation drücken die Teilchen einander tatsächlich weg, so wird, was DDM findet, mit dem verglichen, was sie wirklich tun.",
-        "Structure factor": "Strukturfaktor", "Collective diffusion": "Kollektive Diffusion", "Self diffusion": "Selbstdiffusion",
+        "Structure factor": "Strukturfaktor", "Collective diffusion": "Kollektive Diffusion", "Self-diffusion": "Selbstdiffusion",
         "Open Crowded particles": "Crowded particles öffnen (auf Englisch)",
         "Proteins": "Proteine",
         "Do they attract or repel?": "Ziehen sie sich an oder stoßen sie sich ab?",
