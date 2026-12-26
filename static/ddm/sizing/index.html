@@ -4494,7 +4494,7 @@ html { scroll-padding-top: 3.5rem; }   /* set from the height of the strip by th
     { key: "dic_angle_deg", group: "Microscope (Nikon Ti2-E)", lvl: 3, label: "DIC shear direction", kind: "select", num: true, options: [[0, "0" + DEG], [45, "45" + DEG], [90, "90" + DEG]], when: function () { return state.mode === "dic"; } },
     { key: "polarizer", group: "Illumination", lvl: 2, label: "Polariser before the sample", kind: "select", options: [["off", "None"], ["on", "Linear polariser"]], when: function () { return TRANS() && state.mode !== "dic"; }, hint: function () { return state.polarizer === "on" ? "Light polarised along x." + (state.analyzer !== "on" ? " Without an analyser, anisotropic particles look brighter or darker as they turn." : "") : TURNS() && state.analyzer !== "on" ? "Turning particles show best between polarisers (birefringent ones) or in dark field." : ""; } },
     { key: "analyzer", group: "Detection", lvl: 2, label: "Analyser after the sample", kind: "select", options: [["off", "None"], ["on", "Linear polariser (analyser)"]], when: function () { return TRANS() && state.mode !== "dic"; }, hint: polHint },
-    { key: "pol_angle_deg", group: "Detection", lvl: 2, label: "Angle between polariser and analyser", kind: "lin", min: 0, max: 90, step: 1, fmt: function (v) { return Math.round(v) + DEG + (Math.round(v) === 90 ? " (crossed)" : Math.round(v) === 0 ? " (parallel)" : ""); }, when: function () { return TRANS() && state.mode !== "dic" && state.polarizer === "on" && state.analyzer === "on"; } },
+    { key: "pol_angle_deg", group: "Detection", lvl: 2, label: "Angle between polariser and analyser", kind: "lin", min: 0, max: 90, step: 1, fmt: function (v) { return polAngle(v) + (v > 89.9999 ? " (crossed)" : v < 1e-4 ? " (parallel)" : ""); }, when: function () { return TRANS() && state.mode !== "dic" && state.polarizer === "on" && state.analyzer === "on"; } },
     { key: "extinction", group: "Detection", lvl: 3, label: "Polariser leak (light passing crossed polarisers)", kind: "log", min: 1e-6, max: 1e-2, fmt: fmtPhi, when: function () { return TRANS() && state.mode !== "dic" && state.polarizer === "on" && state.analyzer === "on"; }, hint: "Real pairs in a microscope pass about 1e-4 to 1e-3 of the light when crossed." },
     { key: "source", group: "Microscope (Nikon Ti2-E)", lvl: 2, label: "Light source", kind: "select", options: Object.keys(OPTICS.SOURCES).map(function (k) { return [k, OPTICS.SOURCES[k].label]; }), when: TRANS },
     { key: "df_light_e", group: "Microscope (Nikon Ti2-E)", lvl: 2, label: "Lamp power (electrons per pixel if all the light reached the camera)", kind: "log", min: 1e4, max: 1e10, fmt: function (v) { return fmtPhi(v); }, when: function () { return state.mode === "darkfield" || (TRANS() && state.mode !== "dic" && state.analyzer === "on"); }, hint: function () { return state.mode === "darkfield" ? "" : "With an analyser the lamp is turned up to fill the camera, up to this limit."; } },
@@ -4593,10 +4593,18 @@ html { scroll-padding-top: 3.5rem; }   /* set from the height of the strip by th
     else if (1 / state.frame_rate_hz > t) s += " The frame rate is too low to follow the rotation.";
     return s;
   }
+  // is there no direct light in the movie on the page? The answer of the optics (info.dark), as in the particle caption;
+  // null while the movie of the present settings is not there yet
+  function noDirectLight() {
+    return cache.movie && JSON.stringify(cache.cfg) === JSON.stringify(simConfig()) ? cache.movie.info.dark : null;
+  }
   function polHint() {
     if (state.analyzer !== "on") return "";
     if (state.polarizer !== "on") return "With unpolarised light an analyser only halves the light and selects one polarisation of what the particles scatter.";
+    const dark = noDirectLight();
+    if (dark) return "No direct light reaches the camera here. Crossed polarisers block what isotropic particles scatter; uncrossed ones let some of it through.";
     const g = state.pol_angle_deg, bg = Math.pow(Math.cos(g * Math.PI / 180), 2) + state.extinction;
+    if (dark === null) return "This pair passes " + fmtSig(100 * bg, 2) + " % of any direct light that enters the objective. Crossed polarisers block isotropic particles.";
     return "Direct light passing: " + fmtSig(100 * bg, 2) + " %. Crossed polarisers block isotropic particles; slightly uncrossed ones (about 75" + DEG + ") let the depolarised light interfere with the background, which makes it stronger and simpler to analyse (p-DDM).";
   }
   // binning factors the camera allows in the chosen mode (the CB2 cannot bin in 16-bit HDR)
@@ -4630,7 +4638,7 @@ html { scroll-padding-top: 3.5rem; }   /* set from the height of the strip by th
     return h;
   }
   function modeHint() {
-    return { brightfield: "", fluorescence: "", phase: "Condenser annulus and objective phase ring; the halo around particles is part of the method.", darkfield: "Only light scattered by the particles reaches the camera.", dic: "Two sheared copies of the image interfere: the picture depends on the shear direction.",
+    return { brightfield: "", fluorescence: "", phase: "Condenser annulus and objective phase ring; the halo around particles is part of the method.", darkfield: "In dark field, only light scattered by the particles reaches the camera.", dic: "Two sheared copies of the image interfere: the picture depends on the shear direction.",
       spinning: "X-Light V3 disk: " + XLIGHT.pinhole_um + " " + MU + "m pinholes every " + XLIGHT.spacing_um + " " + MU + "m, " + XLIGHT.rpm + " rpm; relay to the camera taken as 1x (assumed).",
       scanning: "One point at a time: each row is recorded later than the one above it." }[state.mode];
   }
@@ -4948,6 +4956,7 @@ html { scroll-padding-top: 3.5rem; }   /* set from the height of the strip by th
     $("bar").style.width = "100%";
     $("status").textContent = "Done. " + movie.T + " frames of " + movie.n + " x " + movie.n + " pixels, " + movie.info.n_particles + " particles."; idle();
     frameIdx = 0; playT = 0;
+    ctlEls.analyzer.hint.textContent = polHint();   // it depends on the movie just made
     renderAll();
   }
   // the fitted model of one q, computed by the analysis on a fine grid of delays and interpolated in log delay; the
@@ -5025,6 +5034,24 @@ html { scroll-padding-top: 3.5rem; }   /* set from the height of the strip by th
     $("fov-specs").innerHTML = txt;
   }
 
+  // ---- polarisers in words: every combination of polariser and analyser, for the settings of the run shown
+  function polHas(pol) { const on = function (v) { return v !== null && v !== undefined; }; return { p: !!pol && on(pol.polarizer_deg), a: !!pol && on(pol.analyzer_deg) }; }
+  function polAngle(v) { return String(+v.toFixed(4)) + DEG; }
+  // where the light goes: between the polarisers, or through the only one in place
+  function polWhere(art) { const h = polHas(cache.cfg.polarization); return h.p && h.a ? (art === "the" ? " between the polarisers" : " between polarisers") : h.p ? " through " + art + " polariser" : h.a ? " through " + (art === "a" ? "an" : art) + " analyser" : ""; }
+  // share: direct light passing the pair, leak included, as in the hint of the analyser; no direct light in dark field
+  function polCaption(pol, dark, body) {
+    const h = polHas(pol);
+    if (!h.p && !h.a) return "";
+    if (!h.a) return " The light is polarised along x.";
+    if (!h.p) return " There is no polariser before the sample: the analyser only selects one polarisation, so a sphere of ordinary material still shows.";
+    const g = Math.abs(pol.analyzer_deg - pol.polarizer_deg), share = fmtSig(100 * (Math.pow(Math.cos(g * Math.PI / 180), 2) + (pol.extinction || 0)), 2) + " %";
+    if (g < 1e-4) return " The polarisers are parallel: light that keeps its original polarisation gets through, so a sphere of ordinary material still shows.";
+    if (g > 89.9999) return " Between crossed polarisers only light whose polarisation the particle turns gets through" + (dark ? "" : ", apart from a leak of " + share + " of the direct light") + ": a sphere of ordinary material would vanish, " + (body ? "a particle like this one shows best lying at 45" + DEG + " to the polariser." : "a birefringent one is brightest at 45" + DEG + ".");
+    const near = g >= 85;
+    return " The polarisers are " + (near ? "almost crossed, at " + polAngle(g) + " to each other" : "at " + polAngle(g) + " to each other, not crossed") + ": " + (dark ? "part of the light that keeps its original polarisation" : share + " of the direct light") + " gets through too, so a sphere of ordinary material " + (near ? "does not vanish completely." : "still shows.");
+  }
+
   // ---- one particle, through focus (from the computed kernel) ----------------------------
   // particles built from terms (polarisers, anisotropic or birefringent particles): sum of point images per channel
   function drawParticleTerms() {
@@ -5073,10 +5100,9 @@ html { scroll-padding-top: 3.5rem; }   /* set from the height of the strip by th
       fig.appendChild(cv); fig.appendChild(cap); host.appendChild(fig);
     });
     const pol = cache.cfg.polarization;
-    let txt = P.oriented ? "Each picture is one particle in focus with its axis in a different direction" + (P.shape === "bisphere" ? " in the image plane, measured from the polariser" : "") + "." : "Each picture is one particle at that distance from focus.";
-    if (pol && pol.analyzer_deg !== null && pol.analyzer_deg !== undefined) txt += " Between the polarisers only light whose polarisation the particle turns gets through" + (Math.round(pol.analyzer_deg) === 90 ? ": a sphere of ordinary material would vanish, a birefringent one is brightest at 45" + DEG + "." : ".");
-    else if (pol) txt += " The light is polarised along x.";
-    if (P.oriented && state.mode === "darkfield") txt += " In dark field the brightness changes as the particle tilts: this blinking is what reveals the rotation.";
+    let txt = P.oriented ? "Each picture is one particle in focus with its axis in a different direction" + (P.shape === "bisphere" ? " in the image plane, measured from the " + (polHas(pol).p ? "polariser" : "horizontal") : "") + "." : "Each picture is one particle at that distance from focus.";
+    txt += polCaption(pol, info.dark, !!P.body);
+    if (P.oriented && info.dark) txt += " In dark field the brightness changes as the particle tilts: this blinking is what reveals the rotation.";
     if (P.body) txt += " Computed in the Rayleigh-Gans approximation from " + P.points.n + " small scatterers filling the particle.";
     $("particle-text").textContent = txt;
   }
@@ -5133,8 +5159,9 @@ html { scroll-padding-top: 3.5rem; }   /* set from the height of the strip by th
     const lam = centralWavelength(), m = nParticle(lam) / nLiquid(lam);
     const what = fmtSize(state.diameter_um) + " " + MATERIALS[state.particle].toLowerCase().replace(" (set the index)", "") + " particle";
     let txt;
-    if (state.mode === "darkfield") txt = "Each picture is the light a single " + what + " scatters into the objective; nothing else reaches the camera.";
-    else if (TRANS()) txt = "Each picture is the light a single " + what + " changes, computed from Mie scattering and the microscope's optics" + (state.mode === "phase" ? ", including the phase ring" : state.mode === "dic" ? ", including the DIC prisms (note the relief along the shear)" : "") + ". Index ratio " + m.toFixed(3) + ". Grey is the background; the contrast is stretched " + fmtSig(1 / Math.max(1e-9, vmax), 2) + " times.";
+    if (info.dark) txt = "Each picture is the light a single " + what + " scatters into the objective; nothing else reaches the camera." + (grey ? " Grey means no light." : "");
+    else if (state.mode === "darkfield") txt = "Each picture is the light a single " + what + " adds to the direct light, which also reaches the camera here. Black is the background, or anything darker.";
+    else if (TRANS()) txt = "Each picture is the light a single " + what + " changes, computed from Mie scattering and the microscope's optics" + (state.mode === "phase" && objRing() ? ", including the phase ring" : state.mode === "dic" ? ", including the DIC prisms (note the relief along the shear)" : "") + ". Index ratio " + m.toFixed(3) + ". Grey is the background; the contrast is stretched " + fmtSig(1 / Math.max(1e-9, vmax), 2) + " times.";
     else txt = "Each picture is the light from a single fluorescent particle at that distance from focus" + (state.mode === "spinning" || state.mode === "scanning" ? "; the pinholes reject most light from out of focus." : ".");
     if (TRANS() && Math.abs(m - 1) < 0.01) txt += " The particle and the liquid have almost the same refractive index, so it nearly vanishes.";
     $("particle-text").textContent = txt;
@@ -5645,7 +5672,7 @@ html { scroll-padding-top: 3.5rem; }   /* set from the height of the strip by th
     h += '</dl>';
     $("result").innerHTML = h + ampLine();
     $("hero-result").innerHTML = '<span>True turning rate</span><span class="n">' + fmtRate(6 * tr.D_r_s) + '</span><span>Measured by DDM</span><span class="n">' + (r && r.D_r_s ? fmtRate(6 * r.D_r_s) : "not seen") + '</span><span class="chip ' + rv.cls + '">' + rv.text + '</span>';
-    $("hero-cap").textContent = "Simulated " + MODE_SHORT[state.mode] + " movie" + (cache.cfg.polarization ? " between polarisers" : "") + ", " + objective().m + "x / NA " + objective().na + ", field " + fmtSig(mv.L_um, 2) + " " + MU + "m.";
+    $("hero-cap").textContent = "Simulated " + MODE_SHORT[state.mode] + " movie" + polWhere("a") + ", " + objective().m + "x / NA " + objective().na + ", field " + fmtSig(mv.L_um, 2) + " " + MU + "m.";
   }
   const MODE_SHORT = { brightfield: "bright-field", phase: "phase-contrast", darkfield: "dark-field", dic: "DIC", fluorescence: "widefield fluorescence", spinning: "spinning-disk confocal (X-Light V3)", scanning: "point-scanning confocal (AX R)" };
   // width of the image of a point (Rayleigh distance, 0.61 lambda / NA): the smallest spot the optics can make
@@ -5794,7 +5821,7 @@ html { scroll-padding-top: 3.5rem; }   /* set from the height of the strip by th
     const modeTxt = { brightfield: "a bright-field microscope", phase: "a phase-contrast microscope", darkfield: "a dark-field microscope", dic: "a DIC microscope", fluorescence: "a widefield fluorescence microscope", spinning: "a spinning-disk confocal microscope", scanning: "a point-scanning confocal microscope" }[state.mode];
     const shapeTxt = state.shape === "sphere" ? "" : { bisphere: "birefringent spherical ", prolate: "cigar-shaped ", oblate: "disc-shaped ", rod: "rod-shaped " }[state.shape];
     $("movie-text").textContent = "The movie shows " + fmtSize(cfg.diameter_um) + " " + shapeTxt + MATERIALS[state.particle].toLowerCase().replace(" (set the index)", "") + " particles in " + (LIQUIDS[state.liquid].toLowerCase()) + ", filmed through " + modeTxt + " " + fmtNum(cfg.frame_rate_hz) + " times a second. " +
-      visibilityText(cfg, m) + " Particles above and below the focal plane add wider, fainter blurs." + (TURNS() ? " They also turn, which changes how they look" + (cfg.polarization ? " between the polarisers." : state.mode === "darkfield" ? " in dark field." : ".") : "");
+      visibilityText(cfg, m) + " Particles above and below the focal plane add wider, fainter blurs." + (TURNS() ? " They also turn, which changes how they look" + (cfg.polarization ? polWhere("the") + "." : m.info.dark ? " in dark field." : ".") : "");
     $("movie-specs").innerHTML = objective().n + ". Pixel " + fmtSig(m.pixel_um, 3) + " " + MU + "m, " + m.n + " x " + m.n + " pixels, field " + fmtSig(m.L_um, 3) + " " + MU + "m. " + (m.times_s ? m.T + " frames at log-spaced times, shortest interval 1/" + fmtNum(m.frame_rate_hz) + " s, over " + fmtDur(m.times_s[m.T - 1] + 1 / m.frame_rate_hz) : m.T + " frames at " + fmtNum(m.frame_rate_hz) + " frames/s = " + fmtSig(m.T / m.frame_rate_hz, 3) + " s") + ". Cell " + cfg.cell_um + " " + MU + "m thick, focus " + fmtSig(cfg.focus_um, 2) + " " + MU + "m above the bottom, " + m.info.n_particles + " particles.";
     if ($("turn-note")) $("turn-note").hidden = !TURNS();
     $("diff-note").textContent = "A particle that moved leaves a pair of spots, one darker and one brighter, at its old and its new place. Their arrangement looks random; the order hidden in it appears in the next step.";

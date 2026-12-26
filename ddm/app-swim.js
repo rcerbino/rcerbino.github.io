@@ -160,7 +160,7 @@
     chlamy: { label: "Chlamydomonas reinhardtii (alga): swims with a breaststroke", set: Object.assign({}, BFOBJ("CFI Plan Fluor 4X", 0.1), { shape: "sphere", diameter_um: 10, phi: 0.01, cell_um: 200, swim_frac: 0.9, swim_v: 89.6, swim_spread: 0.28, swim_rot: 0.2, swim_osc_amp: 0.98, swim_osc_hz: 48.6, swim_osc_dir: "along", roi: 256, frame_rate_hz: 500, exposure_ms: 0.5, n_frames: 512 }),
       text: "Wild type CCAP 11/32B, about 10 " + MU + "m. Each stroke of the two flagella pulls the cell forward and part of the way back: mean speed 89.6 " + MU + "m/s, spread 24.9 " + MU + "m/s, back-and-forth of 0.98 " + MU + "m at 48.6 Hz; 4x bright field at 1000 frames/s (Martinez et al. 2012). Share assumed. Its helical path (Croze et al. 2019) is not simulated." },
     euglena: { label: "Euglena gracilis (alga), in the dark", set: Object.assign({}, BFOBJ("CFI Plan Achromat 1X", 0.03), { diameter_um: 50, aspect: 5, phi: 0.01, cell_um: 150, swim_frac: 0.9, swim_v: 80, swim_spread: 0.17, swim_rot: 0.011, frame_rate_hz: 25, exposure_ms: 5, n_frames: 512 }),
-      text: "About 50 x 10 " + MU + "m. In the dark: speed 79.7 " + MU + "m/s and straight runs over about 3.7 mm (Li et al. 2025, bright field at 10 frames/s). Here 1x bright field at 25 frames/s. The runs are set by a slow wobble of the direction; the Levy walks of that paper are not simulated. Share assumed. The cells are long: a swimmer shows patterns along its own axis only faintly, which the model takes into account (see the card Long cells); patterns finer than a cell are left out." },
+      text: "About 50 x 10 " + MU + "m. In the dark: speed 79.7 " + MU + "m/s and straight runs over about 3.7 mm (Li et al. 2025, bright field at 10 frames/s). Here 1x bright field at 25 frames/s. The runs are set by a slow wobble of the direction; the Levy walks of that paper are not simulated. Share assumed. The cells are long: fine stripes that lie across a swimmer's axis show only faintly in its image, which the model takes into account (see the card Long cells); patterns finer than a cell are left out." },
     euglena_light: { label: "Euglena gracilis in blue light (0.6 W/m\u00b2)", set: Object.assign({}, BFOBJ("CFI Plan Achromat 1X", 0.03), { diameter_um: 50, aspect: 5, phi: 0.01, cell_um: 150, swim_frac: 0.9, swim_v: 63, swim_spread: 0.17, swim_rot: 0.26, frame_rate_hz: 25, exposure_ms: 5, n_frames: 512 }),
       text: "Blue light makes the cells turn more: speed 63 " + MU + "m/s and runs of only about 120 " + MU + "m (Li et al. 2025)." },
     sperm: { label: "Bull sperm, fresh, diluted 25 times", set: Object.assign({}, BFOBJ("CFI Plan Achromat 2X", 0.05), { shape: "sphere", diameter_um: 5, phi: 0.004, cell_um: 50, T_C: 37, swim_frac: 0.61, swim_v: 111, swim_spread: 0.43, swim_rot: 0.2, swim_osc_amp: 4.2, swim_osc_hz: 16, swim_osc_dir: "across", roi: 256, frame_rate_hz: 200, exposure_ms: 0.5, n_frames: 512 }),
@@ -402,7 +402,7 @@
     { key: "source", group: "Microscope (Nikon Ti2-E)", lvl: 2, label: "Light source", kind: "select", options: Object.keys(OPTICS.SOURCES).map(function (k) { return [k, OPTICS.SOURCES[k].label]; }), when: TRANS },
     { key: "polarizer", group: "Illumination", lvl: 2, label: "Polariser before the sample", kind: "select", options: [["off", "None"], ["on", "Linear polariser"]], when: function () { return TRANS() && state.mode !== "dic"; }, hint: function () { return state.polarizer === "on" ? "Light polarised along x." + (state.analyzer !== "on" ? " Without an analyser, anisotropic particles look brighter or darker as they turn." : "") : TURNS() && state.analyzer !== "on" ? "Turning particles show best between polarisers (birefringent ones) or in dark field." : ""; } },
     { key: "analyzer", group: "Detection", lvl: 2, label: "Analyser after the sample", kind: "select", options: [["off", "None"], ["on", "Linear polariser (analyser)"]], when: function () { return TRANS() && state.mode !== "dic"; }, hint: polHint },
-    { key: "pol_angle_deg", group: "Detection", lvl: 2, label: "Angle between polariser and analyser", kind: "lin", min: 0, max: 90, step: 1, fmt: function (v) { return Math.round(v) + DEG + (Math.round(v) === 90 ? " (crossed)" : Math.round(v) === 0 ? " (parallel)" : ""); }, when: function () { return TRANS() && state.mode !== "dic" && state.polarizer === "on" && state.analyzer === "on"; } },
+    { key: "pol_angle_deg", group: "Detection", lvl: 2, label: "Angle between polariser and analyser", kind: "lin", min: 0, max: 90, step: 1, fmt: function (v) { return polAngle(v) + (v > 89.9999 ? " (crossed)" : v < 1e-4 ? " (parallel)" : ""); }, when: function () { return TRANS() && state.mode !== "dic" && state.polarizer === "on" && state.analyzer === "on"; } },
     { key: "extinction", group: "Detection", lvl: 3, label: "Polariser leak (light passing crossed polarisers)", kind: "log", min: 1e-6, max: 1e-2, fmt: fmtPhi, when: function () { return TRANS() && state.mode !== "dic" && state.polarizer === "on" && state.analyzer === "on"; }, hint: "Real pairs in a microscope pass about 1e-4 to 1e-3 of the light when crossed." },
     { key: "df_light_e", group: "Microscope (Nikon Ti2-E)", lvl: 2, label: "Lamp power (electrons per pixel if all the light reached the camera)", kind: "log", min: 1e4, max: 1e10, fmt: function (v) { return fmtPhi(v); }, when: function () { return state.mode === "darkfield" || (TRANS() && state.mode !== "dic" && state.analyzer === "on"); }, hint: function () { return state.mode === "darkfield" ? "" : "With an analyser the lamp is turned up to fill the camera, up to this limit."; } },
     { key: "stray_frac", group: "Microscope (Nikon Ti2-E)", lvl: 3, label: "Stray light (share of the illumination)", kind: "log", min: 1e-6, max: 1e-2, fmt: function (v) { return fmtPhi(v); }, when: function () { return state.mode === "darkfield"; }, hint: "Light scattered by dust, cover-glass defects and the optics; it sets the dark-field background." },
@@ -448,9 +448,9 @@
     { key: "x_dcells", lvl: 4, label: "Expected diffusion of the cells", kind: "select", options: ONOFF("D always fitted"),
       hint: function () { return "On: D fixed at the value expected from the size and shape of the cells and the viscosity, when the data do not ask for another one; and the share of swimmers from the amplitude when the still cells barely move."; } },
     { key: "x_turn", lvl: 4, label: "Turning of the cells", kind: "select", options: ONOFF("no fading as rods turn"),
-      hint: function () { return "On: rods, still or swimming, also fade from each pattern as they turn (a share b at each q, rate 6 D_R for the still ones, 6 D_s for the swimmers)."; } },
+      hint: function () { return "On: rods, still or swimming, also fade from each pattern as they turn (a share b at each q, rate 6 D_R for the still ones, 6 D_s for the swimmers; 4 D_R and 4 D_s in the model for the plane). For cells that tumble, the fit measures only the combined rate of turning and tumbles."; } },
     { key: "x_tumble", lvl: 4, label: "Tumbles", kind: "select", options: ONOFF("straight runs only"), when: function () { return state.swim_tumble > 0; },
-      hint: function () { return "On: for cells known to tumble, the swimmers' images also fade at the tumble rate, fitted."; } },
+      hint: function () { return "On: for cells known to tumble, a tumble rate is added to the turning rate of the swimmers, 6 D_s (4 D_s in the model for the plane). The fit measures only the combined rate, not each one."; } },
     { key: "x_axial", lvl: 4, label: "Swimmers leave the focus", kind: "select", options: ONOFF("only the still cells fade with depth"),
       hint: function () { return "On, with the depth-of-field model: the swimmers also diffuse up and down and fade through the optics, as the still cells do."; } },
     { key: "x_amp", lvl: 4, label: "Limits on the amplitude", kind: "select", options: ONOFF("A free at each q"),
@@ -499,10 +499,18 @@
     if (level === "curious") return "A cell that does not swim wanders at random, about " + fmtSig(Math.sqrt(4 * hh.D_t), 2) + " " + MU + "m in a second" + (TURNS() ? ", and slowly turns." : ".");
     return "Diffusion of a cell that does not swim: D = " + fmtSig(hh.D_t, 2) + " " + MU + "m\u00b2/s" + (TURNS() ? "; it turns with D_R = " + fmtSig(hh.D_r, 2) + " s\u207b\u00b9." : ".");
   }
+  // is there no direct light in the movie on the page? The answer of the optics (info.dark), as in the particle caption;
+  // null while the movie of the present settings is not there yet
+  function noDirectLight() {
+    return cache.movie && JSON.stringify(cache.cfg) === JSON.stringify(simConfig()) ? cache.movie.info.dark : null;
+  }
   function polHint() {
     if (state.analyzer !== "on") return "";
     if (state.polarizer !== "on") return "With unpolarised light an analyser only halves the light and selects one polarisation of what the particles scatter.";
+    const dark = noDirectLight();
+    if (dark) return "No direct light reaches the camera here. Crossed polarisers block what isotropic particles scatter; uncrossed ones let some of it through.";
     const g = state.pol_angle_deg, bg = Math.pow(Math.cos(g * Math.PI / 180), 2) + state.extinction;
+    if (dark === null) return "This pair passes " + fmtSig(100 * bg, 2) + " % of any direct light that enters the objective. Crossed polarisers block isotropic particles.";
     return "Direct light passing: " + fmtSig(100 * bg, 2) + " %. Crossed polarisers block isotropic particles; slightly uncrossed ones (about 75" + DEG + ") let the depolarised light interfere with the background, which makes it stronger and simpler to analyse (p-DDM).";
   }
   // binning factors the camera allows in the chosen mode (the CB2 cannot bin in 16-bit HDR)
@@ -536,7 +544,7 @@
     return h;
   }
   function modeHint() {
-    return { brightfield: "", fluorescence: "", phase: "Condenser annulus and objective phase ring; the halo around particles is part of the method.", darkfield: "Only light scattered by the particles reaches the camera.", dic: "Two sheared copies of the image interfere: the picture depends on the shear direction.",
+    return { brightfield: "", fluorescence: "", phase: "Condenser annulus and objective phase ring; the halo around particles is part of the method.", darkfield: "In dark field, only light scattered by the particles reaches the camera.", dic: "Two sheared copies of the image interfere: the picture depends on the shear direction.",
       spinning: "X-Light V3 disk: " + XLIGHT.pinhole_um + " " + MU + "m pinholes every " + XLIGHT.spacing_um + " " + MU + "m, " + XLIGHT.rpm + " rpm; relay to the camera taken as 1x (assumed).",
       scanning: "One point at a time: each row is recorded later than the one above it." }[state.mode];
   }
@@ -858,6 +866,7 @@
     $("bar").style.width = "100%";
     $("status").textContent = "Done. " + movie.T + " frames of " + movie.n + " x " + movie.n + " pixels, " + movie.info.n_particles + " cells."; idle();
     frameIdx = 0; playT = 0;
+    ctlEls.analyzer.hint.textContent = polHint();   // it depends on the movie just made
     renderAll();
   }
   // model curve of one q (computed by the analysis on a fine grid of delays), interpolated in log delay
@@ -929,6 +938,24 @@
     $("fov-specs").innerHTML = txt;
   }
 
+  // ---- polarisers in words: every combination of polariser and analyser, for the settings of the run shown
+  function polHas(pol) { const on = function (v) { return v !== null && v !== undefined; }; return { p: !!pol && on(pol.polarizer_deg), a: !!pol && on(pol.analyzer_deg) }; }
+  function polAngle(v) { return String(+v.toFixed(4)) + DEG; }
+  // where the light goes: between the polarisers, or through the only one in place
+  function polWhere(art) { const h = polHas(cache.cfg.polarization); return h.p && h.a ? (art === "the" ? " between the polarisers" : " between polarisers") : h.p ? " through " + art + " polariser" : h.a ? " through " + (art === "a" ? "an" : art) + " analyser" : ""; }
+  // share: direct light passing the pair, leak included, as in the hint of the analyser; no direct light in dark field
+  function polCaption(pol, dark, body) {
+    const h = polHas(pol);
+    if (!h.p && !h.a) return "";
+    if (!h.a) return " The light is polarised along x.";
+    if (!h.p) return " There is no polariser before the sample: the analyser only selects one polarisation, so a sphere of ordinary material still shows.";
+    const g = Math.abs(pol.analyzer_deg - pol.polarizer_deg), share = fmtSig(100 * (Math.pow(Math.cos(g * Math.PI / 180), 2) + (pol.extinction || 0)), 2) + " %";
+    if (g < 1e-4) return " The polarisers are parallel: light that keeps its original polarisation gets through, so a sphere of ordinary material still shows.";
+    if (g > 89.9999) return " Between crossed polarisers only light whose polarisation the particle turns gets through" + (dark ? "" : ", apart from a leak of " + share + " of the direct light") + ": a sphere of ordinary material would vanish, " + (body ? "a particle like this one shows best lying at 45" + DEG + " to the polariser." : "a birefringent one is brightest at 45" + DEG + ".");
+    const near = g >= 85;
+    return " The polarisers are " + (near ? "almost crossed, at " + polAngle(g) + " to each other" : "at " + polAngle(g) + " to each other, not crossed") + ": " + (dark ? "part of the light that keeps its original polarisation" : share + " of the direct light") + " gets through too, so a sphere of ordinary material " + (near ? "does not vanish completely." : "still shows.");
+  }
+
   // ---- one particle, through focus (from the computed kernel) ----------------------------
   // particles built from terms (polarisers, anisotropic or birefringent particles): sum of point images per channel
   function drawParticleTerms() {
@@ -977,10 +1004,9 @@
       fig.appendChild(cv); fig.appendChild(cap); host.appendChild(fig);
     });
     const pol = cache.cfg.polarization;
-    let txt = P.oriented ? "Each picture is one particle in focus with its axis in a different direction" + (P.shape === "bisphere" ? " in the image plane, measured from the polariser" : "") + "." : "Each picture is one particle at that distance from focus.";
-    if (pol && pol.analyzer_deg !== null && pol.analyzer_deg !== undefined) txt += " Between the polarisers only light whose polarisation the particle turns gets through" + (Math.round(pol.analyzer_deg) === 90 ? ": a sphere of ordinary material would vanish, a birefringent one is brightest at 45" + DEG + "." : ".");
-    else if (pol) txt += " The light is polarised along x.";
-    if (P.oriented && state.mode === "darkfield") txt += " In dark field the brightness changes as the particle tilts: this blinking is what reveals the rotation.";
+    let txt = P.oriented ? "Each picture is one particle in focus with its axis in a different direction" + (P.shape === "bisphere" ? " in the image plane, measured from the " + (polHas(pol).p ? "polariser" : "horizontal") : "") + "." : "Each picture is one particle at that distance from focus.";
+    txt += polCaption(pol, info.dark, !!P.body);
+    if (P.oriented && info.dark) txt += " In dark field the brightness changes as the particle tilts: this blinking is what reveals the rotation.";
     if (P.body) txt += " Computed in the Rayleigh-Gans approximation from " + P.points.n + " small scatterers filling the particle.";
     $("particle-text").textContent = txt;
   }
@@ -1037,8 +1063,9 @@
     const lam = centralWavelength(), m = nParticle(lam) / nLiquid(lam);
     const what = fmtSize(state.diameter_um) + " " + MATERIALS[state.particle].toLowerCase().replace(" (set the index)", "") + " particle";
     let txt;
-    if (state.mode === "darkfield") txt = "Each picture is the light a single " + what + " scatters into the objective; nothing else reaches the camera.";
-    else if (TRANS()) txt = "Each picture is the light a single " + what + " changes, computed from Mie scattering and the microscope's optics" + (state.mode === "phase" ? ", including the phase ring" : state.mode === "dic" ? ", including the DIC prisms (note the relief along the shear)" : "") + ". Index ratio " + m.toFixed(3) + ". Grey is the background; the contrast is stretched " + fmtSig(1 / Math.max(1e-9, vmax), 2) + " times.";
+    if (info.dark) txt = "Each picture is the light a single " + what + " scatters into the objective; nothing else reaches the camera." + (grey ? " Grey means no light." : "");
+    else if (state.mode === "darkfield") txt = "Each picture is the light a single " + what + " adds to the direct light, which also reaches the camera here. Black is the background, or anything darker.";
+    else if (TRANS()) txt = "Each picture is the light a single " + what + " changes, computed from Mie scattering and the microscope's optics" + (state.mode === "phase" && objRing() ? ", including the phase ring" : state.mode === "dic" ? ", including the DIC prisms (note the relief along the shear)" : "") + ". Index ratio " + m.toFixed(3) + ". Grey is the background; the contrast is stretched " + fmtSig(1 / Math.max(1e-9, vmax), 2) + " times.";
     else txt = "Each picture is the light from a single fluorescent particle at that distance from focus" + (state.mode === "spinning" || state.mode === "scanning" ? "; the pinholes reject most light from out of focus." : ".");
     if (TRANS() && Math.abs(m - 1) < 0.01) txt += " The particle and the liquid have almost the same refractive index, so it nearly vanishes.";
     $("particle-text").textContent = txt;
@@ -1598,8 +1625,6 @@
       html += '<details class="more"><summary>Details</summary><dl>';
       html += '<dt>Diffusion of cells that do not swim</dt><dd>' + fmtSig(h.D_um2_s, 3) + (h.D_err && !h.D_fixed ? ' &plusmn; ' + fmtSig(h.D_err, 2) : '') + ' ' + MU + 'm<sup>2</sup>/s ' + (h.D_fixed ? '(set from the size of the cells and the viscosity: the data agree with it)' : '(fitted; true ' + fmtSig(tr.D_um2_s, 3) + ')') + '</dd>';
       if (h.no_swim && TURNS()) html += '<dt>Turning of the cells</dt><dd>rate 6 D<sub>R</sub> = ' + fmtSig(6 * h.D_r_s, 2) + ' s\u207b\u00b9 (true ' + (cache.movie.truth.rot_rate_s ? fmtSig(cache.movie.truth.rot_rate_s, 2) : '-') + '), seen in ' + Math.round(100 * (h.turn_share || 0)) + ' % of each pattern on average. The turning of rods is only roughly described by one rate, so both numbers come out approximate.</dd>';
-      if (!h.no_swim && h.turn_perq && h.tumble_hz > 0.0011) html += '<dt>Tumbles</dt><dd>' + fmtSig(h.tumble_hz, 2) + ' per second (true ' + fmtSig(swt.tumble_hz || 0, 2) + '): from the fading of the swimmers\' images, as each tumble gives a new heading</dd>';
-      if (!h.no_swim && h.turn_perq && h.swim_dr_s > 0.0011) html += '<dt>Turning of the swimmers</dt><dd>D<sub>s</sub> = ' + fmtSig(h.swim_dr_s, 2) + ' rad<sup>2</sup>/s (true ' + (swt.rot_diff_s ? fmtSig(swt.rot_diff_s, 2) : '-') + '): their images fade as they turn, like those of the cells that do not swim, at rate 6 D<sub>s</sub></dd>';
       html += '<dt>Liquid</dt><dd>' + LIQUIDS[state.liquid] + (state.liquid === "glycerol" ? " " + Math.round(100 * state.glycerol_w) + " %" : "") + ', ' + state.T_C.toFixed(0) + ' &deg;C, ' + (mv.viscosity_Pa_s * 1000).toFixed(2) + ' mPa s</dd>';
       html += '<dt>Wave vectors used</dt><dd>' + res.used.length + (res.used.length ? ', ' + res.used[0].q_per_um.toFixed(2) + ' to ' + res.used[res.used.length - 1].q_per_um.toFixed(2) + ' ' + MU + 'm\u207b\u00b9' : '') + '</dd>';
       if (res.compressed) html += '<dt>Compressed exponential</dt><dd>exponent &beta; ' + res.compressed.beta_free_mean.toFixed(2) + ' (mean over q), v<sub>0</sub> ' + fmtV(res.compressed.v0_um_s) + ', slope ' + res.compressed.slope.toFixed(2) + '</dd>';
@@ -1610,7 +1635,7 @@
     const br = $("btn-repeat"); if (br) br.addEventListener("click", startRepeat);
     $("hero-result").innerHTML = '<span>True mean speed</span><span class="n">' + fmtV(swt.v_mean_um_s) + '</span><span>Measured by DDM</span><span class="n">' + (h ? fmtV(h.v_um_s) : "-") + '</span>' +
       '<span>Cells that swim: ' + Math.round(100 * swt.fraction) + ' % true' + (swt.n_swimmers > 0 && Math.abs(st.share - swt.fraction) >= 0.025 ? ' (' + Math.round(100 * st.share) + ' % of what the microscope sees)' : '') + ', ' + (h ? Math.round(100 * (h.no_swim ? 0 : h.alpha)) + ' %' : '-') + ' measured</span><span class="chip ' + v.cls + '">' + v.text + '</span>' + (sv && sv.cls !== "good" && swt.n_swimmers > 0 ? ' <span class="chip ' + sv.cls + '">' + sv.text + '</span>' : '');
-    $("hero-cap").textContent = "Simulated " + MODE_SHORT[state.mode] + " movie" + (cache.cfg.polarization ? " between polarisers" : "") + ", " + objective().m + "x / NA " + objective().na + ", field " + fmtSig(mv.L_um, 2) + " " + MU + "m.";
+    $("hero-cap").textContent = "Simulated " + MODE_SHORT[state.mode] + " movie" + polWhere("a") + ", " + objective().m + "x / NA " + objective().na + ", field " + fmtSig(mv.L_um, 2) + " " + MU + "m.";
   }
   function renderRepeatTable() {
     const rows = repeat.runs;
@@ -1697,7 +1722,7 @@
       shows: [{ label: "10 frames/s", set: { frame_rate_hz: 10, exposure_ms: 1 }, go: "step-rates" }] },
     { lvl: 1, title: "Drift looks like swimming", text: "A slow flow carries every cell the same way. Averaged over all directions, a drift gives curves very much like those of cells swimming in the plane, so a careless analysis reports swimmers that are not there. Check the movie, or measure the drift on its own: it makes the map in step 4 lopsided.",
       shows: [{ label: "No swimmers, drift 10 " + MU + "m/s", set: { swim_frac: 0, drift_um_s: 10 }, go: "step-rates" }] },
-    { lvl: 2, title: "Swimming along the glass", text: "Near a surface many bacteria swim parallel to it. Then each pattern renews faster for the same speed (in 3D most cells swim at an angle to the stripes), and the model must be the one for the plane: analysed as 3D swimmers, the speed comes out about 30 % too high.",
+    { lvl: 2, title: "Swimming along the glass", text: "Near a surface many bacteria swim parallel to it. Then each pattern renews faster for the same speed (in 3D many cells swim partly up or down, which does not carry them across the stripes), and the model must be the one for the plane: analysed as 3D swimmers, the speed comes out about 20-25 % too high.",
       shows: [{ label: "Along the glass, plane model", set: { swim_geom: "glass", swim_model: "auto" }, go: "step-rates" }, { label: "The same, 3D model", set: { swim_geom: "glass", swim_model: "wilson" }, go: "step-rates" }] },
     { lvl: 2, title: "Confocal: swimmers leave the slice", text: "A confocal microscope sees a slice one or a few micrometres thick. A swimmer crosses it in a fraction of a second, and a pattern fades as soon as its cells leave the slice, before they have swum across it. Wilson's 3D model knows only sideways motion, so the speed comes out too high. In our simulations of round cells 1 " + MU + "m across with a spinning disk (three movies each): 12-17 % too fast at 20x, and more than twice the true speed at 60x (water immersion). The model that also uses how each pattern fades as a cell moves up or down through the focus, computed from the optics of the microscope, brings the speed within 4 % at 20x. At 60x the slice is about as thin as a cell: the speed comes within about 3 %, but the share of swimmers reads about 15 points too high. The model treats each cell as a point, and rods longer than the slice come out too slow with it. Widefield fluorescence shows the same effect, weaker (up to about 10 % at 20x and 25 % at 60x). As far as we know, this has not been published.",
       shows: [{ label: "Spinning disk 20x, Wilson's model", set: SPIN20("wilson"), go: "step-rates" }, { label: "Spinning disk 20x, with the depth of field", set: SPIN20("depth"), go: "step-rates" }, { label: "Spinning disk 60x water, Wilson's model", set: SPIN60("wilson"), go: "step-rates", lvl: 2 }, { label: "Spinning disk 60x water, with the depth of field", set: SPIN60("depth"), go: "step-rates", lvl: 2 }] },
