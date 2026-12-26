@@ -6977,10 +6977,11 @@ html { scroll-padding-top: 3.5rem; }   /* set from the height of the strip by th
       if (repeat && repeat.runs.length) html += renderRepeatTable();
       html += '<details class="more"><summary>Details</summary><dl>';
       html += '<dt>Diffusion of cells that do not swim</dt><dd>' + fmtSig(h.D_um2_s, 3) + (h.D_err && !h.D_fixed ? ' &plusmn; ' + fmtSig(h.D_err, 2) : '') + ' ' + MU + 'm<sup>2</sup>/s ' + (h.D_fixed ? '(set from the size of the cells and the viscosity: the data agree with it)' : '(fitted; true ' + fmtSig(tr.D_um2_s, 3) + ')') + '</dd>';
-      if (h.no_swim && TURNS()) { const l2 = res.kind === "2d" ? 4 : 6;   // cells in the image plane turn about one axis: 4 D_R (as in the engine)
-        // D_R as in the movie: still cells kept on the glass turn with the value set for the swimmers, others with that of their size
-        const DrT = cache.cfg.swim.plane_still ? cache.movie.truth.swim.rot_diff_s : cache.movie.truth.D_r_s;
-        html += '<dt>Turning of the cells</dt><dd>rate ' + l2 + ' D<sub>R</sub> = ' + fmtSig(l2 * h.D_r_s, 2) + ' s\u207b\u00b9 (true ' + (DrT ? fmtSig(l2 * DrT, 2) : '-') + '), seen in ' + Math.round(100 * (h.turn_share || 0)) + ' % of each pattern on average. The turning of rods is only roughly described by one rate, so both numbers come out approximate.</dd>'; }
+      if (h.no_swim && TURNS()) { const l2 = res.kind === "2d" ? 4 : 6;   // the fitted model: 4 D_R for cells in the image plane, which turn about one axis (as in the engine)
+        // the true rate depends on the simulated cells only, not on the model: kept on the glass they turn in the plane, 4 D_R with
+        // the D_R set for the swimmers; otherwise in 3D, 6 D_R with the D_R of their size
+        const rotT = cache.cfg.swim.plane_still ? 4 * cache.movie.truth.swim.rot_diff_s : 6 * cache.movie.truth.D_r_s;
+        html += '<dt>Turning of the cells</dt><dd>rate ' + l2 + ' D<sub>R</sub> = ' + fmtSig(l2 * h.D_r_s, 2) + ' s\u207b\u00b9 (true ' + (rotT ? fmtSig(rotT, 2) : '-') + '), seen in ' + Math.round(100 * (h.turn_share || 0)) + ' % of each pattern on average. The turning of rods is only roughly described by one rate, so both numbers come out approximate.</dd>'; }
       html += '<dt>Liquid</dt><dd>' + LIQUIDS[state.liquid] + (state.liquid === "glycerol" ? " " + Math.round(100 * state.glycerol_w) + " %" : "") + ', ' + state.T_C.toFixed(0) + ' &deg;C, ' + (mv.viscosity_Pa_s * 1000).toFixed(2) + ' mPa s</dd>';
       html += '<dt>Wave vectors used</dt><dd>' + res.used.length + (res.used.length ? ', ' + res.used[0].q_per_um.toFixed(2) + ' to ' + res.used[res.used.length - 1].q_per_um.toFixed(2) + ' ' + MU + 'm\u207b\u00b9' : '') + '</dd>';
       if (res.compressed) html += '<dt>Compressed exponential</dt><dd>exponent &beta; ' + res.compressed.beta_free_mean.toFixed(2) + ' (mean over q), v<sub>0</sub> ' + fmtV(res.compressed.v0_um_s) + ', slope ' + res.compressed.slope.toFixed(2) + '</dd>';
