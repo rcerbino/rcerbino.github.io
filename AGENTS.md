@@ -6,8 +6,9 @@
 
 2. **Never push to `main`**: every push to `main` publishes the site at
    https://rcerbino.github.io. Work on a branch and open a pull request.
-   - Only exception: step 1 of the monthly update in `CLAUDE.md` (publications
-     and their news items) may commit straight to `main`.
+   - Exceptions: step 1 of the monthly update in `CLAUDE.md` (publications and
+     their news items) may commit straight to `main`. The monthly Google Scholar
+     snapshot may also commit its citation data straight to `main`.
    - The talks task is not an exception: it needs a branch, a pull request and
      Roberto's explicit approval before merging. Follow `CLAUDE.md` exactly.
 
