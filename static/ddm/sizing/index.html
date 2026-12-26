@@ -4495,7 +4495,7 @@ html { scroll-padding-top: 3.5rem; }   /* set from the height of the strip by th
     { key: "polarizer", group: "Illumination", lvl: 2, label: "Polariser before the sample", kind: "select", options: [["off", "None"], ["on", "Linear polariser"]], when: function () { return TRANS() && state.mode !== "dic"; }, hint: function () { return state.polarizer === "on" ? "Light polarised along x." + (state.analyzer !== "on" ? " Without an analyser, anisotropic particles look brighter or darker as they turn." : "") : TURNS() && state.analyzer !== "on" ? "Turning particles show best between polarisers (birefringent ones) or in dark field." : ""; } },
     { key: "analyzer", group: "Detection", lvl: 2, label: "Analyser after the sample", kind: "select", options: [["off", "None"], ["on", "Linear polariser (analyser)"]], when: function () { return TRANS() && state.mode !== "dic"; }, hint: polHint },
     { key: "pol_angle_deg", group: "Detection", lvl: 2, label: "Angle between polariser and analyser", kind: "lin", min: 0, max: 90, step: 1, fmt: function (v) { return polAngle(v) + (v > 89.9999 ? " (crossed)" : v < 1e-4 ? " (parallel)" : ""); }, when: function () { return TRANS() && state.mode !== "dic" && state.polarizer === "on" && state.analyzer === "on"; } },
-    { key: "extinction", group: "Detection", lvl: 3, label: "Polariser leak (light passing crossed polarisers)", kind: "log", min: 1e-6, max: 1e-2, fmt: fmtPhi, when: function () { return TRANS() && state.mode !== "dic" && state.polarizer === "on" && state.analyzer === "on"; }, hint: "Real pairs in a microscope pass about 1e-4 to 1e-3 of the light when crossed." },
+    { key: "extinction", group: "Detection", lvl: 3, label: "Polariser leak (light passing crossed polarisers)", kind: "log", min: 1e-6, max: 1e-2, fmt: fmtPhi, when: function () { return TRANS() && state.mode !== "dic" && state.polarizer === "on" && state.analyzer === "on"; }, hint: leakHint },
     { key: "source", group: "Microscope (Nikon Ti2-E)", lvl: 2, label: "Light source", kind: "select", options: Object.keys(OPTICS.SOURCES).map(function (k) { return [k, OPTICS.SOURCES[k].label]; }), when: TRANS },
     { key: "df_light_e", group: "Microscope (Nikon Ti2-E)", lvl: 2, label: "Lamp power (electrons per pixel if all the light reached the camera)", kind: "log", min: 1e4, max: 1e10, fmt: function (v) { return fmtPhi(v); }, when: function () { return state.mode === "darkfield" || (TRANS() && state.mode !== "dic" && state.analyzer === "on"); }, hint: function () { return state.mode === "darkfield" ? "" : "With an analyser the lamp is turned up to fill the camera, up to this limit."; } },
     { key: "stray_frac", group: "Microscope (Nikon Ti2-E)", lvl: 3, label: "Stray light (share of the illumination)", kind: "log", min: 1e-6, max: 1e-2, fmt: function (v) { return fmtPhi(v); }, when: function () { return state.mode === "darkfield"; }, hint: "Light scattered by dust, cover-glass defects and the optics; it sets the dark-field background." },
@@ -4607,6 +4607,7 @@ html { scroll-padding-top: 3.5rem; }   /* set from the height of the strip by th
     if (dark === null) return "This pair passes " + fmtSig(100 * bg, 2) + " % of any direct light that enters the objective. Crossed polarisers block isotropic particles.";
     return "Direct light passing: " + fmtSig(100 * bg, 2) + " %. Crossed polarisers block isotropic particles; slightly uncrossed ones (about 75" + DEG + ") let the depolarised light interfere with the background, which makes it stronger and simpler to analyse (p-DDM).";
   }
+  function leakHint() { return noDirectLight() ? "No direct light reaches the camera here, so this setting has no effect." : "Real pairs in a microscope pass about 1e-4 to 1e-3 of the light when crossed."; }
   // binning factors the camera allows in the chosen mode (the CB2 cannot bin in 16-bit HDR)
   function allowedBins() {
     const c = cam();
@@ -4956,7 +4957,7 @@ html { scroll-padding-top: 3.5rem; }   /* set from the height of the strip by th
     $("bar").style.width = "100%";
     $("status").textContent = "Done. " + movie.T + " frames of " + movie.n + " x " + movie.n + " pixels, " + movie.info.n_particles + " particles."; idle();
     frameIdx = 0; playT = 0;
-    ctlEls.analyzer.hint.textContent = polHint();   // it depends on the movie just made
+    ctlEls.analyzer.hint.textContent = polHint(); ctlEls.extinction.hint.textContent = leakHint();   // they depend on the movie just made
     renderAll();
   }
   // the fitted model of one q, computed by the analysis on a fine grid of delays and interpolated in log delay; the
@@ -5039,20 +5040,52 @@ html { scroll-padding-top: 3.5rem; }   /* set from the height of the strip by th
   function polAngle(v) { return String(+v.toFixed(4)) + DEG; }
   // where the light goes: between the polarisers, or through the only one in place
   function polWhere(art) { const h = polHas(cache.cfg.polarization); return h.p && h.a ? (art === "the" ? " between the polarisers" : " between polarisers") : h.p ? " through " + art + " polariser" : h.a ? " through " + (art === "a" ? "an" : art) + " analyser" : ""; }
-  // share: direct light passing the pair, leak included, as in the hint of the analyser; no direct light in dark field
-  function polCaption(pol, dark, body) {
+  // share: direct light passing the pair, leak included, as in the hint of the analyser; no direct light in dark field.
+  // blank: the pictures are left dark, so nothing is said about how a particle would show
+  function polCaption(pol, dark, body, blank) {
     const h = polHas(pol);
     if (!h.p && !h.a) return "";
     if (!h.a) return " The light is polarised along x.";
     if (!h.p) return " There is no polariser before the sample: the analyser only selects one polarisation, so a sphere of ordinary material still shows.";
     const g = Math.abs(pol.analyzer_deg - pol.polarizer_deg), share = fmtSig(100 * (Math.pow(Math.cos(g * Math.PI / 180), 2) + (pol.extinction || 0)), 2) + " %";
     if (g < 1e-4) return " The polarisers are parallel: light that keeps its original polarisation gets through, so a sphere of ordinary material still shows.";
-    if (g > 89.9999) return " Between crossed polarisers only light whose polarisation the particle turns gets through" + (dark ? "" : ", apart from a leak of " + share + " of the direct light") + ": a sphere of ordinary material would vanish, " + (body ? "a particle like this one shows best lying at 45" + DEG + " to the polariser." : "a birefringent one is brightest at 45" + DEG + ".");
+    if (g > 89.9999) return " Between crossed polarisers only light whose polarisation the particle turns gets through" + (dark ? "" : ", apart from a leak of " + share + " of the direct light") + (blank ? "." : ": a sphere of ordinary material would vanish, " + (body ? "a particle like this one shows best lying at 45" + DEG + " to the polariser." : "a birefringent one is brightest at 45" + DEG + "."));
     const near = g >= 85;
-    return " The polarisers are " + (near ? "almost crossed, at " + polAngle(g) + " to each other" : "at " + polAngle(g) + " to each other, not crossed") + ": " + (dark ? "part of the light that keeps its original polarisation" : share + " of the direct light") + " gets through too, so a sphere of ordinary material " + (near ? "does not vanish completely." : "still shows.");
+    return " The polarisers are " + (near ? "almost crossed, at " + polAngle(g) + " to each other" : "at " + polAngle(g) + " to each other, not crossed") + ": " + (dark ? "part of the light that keeps its original polarisation" : share + " of the direct light") + " gets through too" + (blank ? "." : ", so a sphere of ordinary material " + (near ? "does not vanish completely." : "still shows."));
   }
 
   // ---- one particle, through focus (from the computed kernel) ----------------------------
+  /* Between (almost) crossed polarisers, is there anything of the particle to draw? Only within 5.7 degrees of crossed,
+   * where cos^2 of the angle is under 1 %; every other picture is left alone. This switch looks at the angle only, never at
+   * the leak (up to 1 % by itself), so that a high leak cannot turn the rule off. All in units of the light without polarisers:
+   *   leak  even direct light passing the pair (0 in dark field)
+   *   top, peak  the particle's own light, its largest value and largest size (interference can be negative)
+   *   ref   the same for this particle without polarisers
+   *   snr   signal to noise of the whole particle in one frame: (light changed in a camera pixel / noise of that pixel)^2,
+   *         added up over the camera pixels, square root
+   * "none"   peak < 1e-12 ref: rounding error. The angles are double precision numbers, so a light that cancels comes out
+   *          near 1e-16 (interference) or 1e-32 (scattered light) of ref; what is real is far larger (about 1e-6 of ref for the
+   *          weakest rod tried), and the smallest leak on the page is 1e-6.
+   * "hidden" weaker than the leak and snr < 5, the Rose criterion (A. Rose, J. Opt. Soc. Am. 38, 196, 1948): lost in
+   *          the noise of the leak and of the camera.
+   * "faint"  weaker than the leak but seen: grey is the leak, as in bright field. "bright": stronger than the leak, which then
+   *          stays below half of full brightness when drawn on black. The two scales meet at top = leak. */
+  function crossedLook(pol, dark, leak, top, peak, ref, snr) {
+    const h = polHas(pol);
+    if (!h.p || !h.a || Math.pow(Math.cos((pol.analyzer_deg - pol.polarizer_deg) * Math.PI / 180), 2) >= 0.01) return null;
+    if (!(peak > 1e-12 * ref)) return "none";
+    if (dark || top >= leak) return "bright";
+    return snr < 5 ? "hidden" : "faint";
+  }
+  function crossedCaption(look, dark, leak, peak, ref) {
+    const pc = function (v) { return fmtSig(100 * v, 2) + " %"; };
+    if (look === "none") return " This particle does not turn the polarisation, so none of its light gets through: the pictures are dark" + (dark ? "." : ", and the even leak is not drawn.");
+    if (look === "hidden") return " This particle changes the light that gets through by " + pc(peak / leak) + " at most, too little to see above the noise of one frame of this movie, even with the light of the whole particle added up: the pictures are left dark.";
+    if (look === "faint") return " What this particle adds or takes away is weaker than the direct light that still gets through, " + pc(peak / leak) + " of it at most: the pictures are stretched to show it, and grey is that direct light.";
+    const share = dark ? peak / ref : peak;
+    if (look === "bright" && share < 0.01) return " The light of this particle is weak, " + pc(share) + " at most of " + (dark ? "what it sends to the camera without polarisers" : "the direct light without polarisers") + ": the pictures are stretched to show it.";
+    return "";
+  }
   // particles built from terms (polarisers, anisotropic or birefringent particles): sum of point images per channel
   function drawParticleTerms() {
     const info = cache.movie.info, P = info.particle, q = info.kernel_q, nq = q.length, dq = q[1] - q[0];
@@ -5073,36 +5106,63 @@ html { scroll-padding-top: 3.5rem; }   /* set from the height of the strip by th
     if (P.oriented && P.shape === "bisphere") views = [0, 22.5, 45, 67.5, 90].map(function (d) { const t = d * Math.PI / 180; return { u: [Math.cos(t), Math.sin(t), 0], z: 0, cap: "axis " + d + DEG }; });
     else if (P.oriented) views = [{ u: [1, 0, 0], z: 0, cap: "lying, along x" }, { u: [c45, c45, 0], z: 0, cap: "lying, at 45" + DEG }, { u: [c45, 0, c45], z: 0, cap: "tilted 45" + DEG }, { u: [Math.sin(0.35), 0, Math.cos(0.35)], z: 0, cap: "nearly upright" }, { u: [0, 0, 1], z: 0, cap: "upright" }];
     else views = [-4, -2, 0, 2, 4].map(function (v) { const zz = v * Math.max(0.5, Math.min(2, centralWavelength() / objective().na / 1.1)); return { u: [0, 0, 1], z: zz, cap: Math.abs(zz) < 1e-6 ? "in focus" : fmtSig(Math.abs(zz), 2) + " " + MU + "m " + (zz < 0 ? "above" : "below") }; });
-    const imgs = [];
-    views.forEach(function (vw) {
-      const I = new Float64Array(Npx * Npx), terms = MOVIE.particleTerms(info, vw.u[0], vw.u[1], vw.u[2]);
+    // one particle on the points (xs[i], -xs[j]), in um from its centre
+    const picture = function (inf, vw, xs) {
+      const n = xs.length, I = new Float64Array(n * n), terms = MOVIE.particleTerms(inf, vw.u[0], vw.u[1], vw.u[2]);
       terms.forEach(function (tm) {
         chans.forEach(function (ch) {
           const K = ch[1], w = tm[ch[0]]; if (!K || !w) return;
           const pr = profile(ch[0], K, vw.z + tm.z);
-          for (let y = 0; y < Npx; y++) for (let x = 0; x < Npx; x++) {
-            const r = Math.hypot((x - half) * a - tm.x, (half - y) * a - tm.y), t = r / rmax * NR, i = Math.min(NR - 1, Math.floor(t)), f = t - i;
-            I[y * Npx + x] += w * (pr[i] + f * (pr[i + 1] - pr[i]));
+          for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {
+            const r = Math.hypot(xs[x] - tm.x, -xs[y] - tm.y), t = r / rmax * NR, i = Math.min(NR - 1, Math.floor(t)), f = t - i;
+            I[y * n + x] += w * (pr[i] + f * (pr[i + 1] - pr[i]));
           }
         });
       });
-      imgs.push(I);
-    });
-    const bgs = info.dark ? 0 : (P.background_share === undefined ? 1 : P.background_share), onBlack = info.dark || bgs < 0.01 || !TRANS();
+      return I;
+    };
+    const drawn = []; for (let x = 0; x < Npx; x++) drawn.push((x - half) * a);
+    // sum over the camera pixels (NP x NP, the field drawn) of the square of the mean light change in each: the camera adds up
+    // the light over a pixel, which the drawn points, two per pixel, are too coarse for (three Gauss points per side here)
+    const NP = 19, gauss = [], gw = [5 / 18, 8 / 18, 5 / 18];
+    for (let p = 0; p < NP; p++) for (let j = -1; j <= 1; j++) gauss.push((p - (NP - 1) / 2 + j * Math.sqrt(0.15)) * 2 * a);
+    const pixelSum = function (vw) {
+      const F = picture(info, vw, gauss); let s2 = 0;
+      for (let y = 0; y < NP; y++) for (let x = 0; x < NP; x++) {
+        let m = 0; for (let j = 0; j < 3; j++) for (let i = 0; i < 3; i++) m += gw[i] * gw[j] * F[(3 * y + j) * 3 * NP + 3 * x + i];
+        s2 += m * m;
+      }
+      return s2;
+    };
+    const imgs = views.map(function (vw) { return picture(info, vw, drawn); });
+    const pol = cache.cfg.polarization, bgs = info.dark ? 0 : (P.background_share === undefined ? 1 : P.background_share);
+    let look = null, top = 0, peak = 0, ref = 0;
+    if (crossedLook(pol, info.dark, bgs, 1, 1, 1, Infinity) !== null) {
+      const bare = Object.assign({}, info, { particle: Object.assign({}, P, { polarization: null }) });
+      const e = bgs > 0 ? info.background_e / bgs : 0, noise2 = info.background_e + info.read_noise_e * info.read_noise_e;   // electrons per camera pixel and frame
+      let snr = 0;
+      imgs.forEach(function (I, n) {
+        const R = picture(bare, views[n], drawn);
+        for (let k = 0; k < I.length; k++) { top = Math.max(top, I[k]); peak = Math.max(peak, Math.abs(I[k])); ref = Math.max(ref, Math.abs(R[k])); }
+        if (!info.dark) snr = Math.max(snr, e * Math.sqrt(pixelSum(views[n]) / noise2));
+      });
+      look = crossedLook(pol, info.dark, bgs, top, peak, ref, snr);
+    }
+    const blank = look === "none" || look === "hidden", onBlack = info.dark || !TRANS() || (bgs < 0.01 && look !== "faint");
     let vmax = 0; imgs.forEach(function (I) { for (let k = 0; k < I.length; k++) vmax = Math.max(vmax, onBlack ? bgs + I[k] : Math.abs(I[k])); });
     imgs.forEach(function (I, n) {
       const fig = document.createElement("figure"); fig.className = "pz";
       const cv = document.createElement("canvas"); cv.width = Npx; cv.height = Npx; cv.setAttribute("aria-hidden", "true");
       const ctx = cv.getContext("2d"), img = ctx.createImageData(Npx, Npx), d = img.data;
-      for (let k = 0; k < Npx * Npx; k++) { const g = onBlack ? 255 * Math.max(0, bgs + I[k]) / (vmax || 1) : 128 + 120 * I[k] / (vmax || 1); d[4 * k] = d[4 * k + 1] = d[4 * k + 2] = Math.max(0, Math.min(255, g)); d[4 * k + 3] = 255; }
+      for (let k = 0; k < Npx * Npx; k++) { const g = blank ? 0 : onBlack ? 255 * Math.max(0, bgs + I[k]) / (vmax || 1) : 128 + 120 * I[k] / (vmax || 1); d[4 * k] = d[4 * k + 1] = d[4 * k + 2] = Math.max(0, Math.min(255, g)); d[4 * k + 3] = 255; }
       ctx.putImageData(img, 0, 0);
       const cap = document.createElement("figcaption"); cap.textContent = views[n].cap;
       fig.appendChild(cv); fig.appendChild(cap); host.appendChild(fig);
     });
-    const pol = cache.cfg.polarization;
     let txt = P.oriented ? "Each picture is one particle in focus with its axis in a different direction" + (P.shape === "bisphere" ? " in the image plane, measured from the " + (polHas(pol).p ? "polariser" : "horizontal") : "") + "." : "Each picture is one particle at that distance from focus.";
-    txt += polCaption(pol, info.dark, !!P.body);
-    if (P.oriented && info.dark) txt += " In dark field the brightness changes as the particle tilts: this blinking is what reveals the rotation.";
+    txt += polCaption(pol, info.dark, !!P.body, blank);
+    txt += crossedCaption(look, info.dark, bgs, peak, ref);
+    if (P.oriented && info.dark && !blank) txt += " In dark field the brightness changes as the particle tilts: this blinking is what reveals the rotation.";
     if (P.body) txt += " Computed in the Rayleigh-Gans approximation from " + P.points.n + " small scatterers filling the particle.";
     $("particle-text").textContent = txt;
   }
