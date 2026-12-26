@@ -818,6 +818,22 @@
     $("fov-specs").innerHTML = txt;
   }
 
+  // ---- polarisers in words: every combination of polariser and analyser, for the settings of the run shown
+  function polHas(pol) { const on = function (v) { return v !== null && v !== undefined; }; return { p: !!pol && on(pol.polarizer_deg), a: !!pol && on(pol.analyzer_deg) }; }
+  function polAngle(v) { return String(+v.toFixed(4)) + DEG; }
+  // share: direct light passing the pair, leak included, as in the hint of the analyser; no direct light in dark field
+  function polCaption(pol, dark, body) {
+    const h = polHas(pol);
+    if (!h.p && !h.a) return "";
+    if (!h.a) return " The light is polarised along x.";
+    if (!h.p) return " There is no polariser before the sample: the analyser only selects one polarisation, so a sphere of ordinary material still shows.";
+    const g = Math.abs(pol.analyzer_deg - pol.polarizer_deg), share = fmtSig(100 * (Math.pow(Math.cos(g * Math.PI / 180), 2) + (pol.extinction || 0)), 2) + " %";
+    if (g < 1e-4) return " The polarisers are parallel: light that keeps its original polarisation gets through, so a sphere of ordinary material still shows.";
+    if (g > 89.9999) return " Between crossed polarisers only light whose polarisation the particle turns gets through" + (dark ? "" : ", apart from a leak of " + share + " of the direct light") + ": a sphere of ordinary material would vanish, " + (body ? "a particle like this one shows best lying at 45" + DEG + " to the polariser." : "a birefringent one is brightest at 45" + DEG + ".");
+    const near = g >= 85;
+    return " The polarisers are " + (near ? "almost crossed, at " + polAngle(g) + " to each other" : "at " + polAngle(g) + " to each other, not crossed") + ": " + (dark ? "part of the light that keeps its original polarisation" : share + " of the direct light") + " gets through too, so a sphere of ordinary material " + (near ? "does not vanish completely." : "still shows.");
+  }
+
   // ---- one particle, through focus (from the computed kernel) ----------------------------
   // particles built from terms (polarisers, anisotropic or birefringent particles): sum of point images per channel
   function drawParticleTerms() {
@@ -866,9 +882,8 @@
       fig.appendChild(cv); fig.appendChild(cap); host.appendChild(fig);
     });
     const pol = cache.cfg.polarization;
-    let txt = P.oriented ? "Each picture is one particle in focus with its axis in a different direction" + (P.shape === "bisphere" ? " in the image plane, measured from the polariser" : "") + "." : "Each picture is one particle at that distance from focus.";
-    if (pol && pol.analyzer_deg !== null && pol.analyzer_deg !== undefined) txt += " Between the polarisers only light whose polarisation the particle turns gets through" + (Math.round(pol.analyzer_deg) === 90 ? ": a sphere of ordinary material would vanish, a birefringent one is brightest at 45" + DEG + "." : ".");
-    else if (pol) txt += " The light is polarised along x.";
+    let txt = P.oriented ? "Each picture is one particle in focus with its axis in a different direction" + (P.shape === "bisphere" ? " in the image plane, measured from the " + (polHas(pol).p ? "polariser" : "horizontal") : "") + "." : "Each picture is one particle at that distance from focus.";
+    txt += polCaption(pol, info.dark, !!P.body);
     if (P.oriented && state.mode === "darkfield") txt += " In dark field the brightness changes as the particle tilts: this blinking is what reveals the rotation.";
     if (P.body) txt += " Computed in the Rayleigh-Gans approximation from " + P.points.n + " small scatterers filling the particle.";
     $("particle-text").textContent = txt;
