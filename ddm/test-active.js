@@ -54,6 +54,39 @@ for (const kind of ["3d", "2d"]) {
       "v " + g.v_um_s.toFixed(2) + ", alpha " + g.alpha.toFixed(3) + ", spread " + g.spread.toFixed(3) + ", D " + g.D_um2_s.toFixed(3));
   }
 }
+// 3b. cells that do not swim: the best amplitudes at each q for a given D and D_r are the true least squares inside the
+// limits (0 <= A b <= A, A and B between their bounds), checked against a fine search
+{
+  const taus = DDM.logspaceLags(400, 30).map(function (m) { return m / 100; }), rng = DDM._test.makeRng(11), L = taus.length, g1 = new Float64Array(L), g2 = new Float64Array(L);
+  const cost = function (r, x) { let c = 0; for (let i = 0; i < L; i++) { const e = x.c1 * g1[i] + x.c2 * g2[i] + x.B - r.y[i]; c += e * e; } return c; };
+  let worst = 0, inside = true, n = 0;
+  for (const B of [null, 5]) for (let k = 0; k < 40; k++) {
+    const q = 0.2 + 1.5 * rng.uniform(), D = 0.05 + 0.5 * rng.uniform(), Dr = 0.1 + rng.uniform(), b = rng.uniform(), Aq = 100, y = new Float64Array(L);
+    for (let i = 0; i < L; i++) { const e = Math.exp(-D * q * q * taus[i]); y[i] = Aq * (1 - e * (1 - b + b * Math.exp(-6 * Dr * taus[i]))) + 5 + 8 * rng.gauss(); }
+    const r = { q: q, y: y, scale: 60, Atot: Aq, Ahi: Aq * (0.8 + 0.6 * rng.uniform()), Alo: Aq * 0.7 * rng.uniform(), slowStill: false };
+    A._test.setNoiseB(B); const x = A._test.stillRow(r, taus, 2 * D * rng.uniform() + 0.01, 0.1 + rng.uniform(), g1, g2), Bhi = B === null ? Math.max(0, y[0] + 0.02 * Aq) : B, Blo = B === null ? 0 : B;
+    if (!(x.c1 >= r.Alo - 1e-9 && x.c1 <= r.Ahi + 1e-9 && x.c2 >= -1e-9 && x.c2 <= x.c1 + 1e-9 && x.B >= Blo - 1e-9 && x.B <= Bhi + 1e-9)) inside = false;
+    let best = Infinity;
+    for (let i = 0; i <= 60; i++) for (let j = 0; j <= 60; j++) for (let l = 0; l <= (B === null ? 30 : 0); l++) { const c1 = r.Alo + (r.Ahi - r.Alo) * i / 60; best = Math.min(best, cost(r, { c1: c1, c2: c1 * j / 60, B: B === null ? Bhi * l / 30 : B })); }
+    worst = Math.max(worst, cost(r, x) / best - 1); n++;
+  }
+  A._test.setNoiseB(null);
+  check("still cells: the amplitudes at each q are the best ones inside their limits (" + n + " curves)", inside && worst < 1e-9, "cost above the best of a fine search by at most " + (100 * worst).toFixed(2) + " %");
+}
+// 3c. still rods in 3D, curves without noise whose widest patterns hardly change during the movie: D and the turning rate
+// come back (with the limit of six times the variance in time on A, the rate came out far too low)
+{
+  const taus = DDM.logspaceLags(500, 40).map(function (m) { return m / 100; }), D = 0.33, Dr = 0.31, rows = [];
+  for (let q = 0.15; q <= 1.5; q += 0.05) {
+    const Aq = 1000, Bq = 100, b = Math.min(0.8, 0.35 * q * q), y = new Float64Array(taus.length); let v = 0;
+    for (let i = 0; i < taus.length; i++) y[i] = Aq * (1 - Math.exp(-D * q * q * taus[i]) * (1 - b + b * Math.exp(-6 * Dr * taus[i]))) + Bq;
+    // twice the variance in time over the movie: the mean of the structure function over all pairs of frames
+    const T = 2 * taus[taus.length - 1]; for (let i = 0; i < 2000; i++) { const t = (i + 0.5) * T / 2000; v += 2 * (1 - t / T) / 2000 * (Aq * (1 - Math.exp(-D * q * q * t) * (1 - b + b * Math.exp(-6 * Dr * t))) + Bq); }
+    rows.push({ q: q, y: y, A: Aq, B: Bq, scale: v, Atot: Aq, Ahi: 1.3 * Aq, Alo: Aq / 1.3, slowStill: false });
+  }
+  A._test.setNoiseB(100); const s = A.fitStill(taus, rows, { v: 10, spread: 0.3, D: 0.33, Dr: 0.3 }); A._test.setNoiseB(null);
+  check("still rods in 3D: D and the turning rate come back from curves without noise", Math.abs(s.D_um2_s / D - 1) < 0.01 && Math.abs(s.D_r_s / Dr - 1) < 0.02, "D " + s.D_um2_s.toFixed(3) + " (true " + D + "), 6 D_R " + (6 * s.D_r_s).toFixed(2) + " (true " + (6 * Dr).toFixed(2) + ")");
+}
 // 4. simulated movies
 function movieCase(label, over, opts, test) {
   const cfg = Object.assign({

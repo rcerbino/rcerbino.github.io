@@ -386,7 +386,7 @@ footer.site { border-top: 1px solid var(--rule); font-family: var(--sans); font-
           <div class="eq"><i>K</i>(<b>q</b>, <i>z</i>) = &lang; &minus;(2&pi;/<i>k</i>) <i>P</i>(<b>&kappa;</b>)<i>P</i>(<b>&kappa;</b>+<b>q</b>) <i>S</i>(&theta;) e<sup><i>i</i>(<i>k<sub>z</sub></i>(<b>&kappa;</b>) &minus; <i>k<sub>z</sub></i>(<b>&kappa;</b>+<b>q</b>))<i>z</i></sup> / <i>k<sub>z</sub></i> + c.c.(&minus;<b>q</b>) &rang;<sub>source, &lambda;</sub> + |<i>E</i><sub>s</sub>|<sup>2</sup> term</div>
           <p>with <i>S</i> = (<i>S</i><sub>1</sub> + <i>S</i><sub>2</sub>)/2 the Mie amplitude at the scattering angle &theta; and <i>P</i> the pupil with aplanatic apodisation. At <i>q</i> = 0 the interference term equals minus the extinction cross-section (optical theorem), which the code checks.</p>
           <p><b>Fluorescence.</b> Emission is incoherent: the image is the dyed sphere convolved with the Debye point spread function (scalar, or vector at high NA). <b>Confocal</b> (spinning disk or point scanning): excitation spread times emission spread convolved with the pinhole projected on the sample; cross-talk between the disk pinholes is neglected.</p>
-          <p><b>Swimmers.</b> A chosen share of the cells swims along its own axis at a speed drawn from a Schulz (gamma) distribution, keeps its Brownian motion, turns slowly by rotational diffusion and, if asked, tumbles at random times into a new direction. Swimmers bounce off the walls of the cell by mirroring the vertical part of their direction. Along the glass all cells lie flat and move only within the plane. The cells do not interact and are not slowed down near the glass.</p>
+          <p><b>Swimmers.</b> A chosen share of the cells swims along its own axis at a speed drawn from a Schulz (gamma) distribution, keeps its Brownian motion, turns slowly by rotational diffusion and, if asked, tumbles at random times into a new direction. Swimmers bounce off the walls of the cell by mirroring the vertical part of their direction. Along the glass all cells lie flat and move only within the plane. Cells that do not swim wander and turn at random, but never tumble. The cells do not interact and are not slowed down near the glass.</p>
           <p><b>Movie.</b> Dilute particles diffuse in 3D (Stokes-Einstein, reflecting walls); each frame is the sum of their images, recorded with the detector's pixel size, quantum efficiency, shot noise, read noise and full well. Each particle is imaged when its row is exposed (rolling shutters) or scanned (point scanners). Included: spherical aberration from focusing into the liquid; optionally vector (high-NA) optics, settling under gravity and slower translation near the glass. Neglected: multiple scattering, interference between light scattered by different particles, other aberrations (for example a wrong cover-glass thickness), polarisers acting on rods and ellipsoids beyond the paraxial approximation, imperfect DIC prisms, stray light in dark field other than a fixed share of the illumination, slower rotation near the glass.</p>
           <p><b>Particles that turn.</b> Each particle carries an axis <b>u</b> that diffuses on the sphere (rotational diffusion D<sub>R</sub>), and moves with D<sub>&#8741;</sub> along it and D<sub>&#8869;</sub> across it in its own frame (Perrin's formulas for ellipsoids: F. Perrin, J. Phys. Radium <a href="https://doi.org/10.1051/jphysrad:01934005010049700">5, 497 (1934)</a> and <a href="https://doi.org/10.1051/jphysrad:01936007010100">7, 1 (1936)</a>, as corrected by S. H. Koenig, <a href="https://doi.org/10.1002/bip.1975.360141115">Biopolymers 14, 2421 (1975)</a>; for rods, M. M. Tirado, C. L. Martinez and J. Garcia de la Torre, <a href="https://doi.org/10.1063/1.447827">J. Chem. Phys. 81, 2047 (1984)</a>). Its polarisability is a tensor &alpha; = &alpha;<sub>&#8869;</sub> I + (&alpha;<sub>&#8741;</sub> &minus; &alpha;<sub>&#8869;</sub>) <b>u u</b>, from the material's birefringence and from the shape. With a polariser along <b>e</b><sub>P</sub> and an analyser along <b>e</b><sub>A</sub>, the interference term is weighted by (<b>e</b><sub>A</sub>&middot;<b>e</b><sub>P</sub>)(<b>e</b><sub>A</sub>&middot;&alpha;&middot;<b>e</b><sub>P</sub>) and the scattered intensity by |<b>e</b><sub>A</sub>&middot;&alpha;&middot;<b>e</b><sub>P</sub>|<sup>2</sup>. Spheres keep their exact Mie field, scaled by these weights. Rods and ellipsoids are filled with small scatterers (Rayleigh-Gans), which also gives their shape in the image; in the scattered intensity the shape sets a tilt-dependent brightness &lang;|F(<b>Q</b>)|<sup>2</sup>&rang; over the illumination and collection angles.</p>
           <p class="small">Checked against miepython (amplitudes to 1e-10), the optical theorem, a brute-force sum over 3000 source points, and the amplitude formula of fastDDM tutorial 6 in its range of validity.</p>
@@ -498,7 +498,7 @@ aa = fd.azimuthal_average(dqt, bins=len(dqt.ky) // 2,
             <div class="a" hidden><span class="verdict"></span> To the left, but only the first, fast step: twice the speed renews each pattern in half the time. The slow step of the cells that do not swim stays where it was. The bench now runs with the faster bacteria so you can check.</div>
           </div>
         </div>
-        <p class="takeaway"><b>What this step gives:</b> one curve per stripe spacing. Swimming makes a quick rise and diffusion a slow one; a mixture of swimming and non-swimming cells shows both.</p>
+        <p class="takeaway"><b>What this step gives:</b> one curve per stripe spacing. Swimming makes a quick rise and diffusion a slow one; a mixture of swimming and non-swimming cells can show both.</p>
         <details class="math" data-open-at="researcher">
           <summary>The math: the swimmer model</summary>
           <div class="eq"><i>d</i>(<i>q</i>, &Delta;<i>t</i>) = <i>A</i>(<i>q</i>) [1 &minus; <i>f</i>(<i>q</i>, &Delta;<i>t</i>)] + <i>B</i>(<i>q</i>)</div>
@@ -509,7 +509,7 @@ aa = fd.azimuthal_average(dqt, bins=len(dqt.ky) // 2,
           <p><b>The shape of the cells.</b> Wilson's model treats each cell as a point. A rod swims along its own axis <b>u</b>, and its image at <b>q</b> depends on the angle between the two: for a cylinder of length <i>L</i> and radius <i>R</i> the weight is |<i>F</i>|<sup>2</sup> = sinc<sup>2</sup>(<i>q&mu;L</i>/2) [2<i>J</i><sub>1</sub>(<i>x</i>)/<i>x</i>]<sup>2</sup>, with &mu; the cosine of the angle between <b>q</b> and <b>u</b> and <i>x</i> = <i>qR</i>(1 &minus; &mu;<sup>2</sup>)<sup>1/2</sup>. A swimmer moves along <b>u</b>, so <b>q</b>&middot;&Delta;<b>r</b> = <i>qv</i>&Delta;<i>t</i>&mu;, and the page averages over directions with this weight:</p>
           <div class="eq">&lang;&hellip;&rang; = &int; d&mu; |<i>F</i>|<sup>2</sup> &lang;cos(<i>qv</i>&Delta;<i>t</i>&mu;)&rang;<sub><i>v</i></sub> / &int; d&mu; |<i>F</i>|<sup>2</sup>, &nbsp; &lang;cos(<i>k v</i>)&rang;<sub><i>v</i></sub> = cos((<i>Z</i> + 1) arctan &Lambda;) / (1 + &Lambda;<sup>2</sup>)<sup>(<i>Z</i>+1)/2</sup>, &nbsp; &Lambda; = <i>kv&#772;</i>/(<i>Z</i> + 1)</div>
           <p>&mu; is spread evenly over [0, 1] for cells swimming in 3D, and &mu; = cos &phi; with &phi; spread evenly for cells in the plane; with |<i>F</i>|<sup>2</sup> = 1 this gives back the sine over its argument and <i>J</i><sub>0</sub>. When <i>qL</i> is large, the swimmers moving across <b>q</b>, which renew the pattern slowly, dominate. The length and width are those of the simulated cells, which an experimenter measures in the images. In a simulation with fluorescent 50 &mu;m Euglena the point model reads the speed 40 % low and the weighted model is within 1 %. In bright field at very low aperture the image of a thick cell is not its flat outline at patterns finer than its length, so the page keeps by default to patterns at least as wide as a cell is long.</p>
-          <p><b>Two safeguards.</b> When the cells that do not swim barely move during the movie, a smaller &alpha; with a larger <i>A</i> describes the curves just as well (cells that stay put add nothing to the changes from frame to frame). So the page also tries <i>D</i> fixed at the value expected from the size and shape of the cells and the viscosity of the liquid, and keeps it when the data do not ask for another one (cost at most 3 % higher); for rods it may add the fading of the still cells as they turn, a share <i>b</i> at rate 6<i>D<sub>R</sub></i> (4<i>D<sub>R</sub></i> in the model for cells in the plane). The swimmers turn too, and their images fade in the same way: the same share <i>b</i> (it belongs to the image of a rod at that <i>q</i>, whatever the rod does), at rate 6<i>D<sub>s</sub></i> (4<i>D<sub>s</sub></i> in the plane), with <i>D<sub>s</sub></i> the rotational diffusion of their heading, fitted, at most that of the body alone (from its size and the viscosity, as <i>D</i>; the flagella only add drag). For cells known to tumble, a tumble rate is added to this term. Slow turning and tumbles change the image in the same way, so the fit measures only their combined rate and cannot tell how much comes from each. This rate is often too small to detect, so a result of zero does not mean that the cells never turn or tumble. Without the turning term the share of swimmers came out about 8 % low in a sample where all cells swim (the fading of the swimmers was taken for still cells that turn) and the speed of the standard sample 5 % high instead of 3-4 %. Without the limit, for long rods the fading stood in for the errors of the shape weight and the speed came out up to 23 % low. The page also fits cells that do not swim at all (&alpha; = 0, with <i>b</i> and <i>D<sub>R</sub></i> free): if that is about as good (cost at most 10 % higher), it reports no swimming, because turning rods alone can pass for slow swimmers. Last, <i>A</i> of each <i>q</i> stays below the whole amplitude from the mean power of the images, and below three times twice the variance in time of that pattern. The second limit is dropped when the cells that do not swim hardly move during the movie at every <i>q</i> used (<i>Dq</i><sup>2</sup> times the longest delay below 1): then most of their amplitude never shows up in the variance in time, and with it a sample of dead sperm passed for 40 % slow swimmers.</p>
+          <p><b>Two safeguards.</b> When the cells that do not swim barely move during the movie, a smaller &alpha; with a larger <i>A</i> describes the curves just as well (cells that stay put add nothing to the changes from frame to frame). So the page also tries <i>D</i> fixed at the value expected from the size and shape of the cells and the viscosity of the liquid, and keeps it when the data do not ask for another one (cost at most 3 % higher); for rods it may add the fading of the still cells as they turn, a share <i>b</i> at rate 6<i>D<sub>R</sub></i> (4<i>D<sub>R</sub></i> in the model for cells in the plane). The swimmers turn too, and their images fade in the same way: the same share <i>b</i> (it belongs to the image of a rod at that <i>q</i>, whatever the rod does), at rate 6<i>D<sub>s</sub></i> (4<i>D<sub>s</sub></i> in the plane), with <i>D<sub>s</sub></i> the rotational diffusion of their heading, fitted, at most that of the body alone (from its size and the viscosity, as <i>D</i>; the flagella only add drag). For cells known to tumble, a tumble rate is added to this term. Slow turning and tumbles change the image in the same way, so the fit measures only their combined rate and cannot tell how much comes from each. This rate is often too small to detect, so a result of zero does not mean that the cells never turn or tumble. Without the turning term the share of swimmers came out about 8 % low in a sample where all cells swim (the fading of the swimmers was taken for still cells that turn) and the speed of the standard sample 5 % high instead of 3-4 %. Without the limit, for long rods the fading stood in for the errors of the shape weight and the speed came out up to 23 % low. The page also fits cells that do not swim at all (&alpha; = 0, with <i>b</i> and <i>D<sub>R</sub></i> free): if that is about as good (cost at most 10 % higher), it reports that no swimming was detected, because turning rods alone can pass for slow swimmers. This does not mean that no cell swims: a small share of swimmers can be missed. With the standard settings, a share of about 10 % in 3D, or up to about 20 % on the glass, usually goes undetected. Last, <i>A</i> of each <i>q</i> is kept within limits set by the mean power of the images, with a margin for its uncertainty. The swimmer fit has a second limit: <i>A</i> stays below six times the variance in time of that pattern. The fit of cells that do not swim does not use it. The widest patterns of such cells change so little during a movie that their true <i>A</i> can lie above this limit, and with it the fit made up for the missing part: in the standard sample without swimmers the turning came out about three times too slow and the diffusion about 35 % too large. In the swimmer fit the second limit is dropped when the cells that do not swim hardly move during the movie at every <i>q</i> used (<i>Dq</i><sup>2</sup> times the longest delay below 1): then most of their amplitude never shows up in the variance in time, and with it a sample of dead sperm passed for 40 % slow swimmers.</p>
           <p><b>Uncertainties.</b> The points of <i>d</i>(<i>q</i>, &Delta;<i>t</i>) are not independent: all delays come from the same frames, and the same cells make every curve. The covariance of the fit treats them as independent and gives errors several times too small. The page therefore repeats the fits <i>K</i> = 5 times, each time with one fifth of the movie left out (a pair of frames counts in the block of its first frame), and quotes the jackknife error &radic;[(<i>K</i> &minus; 1)/<i>K</i> &Sigma; (<i>x<sub>j</sub></i> &minus; <i>x&#772;</i>)<sup>2</sup>]. In simulations of the standard sample and of wild-type E. coli, six movies each, the speed scattered from movie to movie by 1.2-1.3 times the quoted error (the covariance of the fit gave 5-8 times too little). The error does not include the errors of the model, such as a few % from the shape of the cells in phase contrast; the true values, and "Repeat 5 times with new cells", show those. Nor does it include which cells happen to be in view: the parts of the movie show the same cells. With few cells this matters. In five simulated movies of Chlamydomonas (about 170 cells, all with the stroke frequency found within 0.5 %) the speed scattered by 3.4 % against a quoted 1.2 %, one movie being 7 % off; with 250-340 cells (E. coli, standard sample) the factor was 1.2-1.3. The page adds a note when fewer than 200 cells are in view.</p>
           <p><b>The depth of field.</b> Wilson's model counts only sideways motion. A cell at depth <i>z</i> adds <i>K</i>(<i>q</i>, <i>z</i>) e<sup>&minus;<i>i</i><b>q</b>&middot;<b>x</b></sup> to the image, with <i>K</i> the optical kernel of step 1, so a swimmer that also moves up or down fades from each pattern. With <i>C<sub>q</sub></i>(&delta;<i>z</i>) the overlap of <i>K</i>(<i>q</i>, <i>z</i>) and <i>K</i>(<i>q</i>, <i>z</i> + &delta;<i>z</i>) averaged over the cell, a swimmer that has moved <i>s</i> = <i>v</i>&Delta;<i>t</i> gives</p>
           <div class="eq"><i>h<sub>q</sub></i>(<i>s</i>) = &int;<sub>0</sub><sup>1</sup> d&mu; <i>J</i><sub>0</sub>(<i>qs</i> &radic;(1 &minus; &mu;<sup>2</sup>)) Re <i>C<sub>q</sub></i>(<i>s</i>&mu;)</div>
@@ -529,7 +529,7 @@ A_est = 2 * aa.var - B_est
         <div class="step-title"><span class="num">6</span><h2 id="h-rates">Who swims, who only diffuses, and how fast</h2></div>
         <div class="step-body">
           <div class="text">
-            <p>The charts below show the curves of step 5 the other way up: how much of each pattern is still there after the delay (1, all of it; 0, gone). When only some cells swim, this falls in two steps, just as the change of step 5 rises in two. Two ways of plotting the same curves tell the two kinds of motion apart. A swimmer at constant speed covers a distance in a time proportional to it, so a pattern renews when <i>q</i>&Delta;<i>t</i> reaches a fixed value: against <i>q</i>&Delta;<i>t</i> (first chart) the fast first steps of all patterns fall on one curve. A cell that only diffuses needs four times as long to go twice as far, so against <i>q</i><sup>2</sup>&Delta;<i>t</i> (second chart) the slow last steps fall on one curve instead. The level between the two steps is the share of the image signal that comes from cells that do not swim (in the model, which takes the two groups as independent); when all cells look alike, it is their share of the cells.</p>
+            <p>The charts below show the curves of step 5 the other way up: how much of each pattern is still there after the delay (1, all of it; 0, gone). When enough of the cells swim, but not all, this falls in two steps, just as the change of step 5 rises in two. Two ways of plotting the same curves tell the two kinds of motion apart. A swimmer at constant speed covers a distance in a time proportional to it, so a pattern renews when <i>q</i>&Delta;<i>t</i> reaches a fixed value: against <i>q</i>&Delta;<i>t</i> (first chart) the fast first steps of all patterns fall on one curve. A cell that only diffuses needs four times as long to go twice as far, so against <i>q</i><sup>2</sup>&Delta;<i>t</i> (second chart) the slow last steps fall on one curve instead. The level between the two steps is the share of the image signal that comes from cells that do not swim (in the model, which takes the two groups as independent); when all cells look alike, it is their share of the cells.</p>
           </div>
           <div class="result motion" id="motion" aria-live="polite"></div>
           <figure class="viz">
@@ -551,7 +551,7 @@ A_est = 2 * aa.var - B_est
             <div class="predict" data-predict="fewer" data-right="no">
               <div class="q">Predict first: half of the swimmers, picked at random, stop swimming. Does the measured mean speed of the cells still swimming change?</div>
               <div class="btns"><button type="button" data-guess="yes">Yes</button><button type="button" data-guess="no">No</button></div>
-              <div class="a" hidden><span class="verdict"></span> No. The fast step of each curve gets smaller, so the share of swimmers drops, but the cells still swimming are as fast as before: the ones that stopped were picked at random, whatever their speed. The bench now runs with half as many swimmers.</div>
+              <div class="a" hidden><span class="verdict"></span> No. The fast step of each curve gets smaller, so the share of swimmers drops, but the cells still swimming are as fast as before: the ones that stopped were picked at random, whatever their speed. If few cells swam to begin with, those left may be too few to detect. The bench now runs with half as many swimmers.</div>
             </div>
           </div>
           <figure class="viz lvl-2">
@@ -571,7 +571,7 @@ A_est = 2 * aa.var - B_est
           </figure>
         </div>
         <details class="inputs"><summary>What the analysis is told, and what it finds</summary><p><b>Told (inputs):</b> the pixel size and the time between frames; the read noise and the gain of the camera, for <i>B</i>; the length and the width of the cells, which set how their shape weighs the patterns; the diffusion expected from that size and shape in this liquid, kept only when the data do not ask for another; for cells swimming along the glass, their height; the optics, for the cells' turning.</p><p><b>Found from the movie:</b> the share of the signal from swimming cells, their mean speed and how much the speeds spread, and how fast the other cells diffuse.</p><p>In this simulation the analysis uses the same model of the optics that made the movie, so agreement here shows that the analysis recovers what was simulated under those assumptions; with a real microscope the optics are another input that can be wrong.</p></details>
-        <p class="takeaway"><b>What this step gives:</b> a measured trend, which curves fall on one another against q&Delta;t or against q<sup>2</sup>&Delta;t, says whether the cells swim, only diffuse, or both. The speeds and the share of swimmers are an interpretation: they come from the swimmer model fitted to the curves.</p>
+        <p class="takeaway"><b>What this step gives:</b> a measured trend, which curves fall on one another against q&Delta;t or against q<sup>2</sup>&Delta;t, suggests whether the cells swim, only diffuse, or both. A small share of swimmers can go unnoticed. The speeds and the share of swimmers are an interpretation: they come from the swimmer model fitted to the curves.</p>
         <details class="transfer"><summary><b>A question to think about:</b> In another sample the quick rise of each curve shrinks, but it happens after the same delay. Which fitted number should change, and which should not?</summary><p>The share of the signal from swimming cells drops, because the quick rise is smaller. The mean speed stays, because the quick rise happens after the same delay: the swimmers left are as fast as before. The exercise with half the swimmers stopping shows it; compare the result tables before and after.</p></details>
         <details class="math" data-open-at="researcher">
           <summary>The math: rates, v&#8320; and the distribution of speeds</summary>
@@ -637,10 +637,10 @@ A_est = 2 * aa.var - B_est
       <li><b>Camera noise known from the detector.</b> B = 2 (excess-noise factor &times; mean count + read noise<sup>2</sup>), the same at every <i>q</i>, instead of a free B at each <i>q</i>, which trades against the amplitude and the rates. <span class="where">Step 5; cameras only.</span></li>
       <li><b>Shape of the cells.</b> Wilson's model treats each cell as a point; here each direction of swimming is weighted by how a rod of the cells' length and width shows at that <i>q</i>. <span class="where">Step 6. With 50 &mu;m Euglena the point model read the speed 40 % low, the weighted one within 1 %.</span></li>
       <li><b>Expected diffusion of the cells.</b> D also tried fixed at the value expected from the size and shape of the cells and the viscosity, and kept when the data do not ask for another one; when the still cells barely move, the share of swimmers also from the amplitude. <span class="where">Step 6. Without it, still cells that barely move leave the share of swimmers and the amplitude free to trade.</span></li>
-      <li><b>Turning of the cells.</b> Rods fade from each pattern as they turn: a share <i>b</i> at each <i>q</i>, at rate 6<i>D</i><sub>R</sub> for the still cells and 6<i>D</i><sub>s</sub> for the swimmers (4<i>D</i><sub>R</sub> and 4<i>D</i><sub>s</sub> in the model for the plane), <i>D</i><sub>s</sub> at most that of the body. A fit with no swimming at all is also tried, since turning rods alone can pass for slow swimmers. <span class="where">Step 6. Without it the share of swimmers came out about 8 % low where all cells swim.</span></li>
+      <li><b>Turning of the cells.</b> Rods fade from each pattern as they turn: a share <i>b</i> at each <i>q</i>, at rate 6<i>D</i><sub>R</sub> for the still cells and 6<i>D</i><sub>s</sub> for the swimmers (4<i>D</i><sub>R</sub> and 4<i>D</i><sub>s</sub> in the model for the plane), <i>D</i><sub>s</sub> at most that of the body. A fit with no swimming at all is also tried, since turning rods alone can pass for slow swimmers; the price is that a small share of real swimmers can be missed. <span class="where">Step 6. Without it the share of swimmers came out about 8 % low where all cells swim.</span></li>
       <li><b>Tumbles.</b> For cells known to tumble, a tumble rate is added to the turning rate of the swimmers, 6<i>D</i><sub>s</sub> (4<i>D</i><sub>s</sub> in the model for the plane). The fit measures only the combined rate, not each one. <span class="where">Step 6; only for tumbling cells.</span></li>
       <li><b>Swimmers leave the focus.</b> With the depth-of-field model (itself our addition: how each pattern fades as a cell moves up or down through the optics of step 1), the swimmers fade with depth as the still cells do. <span class="where">Step 6; used automatically in the confocal modes, or chosen under Analysis.</span></li>
-      <li><b>Limits on the amplitude.</b> A of each <i>q</i> below the whole amplitude from the mean power of the images, and below three times twice the variance in time of that pattern. <span class="where">Step 6. Without them a sample of dead sperm passed for 40 % slow swimmers.</span></li>
+      <li><b>Limits on the amplitude.</b> A of each <i>q</i> kept within limits set by the mean power of the images, with a margin for its uncertainty, and, in the swimmer fit, below six times the variance in time of that pattern. <span class="where">Step 6. Without them a sample of dead sperm passed for 40 % slow swimmers.</span></li>
       <li><b>Uncertainty from the movie itself.</b> The fits repeated five times with one fifth of the movie left out (jackknife). It changes the quoted uncertainties, not the results. <span class="where">Step 6. The covariance of the fit gave errors 5-8 times too small.</span></li>
       <li><b>Window corrections.</b> With windowing on: the window scaled so that the mean of <i>W</i><sup>2</sup> is 1 (heights only), and the patterns below 5 steps in <i>q</i> left out. <span class="where">Step 4; only with windowing on.</span></li>
     </ul>
@@ -1889,7 +1889,8 @@ html { scroll-padding-top: 3.5rem; }   /* set from the height of the strip by th
    *      at centre height height_um, or spread uniformly within +- height_spread_um of it, each keeping its height; the
    *      others swim in 3D), height_um (needed when plane_fraction > 0), height_spread_um (optional),
    *      rot_diff_s (optional: rotational diffusion of swimmers; default the passive value of the body),
-   *      tumble_hz (optional: rate of tumbles, each a new random direction), circle_rad_s (optional: angular
+   *      tumble_hz (optional: rate of tumbles of the swimmers, each a new random direction; particles that do not
+   *      swim never tumble), circle_rad_s (optional: angular
    *      velocity of plane swimmers, positive counter-clockwise seen from the objective), plane_still (optional: the
    *      particles that do not swim also lie in the plane at height_um and move only within it) }
    *    Swimmers move along their axis (spheres carry a direction that does not change their image), keep their
@@ -2633,6 +2634,10 @@ html { scroll-padding-top: 3.5rem; }   /* set from the height of the strip by th
     // swimmers: Brownian translation (in the body frame for particles with an axis), swimming along the axis,
     // rotational diffusion (in 3D, or within the plane for plane swimmers, plus circling), tumbles; walls mirror the
     // vertical part of the direction. Steps: D_r h <= 0.03, at most 0.5 um of swimming, tumble chance <= 5 %.
+    // Particles kept in the plane that do not swim turn, but never tumble. The draws of a tumble are still made and the
+    // turn that takes its place has its own random stream, so the swimmers' paths do not depend on it
+    // (a rolling shutter can still shift them: the row where a still rod lies sets its times, and so its number of steps).
+    const rngStill = makeRng((cfg.seed >>> 0) + 424243);
     const swimAdvance = function (i, dt) {
       if (dt <= 0) return;
       const c = classes[cls[i]], hy = c.hyd, v = SP[i], pl = PL[i] === 1;
@@ -2657,7 +2662,10 @@ html { scroll-padding-top: 3.5rem; }   /* set from the height of the strip by th
           if (H[i] < lo || H[i] > hi) H[i] = Math.min(hi, Math.max(lo, H[i]));
         }
         if (swTumble > 0 && rng.u() < swTumble * hh) {
-          if (pl) { const ph = TWO_PI * rng.u(); ux = Math.cos(ph); uy = Math.sin(ph); uz = 0; }
+          if (pl) {
+            let ph = TWO_PI * rng.u(); if (!(v > 0)) ph = Math.atan2(uy, ux) + sRot * rngStill.g() + swOmega * hh;
+            ux = Math.cos(ph); uy = Math.sin(ph); uz = 0;
+          }
           else { const z = 2 * rng.u() - 1, ph = TWO_PI * rng.u(), r = Math.sqrt(1 - z * z); ux = r * Math.cos(ph); uy = r * Math.sin(ph); uz = z; }
           continue;
         }
@@ -2714,7 +2722,7 @@ html { scroll-padding-top: 3.5rem; }   /* set from the height of the strip by th
     const subDt = nsub > 1 ? expo / nsub : 0;
     // test only: positions of the first particles at every frame
     const nTrack = cfg.test_track === true ? Math.min(nTot, 400) : 0;
-    const track = nTrack ? { X: new Float64Array(nTrack * T), Y: new Float64Array(nTrack * T), H: new Float64Array(nTrack * T), SP: SP.slice(0, nTrack), PL: PL.slice(0, nTrack), n: nTrack, L: L } : null;
+    const track = nTrack ? { X: new Float64Array(nTrack * T), Y: new Float64Array(nTrack * T), H: new Float64Array(nTrack * T), U: new Float64Array(3 * nTrack * T), SP: SP.slice(0, nTrack), PL: PL.slice(0, nTrack), n: nTrack, L: L } : null;
     const seenAcc = (!split && !body && classes.length > 1) ? classes.map(function () { return new Float64Array(nq); }) : null;
     const seenEvery = Math.max(1, Math.floor(T / 32));
     const swSeen = { ws: new Float64Array(nq), wn: new Float64Array(nq), wv: new Float64Array(nq), wv2: new Float64Array(nq) };
@@ -2780,7 +2788,7 @@ html { scroll-padding-top: 3.5rem; }   /* set from the height of the strip by th
           }
         }
       }
-      if (track) for (let i = 0; i < nTrack; i++) { const o = t * nTrack + i; track.X[o] = X[i]; track.Y[o] = Y[i]; track.H[o] = H[i]; }
+      if (track) for (let i = 0; i < nTrack; i++) { const o = t * nTrack + i; track.X[o] = X[i]; track.Y[o] = Y[i]; track.H[o] = H[i]; track.U[3 * o] = UX[i]; track.U[3 * o + 1] = UY[i]; track.U[3 * o + 2] = UZ[i]; }
       // signal weight of each size class from where its particles actually are (every few frames)
       if (seenAcc && t % seenEvery === 0) {
         for (let i = 0; i < nTot; i++) {
@@ -4536,9 +4544,37 @@ html { scroll-padding-top: 3.5rem; }   /* set from the height of the strip by th
   function stillRow(r, taus, D, Dr, g1, g2) {
     const L = taus.length, q2 = r.q * r.q;
     for (let i = 0; i < L; i++) { const e = Math.exp(-D * q2 * taus[i]); g1[i] = 1 - e; g2[i] = Dr > 0 ? e * (1 - stillTurn({ b: 1, Dr: Dr }, taus[i], r.q)) : 0; }
-    return turnAB(r, g1, g2);
+    return stillAB(r, g1, g2);
   }
-  // d = c1 g1 + c2 g2 + B at one q, c1 = A, c2 = A b: least squares in (c1, c2, B) with c2 kept in [0, c1] (b between 0
+  // d = c1 g1 + c2 g2 + B at one q for cells that do not swim, c1 = A, c2 = A b: the least squares inside the limits
+  // 0 <= c2 <= c1, A between Alo and Ahi (the whole amplitude from the mean power) and B between 0 and dMin (or B known).
+  // The other ceiling of boundAB, six times the variance in time (3 x scale), is not used here: the widest patterns of still cells
+  // change so little during a movie that their A lies above it, and the fit then made up for it with turning too slow and
+  // D too large. The cost is convex, so its minimum over the triangle or strip of (c1, c2) is inside or on an edge, and a
+  // B outside its limits goes to the nearest one.
+  function stillAB(r, g1, g2) {
+    const L = g1.length, hi = r.capFree ? 100 * r.scale : r.Ahi > 0 ? r.Ahi : 3 * r.scale, lo = r.Alo > 0 ? Math.min(r.Alo, hi) : 0;
+    const cl = function (v, a, b) { return Math.min(b, Math.max(a, v)); };
+    const at = function (B) {     // B known, or null: the best B for each (c1, c2), by taking the means away
+      let m1 = 0, m2 = 0, my = B === null ? 0 : B;
+      if (B === null) { for (let i = 0; i < L; i++) { m1 += g1[i]; m2 += g2[i]; my += r.y[i]; } m1 /= L; m2 /= L; my /= L; }
+      let a = 0, b = 0, c = 0, u = 0, v = 0;
+      for (let i = 0; i < L; i++) { const x = g1[i] - m1, z = g2[i] - m2, y = r.y[i] - my; a += x * x; b += x * z; c += z * z; u += x * y; v += z * y; }
+      let best = null, bc = Infinity;
+      const take = function (x, z) { const f = a * x * x + 2 * b * x * z + c * z * z - 2 * u * x - 2 * v * z; if (f < bc) { bc = f; best = { c1: x, c2: z, B: B === null ? my - m1 * x - m2 * z : B }; } };
+      take(cl(a > 0 ? u / a : lo, lo, hi), 0);                                          // b = 0: no turning
+      if (c > 0) {
+        const s = a + 2 * b + c, x = cl(s > 0 ? (u + v) / s : lo, lo, hi); take(x, x);   // b = 1
+        for (const e of [lo, hi]) take(e, cl((v - b * e) / c, 0, e));                    // A at one of its limits
+        const det = a * c - b * b, p = (c * u - b * v) / det, z = (a * v - b * u) / det;
+        if (det > 1e-14 * a * c && p >= lo && p <= hi && z >= 0 && z <= p) take(p, z);   // inside
+      }
+      return best;
+    };
+    if (NOISE_B !== null) return at(NOISE_B);
+    const x = at(null); return x.B < 0 ? at(0) : x.B > dMin(r) ? at(dMin(r)) : x;
+  }
+  // the same for the swimmer fit (rowAB): d = c1 g1 + c2 g2 + B at one q, c1 = A, c2 = A b: least squares in (c1, c2, B) with c2 kept in [0, c1] (b between 0
   // and 1), A within the bounds of boundAB and B between 0 and the d at the shortest delays (dMin)
   function turnAB(r, g1, g2) {
     const L = g1.length;
@@ -4661,7 +4697,7 @@ html { scroll-padding-top: 3.5rem; }   /* set from the height of the strip by th
   // data must reach); without the bound a model that hardly decays (f near 1) can mimic any rise with a huge A
   // B is kept between 0 and the d measured at the shortest delays (dMin): d = A (1 - f) + B with A (1 - f) >= 0 can never
   // fall below B, so a larger B would only absorb a misfit (and give normalized points below 0)
-  // ceiling for A: 3 x twice the variance in time (scale), and the whole amplitude from the mean power (Ahi). Where the
+  // ceiling for A: six times the variance in time (3 x scale), and the whole amplitude from the mean power (Ahi). Where the
   // cells that do not swim hardly move during the movie at every q used (D q^2 x the longest delay below 1, D expected
   // from the cells: r.slowStill) the variance in time is no ceiling: the whole amplitude is far larger (dead sperm at 2x: capped at 3 x
   // scale, the still cells looked like slow swimmers). Otherwise it is kept (lifted at the small q only, still rods at
@@ -5187,7 +5223,7 @@ html { scroll-padding-top: 3.5rem; }   /* set from the height of the strip by th
 
   // the few numbers the page shows for the published method alone (analysed with opts.published_only)
   function publishedSummary(r) { const h = r.head; return { v_um_s: h && !h.no_swim ? h.v_um_s : null, alpha: h ? h.alpha : null, spread: h ? h.spread : null, D_um2_s: h ? h.D_um2_s : null, no_swim: !!(h && h.no_swim), n_used: r.fits.filter(function (f) { return f.reason === null; }).length }; }
-  const api = { publishedSummary: publishedSummary, _test: { setOptics: function (o) { OPTICS = o; SHAPE = o ? { optics: true } : null; opticsCache.clear(); }, opticsTable: function (q) { return opticsTable(q); }, opticsAt: function (q) { return opticsAt(q); }, setShape: function (s) { SHAPE = s; shapeCache.clear(); }, shapeWeights: function (q, k) { return shapeWeights(q, k); }, gaussLegendre: function (n) { return gaussLegendre(n); } }, fitStill: fitStill, summary: summary, depthTable: depthTable, depthF: depthF, seenOver: seenOver, analyse: analyse, swimF: swimF, swim3: swim3, swim2: swim2, besselJ0: besselJ0, nnls: nnls, invertCurve: invertCurve, fitSwimGlobal: fitSwimGlobal, fitCompressed: fitCompressed, linAB: linAB };
+  const api = { publishedSummary: publishedSummary, _test: { stillRow: stillRow, setNoiseB: function (b) { NOISE_B = b; }, setOptics: function (o) { OPTICS = o; SHAPE = o ? { optics: true } : null; opticsCache.clear(); }, opticsTable: function (q) { return opticsTable(q); }, opticsAt: function (q) { return opticsAt(q); }, setShape: function (s) { SHAPE = s; shapeCache.clear(); }, shapeWeights: function (q, k) { return shapeWeights(q, k); }, gaussLegendre: function (n) { return gaussLegendre(n); } }, fitStill: fitStill, summary: summary, depthTable: depthTable, depthF: depthF, seenOver: seenOver, analyse: analyse, swimF: swimF, swim3: swim3, swim2: swim2, besselJ0: besselJ0, nnls: nnls, invertCurve: invertCurve, fitSwimGlobal: fitSwimGlobal, fitCompressed: fitCompressed, linAB: linAB };
   if (typeof module !== "undefined" && module.exports) module.exports = api; else root.ACTIVE = api;
 })(this);
 
@@ -5666,7 +5702,7 @@ html { scroll-padding-top: 3.5rem; }   /* set from the height of the strip by th
     { key: "swim_osc_amp", group: "Sample", lvl: 2, label: "Stroke: back-and-forth of each swimmer", kind: "lin", min: 0, max: 10, step: 0.1, fmt: function (v) { return v === 0 ? "none" : fmtSig(v, 2) + " " + MU + "m"; }, hint: "Algae and sperm do not swim smoothly: each beat moves the cell (or the head) back and forth about its mean path." },
     { key: "swim_osc_hz", group: "Sample", lvl: 2, label: "Stroke: beats per second", kind: "log", min: 1, max: 100, fmt: function (v) { return fmtSig(v, 3) + " Hz"; }, when: function () { return state.swim_osc_amp > 0; }, hint: function () { return state.frame_rate_hz < 2.2 * state.swim_osc_hz ? "The camera takes fewer than two frames per beat: the stroke cannot be seen." : ""; } },
     { key: "swim_osc_dir", group: "Sample", lvl: 3, label: "Stroke: direction", kind: "select", options: [["along", "Along the swimming direction (Chlamydomonas)"], ["across", "Across it (sperm head)"]], when: function () { return state.swim_osc_amp > 0; } },
-    { key: "drag", group: "Sample", lvl: 3, label: "Drag relative to a plain rod of this size", kind: "log", min: 0.5, max: 3, fmt: function (v) { return fmtSig(v, 2) + "x"; }, hint: function () { return "Diffusion of the cells: " + fmtSig(hydro().D_t / state.drag, 2) + " " + MU + "m\u00b2/s. Flagella, turning or not, add drag."; } },
+    { key: "drag", group: "Sample", lvl: 3, label: "Drag relative to a plain rod of this size", kind: "log", min: 0.5, max: 3, fmt: function (v) { return fmtSig(v, 2) + "x"; }, hint: function () { return "Diffusion of the cells: " + fmtSig(stillD0(), 2) + " " + MU + "m\u00b2/s. Flagella, turning or not, add drag."; } },
     { key: "particle", group: "Sample", lvl: 3, label: "Material", kind: "select", when: OWN, options: function () { return SHAPE_MATERIALS[state.shape].map(function (k) { return [k, MATERIALS[k]]; }); } },
     { key: "n_custom", group: "Sample", lvl: 1, label: function () { return state.shape === "bisphere" ? "Ordinary refractive index (n_o)" : "Particle refractive index"; }, kind: "lin", min: 1.3, max: 2.6, step: 0.01, fmt: function (v) { return v.toFixed(2); }, when: function () { return state.particle === "custom"; } },
     { key: "diameter_um", group: "Sample", lvl: 2, label: function () { return SIZE_LABEL[state.shape]; }, kind: "log", entry: { unit: MU + "m", scale: 1, step: 0.01, digits: 3 }, when: OWN, min: 0.3, max: 60, fmt: fmtSize },
@@ -5747,7 +5783,7 @@ html { scroll-padding-top: 3.5rem; }   /* set from the height of the strip by th
     { key: "x_axial", lvl: 4, label: "Swimmers leave the focus", kind: "select", options: ONOFF("only the still cells fade with depth"),
       hint: function () { return "On, with the depth-of-field model: the swimmers also diffuse up and down and fade through the optics, as the still cells do."; } },
     { key: "x_amp", lvl: 4, label: "Limits on the amplitude", kind: "select", options: ONOFF("A free at each q"),
-      hint: function () { return "On: A of each q stays below the whole amplitude from the mean power of the images and below three times twice the variance in time, so dead cells do not pass for slow swimmers."; } },
+      hint: function () { return "On: A of each q is kept within limits set by the mean power of the images, with a margin for its uncertainty, and, in the swimmer fit, below six times the variance in time, so dead cells do not pass for slow swimmers."; } },
     { key: "x_window", lvl: 4, label: "Window corrections", kind: "select", options: ONOFF("the window as in the paper"), when: function () { return state.windowing === "on"; },
       hint: function () { return "On: patterns below 5 steps in q are left out, because the window mixes neighbouring patterns. Off: only those below 2 steps."; } }
   );
@@ -5787,10 +5823,14 @@ html { scroll-padding-top: 3.5rem; }   /* set from the height of the strip by th
   })();
   const ANALYSIS_KEYS = { swim_model: 1, q_min: 1, q_max: 1, windowing: 1, x_noise: 1, x_shape: 1, x_dcells: 1, x_turn: 1, x_tumble: 1, x_axial: 1, x_amp: 1, x_window: 1 };
   function fmtRate(v) { return fmtSig(v, 2) + " s" + "\u207b\u00b9"; }
+  // true diffusion of the cells that do not swim: rods lying on the glass move only along and across their axis in the plane,
+  // the mean of the two; in 3D the mean of the three directions
+  function trueStillD() { const t = cache.movie.truth; return TURNS() && cache.cfg.swim.plane_still ? (t.D_par_um2_s + t.D_perp_um2_s) / 2 : t.D_um2_s; }
+  function stillD0() { const hh = hydro(); return (TURNS() && state.swim_geom === "glass" ? (hh.D_par + hh.D_perp) / 2 : hh.D_t) / state.drag; }   // the same, before the run
   function shapeHint() {
-    const hh = hydro();
-    if (level === "curious") return "A cell that does not swim wanders at random, about " + fmtSig(Math.sqrt(4 * hh.D_t), 2) + " " + MU + "m in a second" + (TURNS() ? ", and slowly turns." : ".");
-    return "Diffusion of a cell that does not swim: D = " + fmtSig(hh.D_t, 2) + " " + MU + "m\u00b2/s" + (TURNS() ? "; it turns with D_R = " + fmtSig(hh.D_r, 2) + " s\u207b\u00b9." : ".");
+    const hh = hydro(), Ds = stillD0();
+    if (level === "curious") return "A cell that does not swim wanders at random, about " + fmtSig(Math.sqrt(4 * Ds), 2) + " " + MU + "m in a second" + (TURNS() ? ", and slowly turns." : ".");
+    return "Diffusion of a cell that does not swim: D = " + fmtSig(Ds, 2) + " " + MU + "m\u00b2/s" + (TURNS() ? "; it turns with D_R = " + fmtSig(state.swim_geom === "glass" ? state.swim_rot : hh.D_r / state.drag, 2) + " s\u207b\u00b9." : ".");
   }
   // is there no direct light in the movie on the page? The answer of the optics (info.dark), as in the particle caption;
   // null while the movie of the present settings is not there yet
@@ -6082,9 +6122,9 @@ html { scroll-padding-top: 3.5rem; }   /* set from the height of the strip by th
     if (!cache.res || (repeat && !repeat.done)) return;
     const token = runToken, cfg = cache.cfg, opts = cache.opts, base = ((cfg.seed || 1) % 4294967) * 1000;   // five new seeds, inside the simulator's range
     const seeds = [1, 2, 3, 4, 5].map(function (k) { return base + k; });
-    repeat = { runs: [], done: false, token: token }; inflight = "repeat";
+    repeat = { runs: [], none: 0, done: false, token: token }; inflight = "repeat";
     renderResult(); progress(0, "Repeating: movie 1 of 5");
-    const got = function (sm) { if (token !== runToken || !repeat || repeat.token !== token) return; const r = repeatRun(sm); if (r) repeat.runs.push(r); renderResult(); };
+    const got = function (sm) { if (token !== runToken || !repeat || repeat.token !== token) return; const r = repeatRun(sm); if (r) repeat.runs.push(Object.assign({ movie: repeat.runs.length + repeat.none + 1 }, r)); else repeat.none++; renderResult(); };
     const end = function () { if (token !== runToken || !repeat) return; repeat.done = true; inflight = null; $("bar").style.width = "100%"; $("status").textContent = "Done. Five repeated movies analysed."; idle(); renderResult(); };
     if (worker) {
       worker.onmessage = function (ev) {
@@ -6707,17 +6747,18 @@ html { scroll-padding-top: 3.5rem; }   /* set from the height of the strip by th
   function renderMotion() {
     const el = $("motion"); if (!el) return;
     const res = cache.res, h = res.head, st = seenTruth(), tr = cache.movie.truth.swim, c = res.compressed;
-    const bar = function (share, label) { const p = Math.round(100 * Math.max(0, Math.min(1, share))); return '<div class="mbar"><span class="mlab">' + label + '</span><span class="mtrack"><span class="msw" style="width:' + p + '%"></span><span class="mdf" style="width:' + (100 - p) + '%"></span></span><span class="mnum">' + p + ' % / ' + (100 - p) + ' %</span></div>'; };
+    const bar = function (share, label, none) { const p = Math.round(100 * Math.max(0, Math.min(1, share))); return '<div class="mbar"><span class="mlab">' + label + '</span><span class="mtrack"><span class="msw" style="width:' + p + '%"></span><span class="mdf" style="width:' + (100 - p) + '%"></span></span><span class="mnum">' + (none ? "none detected" : p + ' % / ' + (100 - p) + ' %') + '</span></div>'; };
     let html = '<div class="eyebrow">What moves, and how</div>';
     if (!h) { el.innerHTML = html + '<p class="small">Too few usable patterns to tell.</p>'; return; }
     const measured = h.no_swim ? 0 : h.alpha;
     html += '<div class="mkey"><span><i class="msw"></i>swim in straight runs</span><span><i class="mdf"></i>only diffuse</span></div>';
-    html += bar(measured, "Measured") + bar(st.share, "True");
+    html += bar(measured, "Measured", h.no_swim) + bar(st.share, "True");
     const slope = c ? c.slope : null, tmax = res.taus_s[res.taus_s.length - 1], qhi = res.used.length ? res.used[res.used.length - 1].q_per_um : 1;
     const still = h.D_um2_s * qhi * qhi * tmax;
     let lines = [];
-    if (h.no_swim) {
-      lines.push("<b>One kind of motion: diffusion.</b> The curves fall on one curve against q\u00b2\u0394t (second chart), not against q\u0394t (first chart): every cell wanders at random" + (TURNS() ? " and turns" : "") + ", D = " + fmtSig(h.D_um2_s, 2) + " " + MU + "m\u00b2/s. Nothing swims." + (TURNS() ? " The widest patterns (blue) fade sooner than the others: for them it is the turning of the rods, not their wandering, that renews the pattern." : ""));
+    if (h.no_swim && !stillAsGood(res)) lines.push("<b>No swimming detected.</b> " + noSwimWhy(res) + " It is D = " + fmtSig(h.D_um2_s, 2) + " " + MU + "m\u00b2/s. " + MISSED);
+    else if (h.no_swim) {
+      lines.push("<b>No swimming detected: diffusion alone describes the curves.</b> They fall on one curve against q\u00b2\u0394t (second chart), not against q\u0394t (first chart), as when every cell wanders at random" + (TURNS() ? " and turns" : "") + ", with D = " + fmtSig(h.D_um2_s, 2) + " " + MU + "m\u00b2/s. " + MISSED + (TURNS() ? " The widest patterns (blue) fade sooner than wandering alone would make them: the rods turn, or a few swimmers were missed." : ""));
     } else {
       lines.push("<b>Swimmers, " + Math.round(100 * h.alpha) + " % of the signal:</b> " + (state.swim_tumble > 0 ? "runs broken by tumbles" : state.swim_osc_amp > 0 ? "runs with a back-and-forth stroke" : "straight runs") + "; their fast first step lines up against q\u0394t (first chart). Mean speed " + fmtV(h.v_um_s) + (res.fast && level !== "curious" ? "; the swimmers' rate per q rises with slope " + res.fast.slope.toFixed(2) + " (rate chart)" : "") + ".");
       lines.push("<b>The others, " + Math.round(100 * (1 - h.alpha)) + " %:</b> they only diffuse" + (TURNS() ? " and turn (turning rods also pull the curves a little below the dashed level)" : "") + "; their slow final step lines up against q\u00b2\u0394t (second chart), with D = " + fmtSig(h.D_um2_s, 2) + " " + MU + "m\u00b2/s." + (still < 0.5 ? " In this movie they barely move (D q\u00b2\u0394t = " + fmtSig(still, 2) + " at the finest pattern and longest delay), so their step is cut short: their share is read from how far each curve still has to fall." : ""));
@@ -6762,7 +6803,8 @@ html { scroll-padding-top: 3.5rem; }   /* set from the height of the strip by th
     const ul = $("reasons"); ul.innerHTML = "";
     const add = function (t) { const li = document.createElement("li"); li.textContent = t; ul.appendChild(li); };
     if (res.fast) add(level === "curious" ? "Dots: how fast the swimmers renew each pattern. Solid line: what the fitted swimmer model predicts. For swimmers the dots rise in step with the fineness of the pattern; for long cells a little more slowly at the finest patterns." : "Dots: rate of the swimmers' step at each q (one exponential exp(-(\u0393 \u0394t)^\u03b2) for the swimmers, with the share, D and turning of the others fixed from the swimmer fit). Solid line: the same rate from the fitted model (1/e of its swimmer part).");
-    else add("Solid line: rate = v\u2080 q, fitted to the points" + (res.compressed ? " (v\u2080 = " + fmtSig(res.compressed.v0_um_s, 3) + " " + MU + "m/s" + (level !== "curious" ? ", slope " + res.compressed.slope.toFixed(2) + " on these axes" : "") + ")" : "") + ". One exponential per q: with no swimmers found, the rate of the whole curve.");
+    else if (!res.compressed) add("No line: too few usable patterns.");
+    else add("Solid line: rate = v\u2080 q, fitted to the points" + (res.compressed ? " (v\u2080 = " + fmtSig(res.compressed.v0_um_s, 3) + " " + MU + "m/s" + (level !== "curious" ? ", slope " + res.compressed.slope.toFixed(2) + " on these axes" : "") + ")" : "") + ". One exponential per q: with no swimming detected, the rate of the whole curve.");
     if (level !== "curious") {
       add("Dotted grey line: D q\u00b2 of the cells that do not swim, from the swimmer model.");
       add("Dashed red line: the same model at the true speeds of the simulated cells. It lies below q times the speed: in 3D a pattern has changed by 1 \u2212 1/e when q v \u0394t is about 2.2, because most cells swim at an angle to the stripes.");
@@ -6775,7 +6817,7 @@ html { scroll-padding-top: 3.5rem; }   /* set from the height of the strip by th
   function drawSize() {
     if (level === "curious" || !$("chart-size")) return;
     const res = cache.res, h = swimHead(res);
-    if (!h || !h.perq || h.perq.length < 2) { axes($("chart-size"), { xlog: true, ylog: false, x0: 0.1, x1: 10, y0: 0, y1: 1, xlabel: "Wave vector q (" + MU + "m\u207b\u00b9)", ylabel: "Speed (" + MU + "m/s)" }).done(); return; }
+    if (!h || !h.perq || h.perq.length < 2) { axes($("chart-size"), { xlog: true, ylog: false, x0: 0.1, x1: 10, y0: 0, y1: 1, xlabel: "Wave vector q (" + MU + "m\u207b\u00b9)", ylabel: "Speed (" + MU + "m/s)" }).done(); fillNumbers("size-numbers", ["q (" + MU + "m\u207b\u00b9)", "Speed from this q alone (" + MU + "m/s)"], []); return; }
     // axis from 0.3 to 2.5 times the result at most: a stray q (few modes, or one the model does not describe) is drawn
     // hollow at the edge instead of squashing the others
     const vlo = 0.3 * h.v_um_s, vhi = 2.5 * h.v_um_s, clip = function (v) { return Math.min(vhi, Math.max(vlo, v)); };
@@ -6816,8 +6858,8 @@ html { scroll-padding-top: 3.5rem; }   /* set from the height of the strip by th
     if (h) { ctx.strokeStyle = C.ink; ctx.lineWidth = 2; ctx.beginPath(); for (let i = 1; i <= 120; i++) { const v = vmax * i / 120, X = a.fx(v), Y = a.fy(schulzPdf(v, h.v_um_s, h.spread)); if (i === 1) ctx.moveTo(X, Y); else ctx.lineTo(X, Y); } ctx.stroke(); }
     a.done();
     const st = seenTruth();
-    $("pv-legend").innerHTML = '<span><i style="background:' + C["accent-2"] + '"></i>True speeds of the simulated swimmers</span><span><i style="background:' + C.ink + '"></i>Model fitted to all q (Schulz distribution)</span><span><i style="background:' + C.accent + '; opacity:0.5"></i>From the data, no shape assumed</span>' +
-      (pv ? '<span>Cells that do not swim: ' + Math.round(100 * pv.data_still_share) + ' % from the data, ' + Math.round(100 * (h ? 1 - h.alpha : NaN)) + ' % from the model, ' + Math.round(100 * (1 - st.share)) + ' % true (as seen)</span>' : '');
+    $("pv-legend").innerHTML = '<span><i style="background:' + C["accent-2"] + '"></i>True speeds of the simulated swimmers</span>' + (h ? '<span><i style="background:' + C.ink + '"></i>Model fitted to all q (Schulz distribution)</span>' : '') + '<span><i style="background:' + C.accent + '; opacity:0.5"></i>From the data, no shape assumed</span>' +
+      (pv ? '<span>Cells that do not swim: ' + Math.round(100 * pv.data_still_share) + ' % from the data, ' + (h ? Math.round(100 * (1 - h.alpha)) + ' % from the model, ' : '') + Math.round(100 * (1 - st.share)) + ' % true (as seen)</span>' : '');
   }
   // A(q) and B(q): fitted values (dots: filled where the point is used) and the fastDDM-style
   // estimates from the data (lines: B from the zero-delay intercept, A = 2 var - B). The axis range
@@ -6888,11 +6930,21 @@ html { scroll-padding-top: 3.5rem; }   /* set from the height of the strip by th
   function pctTxt(x) { return x === null || x === undefined || !isFinite(x) ? "-" : (x < 0.0995 ? (100 * x).toFixed(1) : Math.round(100 * x)) + " %"; }
   function fmtV(v) { return v === null || v === undefined || !isFinite(v) ? "-" : fmtSig(v, 3) + " " + MU + "m/s"; }
   // the fit result when swimming was found (null when the cells that do not swim explain the data as well)
+  // how much "no swimming detected" says (24 movies per case, standard settings, without and with tumbles: 10 % swimmers in 3D
+  // and 10 and 20 % on the glass nearly always missed; 20 % in 3D missed in about one movie in three)
+  const MISSED = "This does not mean that no cell swims: a small share of swimmers can be missed. With the standard settings, a share of about 10 % in 3D, or up to about 20 % on the glass, usually goes undetected.";
+  // why no swimming is reported: a fit without swimmers describes the curves as well (cost at most 10 % higher, as in the
+  // engine), or the swimmer fit gives a share or a speed that cannot be right
+  function stillAsGood(res) { const s = res.swim; return !(s && s.cost_swim > 0) || s.cost <= 1.1 * s.cost_swim; }
+  function noSwimWhy(res) {
+    return stillAsGood(res) ? "The curves are described as well by cells that only jiggle" + (TURNS() ? " and turn" : "") + " as by any share of swimmers." :
+      "A fit with swimmers follows the curves better, but the speed or the share it gives is too small or too uncertain to trust. The diffusion given here comes from a fit without swimmers.";
+  }
   function swimHead(res) { return res.head && !res.head.no_swim ? res.head : null; }
   function speedVerdict() {
     const res = cache.res, st = seenTruth(), tr = cache.movie.truth.swim, h = swimHead(res);
-    if (!tr || tr.n_swimmers === 0) return h && h.alpha > 0.1 ? { cls: "bad", text: "Swimming found where there is none" } : { cls: "good", text: "No swimming, as it should be" };
-    if (res.head && res.head.no_swim) return st.share < 0.15 ? { cls: "warn", text: "Too few swimmers to see", why: "Only about " + Math.round(100 * st.share) + " % of the signal comes from swimmers: the curves are explained as well by cells that only jiggle and turn." } : { cls: "bad", text: "Swimmers missed" };
+    if (res.head && (!tr || tr.n_swimmers === 0)) return res.head.no_swim ? { cls: "good", text: "As it should be: this sample has no swimmers" } : { cls: "bad", text: "Swimming found where there is none" };
+    if (res.head && res.head.no_swim) return st.share < 0.15 ? { cls: "warn", text: "Too few swimmers to see", why: "Only about " + Math.round(100 * st.share) + " % of the signal comes from swimmers." } : { cls: "bad", text: "Swimmers missed" };
     if (!h) {
       const counts = {}; res.fits.forEach(function (f) { if (f.reason) counts[f.reason] = (counts[f.reason] || 0) + 1; });
       const top = Object.keys(counts).sort(function (p, q) { return counts[q] - counts[p]; })[0];
@@ -6904,7 +6956,7 @@ html { scroll-padding-top: 3.5rem; }   /* set from the height of the strip by th
     return { cls: "bad", text: "Speed wrong by " + Math.round(100 * Math.abs(dev)) + " %", dev: dev };
   }
   function shareVerdict() {
-    const h = cache.res.head, st = seenTruth(); if (!h) return null;
+    const h = cache.res.head, st = seenTruth(); if (!h || h.no_swim) return null;     // no swimming detected: no share was measured
     const d = Math.abs(h.alpha - st.share);
     // the true share "as seen" is itself uncertain by a few points (it weighs each cell by its signal), hence 0.08
     return d <= 0.08 ? { cls: "good", text: "Share of swimmers matches" } : d <= 0.15 ? { cls: "warn", text: "Share off by " + Math.round(100 * d) + " points" } : { cls: "bad", text: "Share wrong by " + Math.round(100 * d) + " points" };
@@ -6918,7 +6970,7 @@ html { scroll-padding-top: 3.5rem; }   /* set from the height of the strip by th
       const e = c.slope, d = Math.abs(e - 1);
       // a note, not a test: one rate per q (compressed exponential) follows the slow step of a two-step curve at some q
       // and the fast one at others, so its slope is not a clean test of the model (the speed at every q is)
-      out.push({ cls: d < 0.15 && state.swim_frac > 0 ? "good" : "info", title: "Rates grow as q (swimming)", text: "On logarithmic axes the rates rise with slope " + e.toFixed(2) + " (1 for straight swimming, 2 for diffusion)." + (d < 0.15 ? "" : e > 1 ? " Between 1 and 2: a mixture of swimmers and cells that only diffuse, tumbles at small q, or cells leaving the focal plane." : " Below 1: one rate per q cannot follow curves that rise in two steps (it picks the slow step at some q and the fast one at others), and the finest patterns may change faster than the frames follow; the speed at every q, below, is the test of the model.") });
+      out.push({ cls: d < 0.15 && state.swim_frac > 0 ? "good" : "info", title: "Rates grow as q (swimming)", text: "On logarithmic axes the rates rise with slope " + e.toFixed(2) + " (1 for straight swimming, 2 for diffusion)." + (d < 0.15 ? "" : e > 1 ? " Between 1 and 2: a mixture of swimmers and cells that only diffuse, tumbles at small q, or cells leaving the focal plane." : " Below 1: one rate per q cannot follow curves that rise in two steps (it picks the slow step at some q and the fast one at others), and the finest patterns may change faster than the frames follow"+ (h && !h.no_swim ? "; the speed at every q, below, is the test of the model." : ".")) });
     }
     // few cells in view: the jackknife repeats the fits on parts of the same movie, so it cannot see which cells happen
     // to be in view (simulated Chlamydomonas, about 170 cells: scatter 3 times the quoted error; standard sample, 340
@@ -6935,7 +6987,8 @@ html { scroll-padding-top: 3.5rem; }   /* set from the height of the strip by th
       const qm = res.used[res.used.length - 1].q_per_um, tm = res.taus_s[res.taus_s.length - 1], x = h.D_um2_s * qm * qm * tm;
       if (x < 1) out.push({ cls: "warn", title: "Share of swimmers", text: "The cells that do not swim barely move during this movie, even at the finest patterns used (D q\u00b2 \u0394t = " + x.toFixed(2) + " at the longest delay), so the curves cannot tell them apart from a larger or smaller share of swimmers. A longer movie or finer patterns help." });
     }
-    if (res.pv && h) {
+    if (res.pv && h && h.no_swim) out.push({ cls: "info", title: "Distribution without a shape", text: "Found without assuming its shape, it puts " + Math.round(100 * res.pv.data_still_share) + " % of the signal in cells that do not swim. It uses the diffusion from the fit without swimmers, so it is no independent proof that no cell swims." });
+    else if (res.pv && h) {
       const d = Math.abs(res.pv.data_still_share - (1 - h.alpha));
       out.push({ cls: d < 0.07 ? "good" : "warn", title: "Model and shape-free distribution agree", text: "Share that does not swim: " + Math.round(100 * (1 - h.alpha)) + " % from the model, " + Math.round(100 * res.pv.data_still_share) + " % from the distribution found without assuming its shape; mean speed " + fmtV(h.v_um_s) + " and " + fmtV(res.pv.data_mean_swimmers_um_s) + "." });
     }
@@ -6945,14 +6998,14 @@ html { scroll-padding-top: 3.5rem; }   /* set from the height of the strip by th
   function renderResult() {
     const res = cache.res, mv = cache.movie, tr = mv.truth, swt = tr.swim, h = res.head, v = speedVerdict(), sv = shareVerdict(), st = seenTruth();
     let html = '<div class="eyebrow">Result</div>';
-    html += h && h.no_swim ? '<div class="big">No swimming found</div>' : h ? '<div class="big">' + fmtV(h.v_um_s) + (h.v_rel_err ? ' <small>&plusmn; ' + Math.max(1, Math.round(100 * h.v_rel_err)) + ' %</small>' : '') + '</div>' : '<div class="big">No result</div>';
+    html += h && h.no_swim ? '<div class="big">No swimming detected</div>' : h ? '<div class="big">' + fmtV(h.v_um_s) + (h.v_rel_err ? ' <small>&plusmn; ' + Math.max(1, Math.round(100 * h.v_rel_err)) + ' %</small>' : '') + '</div>' : '<div class="big">No result</div>';
     html += '<span class="chip ' + v.cls + '">' + v.text + '</span>' + (sv ? ' <span class="chip ' + sv.cls + '">' + sv.text + '</span>' : '');
     if (v.why) html += '<p class="small" style="margin:0">' + v.why + '</p>';
     if (h && !h.no_swim && swt && mv.info.n_particles) html += '<div class="shares small"><b>Share of cells that swim:</b> DDM gives ' + Math.round(100 * h.alpha) + ' %; compare it with ' + Math.round(100 * st.share) + ' %, the share as the microscope sees it.<ul>' +
       '<li><span>in the simulated sample</span><b>' + Math.round(100 * swt.n_swimmers / mv.info.n_particles) + ' %</b><span class="note">' + swt.n_swimmers + ' of ' + mv.info.n_particles + ' cells</span></li>' +
       '<li><span>as the microscope sees it</span><b>' + Math.round(100 * st.share) + ' %</b><span class="note">each cell counted by how much it shows in the images: this is what DDM can measure</span></li>' +
       '<li><span>measured by DDM</span><b>' + Math.round(100 * h.alpha) + (h.alpha_err ? ' &plusmn; ' + Math.max(1, Math.round(100 * h.alpha_err)) : '') + ' %</b><span class="note">to compare with the line above</span></li></ul></div>';
-    if (h && h.no_swim) html += '<p class="small" style="margin:0">The curves are described as well by cells that only jiggle (and, for rods, turn) as by any share of swimmers.</p>';
+    if (h && h.no_swim) html += '<p class="small" style="margin:0">' + noSwimWhy(res) + ' ' + MISSED + '</p>';
     else if (h) html += '<p class="small" style="margin:0">Mean swimming speed from the model of ' + MODEL_LABEL[swimModel()] + ' fitted to all q at once. True mean speed ' + fmtV(swt.v_mean_um_s) + (Math.abs(st.v / swt.v_mean_um_s - 1) > 0.02 ? ', ' + fmtV(st.v) + ' as weighted by the signal' : '') + '.</p>';
     if (h && !h.no_swim && h.err_from === "jackknife" && level !== "curious") html += '<p class="small" style="margin:0">&plusmn;: how much the result changes with the part of the movie it comes from (the fits repeated ' + h.jackknife.blocks + ' times, each time with one ' + ["", "", "half", "third", "quarter", "fifth", "sixth"][h.jackknife.blocks] + ' of the movie left out). Errors of the model itself are not included: compare with the true values, or repeat with new cells.</p>';
     if (h && h.stroke_um) html += '<p class="small" style="margin:0">Stroke of each swimmer: ' + fmtSig(h.stroke_um, 2) + (h.stroke_um_err ? ' &plusmn; ' + fmtSig(h.stroke_um_err, 1) : '') + ' ' + MU + 'm at ' + fmtSig(h.stroke_hz, 3) + (h.stroke_hz_err ? ' &plusmn; ' + fmtSig(h.stroke_hz_err, 1) : '') + ' Hz (true ' + fmtSig(swt.osc_amp_um || 0, 2) + ' ' + MU + 'm at ' + fmtSig(swt.osc_hz || 0, 3) + ' Hz' + (swt.osc_amp_um > 0 && swt.osc_dir === "across" && swimModel() === "stroke" ? '; the cells stroke sideways, the model assumes along' : '') + ').</p>';
@@ -6961,10 +7014,10 @@ html { scroll-padding-top: 3.5rem; }   /* set from the height of the strip by th
       const row = function (cls, name, vv, share, spread, note) { return '<tr class="' + cls + '"><th scope="row">' + name + (note ? '<span class="note">' + note + '</span>' : '') + '</th><td>' + (pm(cls, h.v_rel_err && vv ? h.v_rel_err * vv : null, 1, 1) ? fmtSig(vv, 3) + pm(cls, h.v_rel_err * vv, 1, 1) + ' ' + MU + 'm/s' : fmtV(vv)) + '</td><td>' + (share === null || share === undefined ? "-" : Math.round(100 * share) + pm(cls, h.alpha_err, 100) + " %") + '</td><td>' + (spread === null || spread === undefined ? "-" : Math.round(100 * spread) + pm(cls, h.spread_err, 100) + " %") + '</td></tr>'; };
       let t = '<div class="tscroll"><table class="sizing"><thead><tr><th scope="col">Method</th><th scope="col">Mean speed</th><th scope="col">Swimming</th><th scope="col">Spread</th></tr></thead><tbody>';
       const isMain = function (m) { return swimModel() === m ? "main" : ""; };
-      if (res.swim) t += row(isMain(res.kind === "2d" ? "plane" : "wilson"), res.kind === "2d" ? "Swimmers in the image plane" : "3D swimmers (Wilson et al. 2011)", res.swim.v_um_s, res.swim.alpha, res.swim.spread, isMain(res.kind === "2d" ? "plane" : "wilson") ? "the headline" : "");
+      if (res.swim) t += row(isMain(res.kind === "2d" ? "plane" : "wilson"), res.kind === "2d" ? "Swimmers in the image plane" : "3D swimmers (Wilson et al. 2011)", h.no_swim ? null : res.swim.v_um_s, h.no_swim ? null : res.swim.alpha, h.no_swim ? null : res.swim.spread, isMain(res.kind === "2d" ? "plane" : "wilson") ? "the headline" + (h.no_swim ? "; no swimming detected" : "") : "");
       if (res.swim_depth) t += row("main", "3D swimmers, with the depth of field", res.swim_depth.v_um_s, res.swim_depth.alpha, res.swim_depth.spread, "the headline");
       if (res.swim_stroke) t += row("main", MODEL_LABEL[swimModel() === "strokex" ? "strokex" : "stroke"], res.swim_stroke.v_um_s, res.swim_stroke.alpha, res.swim_stroke.spread, "the headline; stroke " + fmtSig(res.swim_stroke.stroke_um, 2) + " " + MU + "m at " + fmtSig(res.swim_stroke.stroke_hz, 3) + " Hz");
-      if (level === "addict" && res.published) t += row("pub", "Baseline (published model, Wilson et al. 2011, as implemented here)", res.published.v_um_s, res.published.alpha, res.published.spread, "the same movie, without what this page adds" + (res.published.no_swim ? "; reads no swimming" : "") + (res.published.n_used ? ", " + res.published.n_used + " q" : ""));
+      if (level === "addict" && res.published) t += row("pub", "Baseline (published model, Wilson et al. 2011, as implemented here)", res.published.v_um_s, res.published.no_swim ? null : res.published.alpha, res.published.no_swim ? null : res.published.spread, "the same movie, without what this page adds" + (res.published.no_swim ? "; no swimming detected" : "") + (res.published.n_used ? ", " + res.published.n_used + " q" : ""));
       if (res.pv) t += row("", "Distribution from the data, no shape assumed", res.pv.data_mean_swimmers_um_s, 1 - res.pv.data_still_share, null, "see the chart below");
       if (res.fast) t += row("", "v\u2080 from the swimmers' step, rate = v\u2080 q", res.fast.v0_um_s, null, null, "a speed scale, not the mean speed: in 3D about mean / 2.2 for short cells");
       else if (res.compressed) t += row("", "v\u2080 from rate = v\u2080 q (compressed exponential)", res.compressed.v0_um_s, null, null, "a speed scale, not the mean speed: in 3D about mean / 2.2");
@@ -6973,14 +7026,16 @@ html { scroll-padding-top: 3.5rem; }   /* set from the height of the strip by th
       html += t;
       const ch = qualityChecks();
       if (ch.length) html += '<div class="checks"><div class="eyebrow">Checks</div><ul>' + ch.map(function (c) { return '<li><span class="chip ' + c.cls + '">' + ({ good: "Pass", warn: "Check", bad: "Fail", info: "Note" })[c.cls] + '</span><div><b>' + c.title + '.</b> ' + c.text + '</div></li>'; }).join("") + '</ul></div>';
-      html += '<div class="btns"><button type="button" id="btn-repeat"' + (repeat && !repeat.done ? ' disabled' : '') + '>' + (repeat && !repeat.done ? 'Repeating... ' + repeat.runs.length + ' of 5' : repeat && repeat.done ? 'Repeat 5 times again' : 'Repeat 5 times with new cells') + '</button><span class="small">' + (lastRunS ? 'about ' + Math.max(5, Math.round(5 * lastRunS)) + ' s' : '') + '</span></div>';
+      html += '<div class="btns"><button type="button" id="btn-repeat"' + (repeat && !repeat.done ? ' disabled' : '') + '>' + (repeat && !repeat.done ? 'Repeating... ' + (repeat.runs.length + repeat.none) + ' of 5' : repeat && repeat.done ? 'Repeat 5 times again' : 'Repeat 5 times with new cells') + '</button><span class="small">' + (lastRunS ? 'about ' + Math.max(5, Math.round(5 * lastRunS)) + ' s' : '') + '</span></div>';
       if (repeat && repeat.runs.length) html += renderRepeatTable();
+      if (repeat && repeat.none) html += '<p class="small" style="margin:0">No swimming detected, or no result, in ' + repeat.none + ' of the ' + (repeat.runs.length + repeat.none) + ' repeated movies' + (repeat.runs.length ? ': they are not in the table' : '') + '.</p>';
       html += '<details class="more"><summary>Details</summary><dl>';
-      html += '<dt>Diffusion of cells that do not swim</dt><dd>' + fmtSig(h.D_um2_s, 3) + (h.D_err && !h.D_fixed ? ' &plusmn; ' + fmtSig(h.D_err, 2) : '') + ' ' + MU + 'm<sup>2</sup>/s ' + (h.D_fixed ? '(set from the size of the cells and the viscosity: the data agree with it)' : '(fitted; true ' + fmtSig(tr.D_um2_s, 3) + ')') + '</dd>';
-      if (h.no_swim && TURNS()) { const l2 = res.kind === "2d" ? 4 : 6;   // the fitted model: 4 D_R for cells in the image plane, which turn about one axis (as in the engine)
-        // the true rate depends on the simulated cells only, not on the model: kept on the glass they turn in the plane, 4 D_R with
-        // the D_R set for the swimmers; otherwise in 3D, 6 D_R with the D_R of their size
-        const rotT = cache.cfg.swim.plane_still ? 4 * cache.movie.truth.swim.rot_diff_s : 6 * cache.movie.truth.D_r_s;
+      html += '<dt>Diffusion of cells that do not swim</dt><dd>' + fmtSig(h.D_um2_s, 3) + (h.D_err && !h.D_fixed ? ' &plusmn; ' + fmtSig(h.D_err, 2) : '') + ' ' + MU + 'm<sup>2</sup>/s ' + (h.D_fixed ? '(set from the size of the cells and the viscosity: the data agree with it)' : '(fitted; true ' + fmtSig(trueStillD(), 3) + (TURNS() && cache.cfg.swim.plane_still ? ' in the plane' : '') + ')' + (h.no_swim && TURNS() ? (cache.cfg.swim.plane_still ? '. On the glass this value is only a rough one: with the standard settings and no swimmers it reads about 10 % low on average, and the error bar does not include this.' : '.') + ' In tests with 10 or 20 % swimmers that went undetected, it came out about 30 % low on average.' : '')) + '</dd>';
+      // along the glass no fitted rate: from one movie it came out anywhere within a factor of several of the true one
+      if (h.no_swim && TURNS() && cache.cfg.swim.plane_still) html += '<dt>Turning of the cells</dt><dd>No rate is given: for cells on the glass, one movie is too short and too noisy to measure how fast they turn.</dd>';
+      else if (h.no_swim && TURNS()) { const l2 = res.kind === "2d" ? 4 : 6;   // the fitted model: 4 D_R for cells in the image plane, which turn about one axis (as in the engine)
+        // the true rate depends on the simulated cells only, not on the model: they turn in 3D, 6 D_R with the D_R of their size
+        const rotT = 6 * cache.movie.truth.D_r_s;
         html += '<dt>Turning of the cells</dt><dd>rate ' + l2 + ' D<sub>R</sub> = ' + fmtSig(l2 * h.D_r_s, 2) + ' s\u207b\u00b9 (true ' + (rotT ? fmtSig(rotT, 2) : '-') + '), seen in ' + Math.round(100 * (h.turn_share || 0)) + ' % of each pattern on average. The turning of rods is only roughly described by one rate, so both numbers come out approximate.</dd>'; }
       html += '<dt>Liquid</dt><dd>' + LIQUIDS[state.liquid] + (state.liquid === "glycerol" ? " " + Math.round(100 * state.glycerol_w) + " %" : "") + ', ' + state.T_C.toFixed(0) + ' &deg;C, ' + (mv.viscosity_Pa_s * 1000).toFixed(2) + ' mPa s</dd>';
       html += '<dt>Wave vectors used</dt><dd>' + res.used.length + (res.used.length ? ', ' + res.used[0].q_per_um.toFixed(2) + ' to ' + res.used[res.used.length - 1].q_per_um.toFixed(2) + ' ' + MU + 'm\u207b\u00b9' : '') + '</dd>';
@@ -6991,13 +7046,13 @@ html { scroll-padding-top: 3.5rem; }   /* set from the height of the strip by th
     $("result").innerHTML = html + ampLine();
     const br = $("btn-repeat"); if (br) br.addEventListener("click", startRepeat);
     $("hero-result").innerHTML = '<span>True mean speed</span><span class="n">' + fmtV(swt.v_mean_um_s) + '</span><span>Measured by DDM</span><span class="n">' + (h ? fmtV(h.v_um_s) : "-") + '</span>' +
-      '<span>Cells that swim: ' + Math.round(100 * swt.fraction) + ' % true' + (swt.n_swimmers > 0 && Math.abs(st.share - swt.fraction) >= 0.025 ? ' (' + Math.round(100 * st.share) + ' % of what the microscope sees)' : '') + ', ' + (h ? Math.round(100 * (h.no_swim ? 0 : h.alpha)) + ' %' : '-') + ' measured</span><span class="chip ' + v.cls + '">' + v.text + '</span>' + (sv && sv.cls !== "good" && swt.n_swimmers > 0 ? ' <span class="chip ' + sv.cls + '">' + sv.text + '</span>' : '');
+      '<span>Cells that swim: ' + Math.round(100 * swt.fraction) + ' % true' + (swt.n_swimmers > 0 && Math.abs(st.share - swt.fraction) >= 0.025 ? ' (' + Math.round(100 * st.share) + ' % of what the microscope sees)' : '') + ', ' + (h ? h.no_swim ? 'none detected' : Math.round(100 * h.alpha) + ' % measured' : '- measured') + '</span><span class="chip ' + v.cls + '">' + v.text + '</span>' + (sv && sv.cls !== "good" && swt.n_swimmers > 0 ? ' <span class="chip ' + sv.cls + '">' + sv.text + '</span>' : '');
     $("hero-cap").textContent = "Simulated " + MODE_SHORT[state.mode] + " movie" + polWhere("a") + ", " + objective().m + "x / NA " + objective().na + ", field " + fmtSig(mv.L_um, 2) + " " + MU + "m.";
   }
   function renderRepeatTable() {
     const rows = repeat.runs;
     let t = '<div class="tscroll"><table class="sizing"><thead><tr><th scope="col">Movie</th><th scope="col">Mean speed</th><th scope="col">Swimming</th><th scope="col">True (as seen)</th></tr></thead><tbody>';
-    rows.forEach(function (r, k) { t += '<tr><th scope="row">' + (k + 1) + '</th><td>' + fmtV(r.v) + '</td><td>' + Math.round(100 * r.alpha) + ' %</td><td>' + (r.seen ? fmtV(r.seen.v_mean_um_s) + ', ' + Math.round(100 * r.seen.fraction) + ' %' : '-') + '</td></tr>'; });
+    rows.forEach(function (r) { t += '<tr><th scope="row">' + r.movie + '</th><td>' + fmtV(r.v) + '</td><td>' + Math.round(100 * r.alpha) + ' %</td><td>' + (r.seen ? fmtV(r.seen.v_mean_um_s) + ', ' + Math.round(100 * r.seen.fraction) + ' %' : '-') + '</td></tr>'; });
     if (rows.length >= 2) {
       const a = repeatStats(rows.map(function (r) { return r.v; })), b = repeatStats(rows.map(function (r) { return r.alpha; }));
       t += '<tr class="main"><th scope="row">Mean</th><td>' + fmtV(a.mean) + '</td><td>' + Math.round(100 * b.mean) + ' %</td><td></td></tr>';
@@ -7012,7 +7067,7 @@ html { scroll-padding-top: 3.5rem; }   /* set from the height of the strip by th
   }
   // step 5 describes the curves of the sample on the bench: updated as soon as the share of swimmers changes, not only when the run ends
   function curvesSteps() {
-    $("curves-steps").textContent = state.swim_frac < 0.05 ? "Here no cell swims, so each curve rises in one step, as the cells, which only jiggle, wander off." : state.swim_frac > 0.95 ? "Here almost every cell swims, so each curve rises mostly in one quick step, as the swimmers carry the pattern away." : "Each curve rises in two steps: first quickly, because the swimmers carry the pattern away, then slowly, as the cells that only jiggle wander off.";
+    $("curves-steps").textContent = state.swim_frac === 0 ? "Here no cell swims, so each curve rises in one step, as the cells, which only jiggle, wander off." : state.swim_frac < 0.05 ? "Here very few cells swim, so each curve rises almost in one step, as the others, which only jiggle, wander off." : state.swim_frac > 0.95 ? "Here almost every cell swims, so each curve rises mostly in one quick step, as the swimmers carry the pattern away." : "Each curve rises in two steps: first quickly, because the swimmers carry the pattern away, then slowly, as the cells that only jiggle wander off.";
   }
   function renderText() {
     // step 5 describes the curves of the sample on the bench
@@ -7033,7 +7088,7 @@ html { scroll-padding-top: 3.5rem; }   /* set from the height of the strip by th
     const r = cache.res, i = cache.movie.info, h = r.head;
     const obj = { microscope: "Nikon Ti2-E", objective: objective().n, contrast: state.mode, detector: SCANNING() ? "Nikon AX R, " + SCANNERS[state.scanner].label : cam().label + ", " + cam().modes[state.cam_mode].label, simulation: cache.cfg, analysis: cache.opts,
       optics: { cells: i.n_particles, kernel_rank: i.rank, kernel_residual: +i.rank_residual.toExponential(1) },
-      result: h ? { model: h.no_swim ? "no swimming found" : swimModel(), v_um_s: h.no_swim ? null : +h.v_um_s.toPrecision(4), share_swimming: +h.alpha.toFixed(3), spread: +h.spread.toFixed(3), D_um2_s: +h.D_um2_s.toPrecision(3), q_used: r.used.length } : null,
+      result: h ? { model: h.no_swim ? "no swimming detected" : swimModel(), v_um_s: h.no_swim ? null : +h.v_um_s.toPrecision(4), share_swimming: h.no_swim ? null : +h.alpha.toFixed(3), spread: h.no_swim ? null : +h.spread.toFixed(3), D_um2_s: +h.D_um2_s.toPrecision(3), q_used: r.used.length } : null,
       compressed: r.compressed ? { v0_um_s: +r.compressed.v0_um_s.toPrecision(4), slope: +r.compressed.slope.toFixed(3), beta_mean: +r.compressed.beta_free_mean.toFixed(3) } : null };
     $("settings-json").textContent = JSON.stringify(obj, function (k, v) { return k === "v_list" ? undefined : v; }, 1);
     focusableScrollers();
@@ -7045,7 +7100,7 @@ html { scroll-padding-top: 3.5rem; }   /* set from the height of the strip by th
     L.push("Generated by the DDM swimmers page on " + new Date().toISOString().slice(0, 10) + ". Simulated data: not a real measurement.");
     L.push("");
     L.push("Results");
-    if (h && h.no_swim) L.push("  No swimming found: the curves are described as well by cells that only diffuse" + (state.shape === "rod" ? " and turn" : "") + " (diffusion " + fmtSig(h.D_um2_s, 3) + " um^2/s).");
+    if (h && h.no_swim) L.push("  No swimming detected (diffusion " + fmtSig(h.D_um2_s, 3) + " um^2/s). " + noSwimWhy(cache.res) + " " + MISSED);
     else if (h) {
       L.push("  Mean swimming speed: " + fmtSig(h.v_um_s, 3) + " um/s" + (h.v_rel_err ? " (+- " + (100 * h.v_rel_err).toFixed(1) + " %)" : "") + "; relative spread of speeds " + Math.round(100 * h.spread) + " %" + (h.spread_err ? " (+- " + Math.max(1, Math.round(100 * h.spread_err)) + " points)" : ""));
       L.push("  Share of cells that swim: " + Math.round(100 * h.alpha) + " %" + (h.alpha_err ? " (+- " + Math.max(1, Math.round(100 * h.alpha_err)) + " points)" : "") + "; diffusion of the others " + fmtSig(h.D_um2_s, 3) + " um^2/s" + (h.D_fixed ? " (set from the size of the cells)" : h.D_err ? " (+- " + fmtSig(h.D_err, 2) + ")" : ""));
@@ -7073,7 +7128,7 @@ html { scroll-padding-top: 3.5rem; }   /* set from the height of the strip by th
   const SPIN20 = function (model) { return { mode: "spinning", camera: "kinetix", cam_mode: "dynamic", iface: "pcie", objective: objIndexByName("CFI Plan Apochromat Lambda D 20X"), binning: 2, frame_rate_hz: 100, exposure_ms: 2, shape: "sphere", diameter_um: 1, phi: 4e-4, swim_model: model }; };
   const SPIN60 = function (model) { return { mode: "spinning", camera: "kinetix", cam_mode: "dynamic", iface: "pcie", objective: objIndexByName("CFI Plan Apochromat IR 60XC WI"), binning: 4, frame_rate_hz: 100, exposure_ms: 2, shape: "sphere", diameter_um: 1, phi: 1.6e-3, swim_model: model }; };   // denser than at 20x: the thin slice holds few cells
   const CARDS = [
-    { lvl: 1, title: "How many swim", text: "Each curve falls in two steps: a fast one from the swimmers and a slow one from the cells that only jiggle. The height of the fast step gives the share of swimmers, the speed of the slow step how fast the others diffuse. A motility assay reads both from one movie of thousands of cells.",
+    { lvl: 1, title: "How many swim", text: "Each curve falls in two steps: a fast one from the swimmers and a slow one from the cells that only jiggle. The height of the fast step gives the share of swimmers, the speed of the slow step how fast the others diffuse. A motility assay reads both from one movie of thousands of cells. A small share of swimmers can be missed.",
       shows: [{ label: "None swims", set: { swim_frac: 0 }, go: "step-curves" }, { label: "A third swims", set: { swim_frac: 0.3 }, go: "step-curves" }, { label: "All swim", set: { swim_frac: 1 }, go: "step-curves" }] },
     { lvl: 1, title: "A camera that is too slow", text: "A swimmer at 20 " + MU + "m/s crosses a fine stripe pattern in a few hundredths of a second. If the pattern has renewed between two frames, its rate cannot be read, and only the widest patterns are left. Bacteria at 20 " + MU + "m/s need about 50 frames per second or more.",
       shows: [{ label: "10 frames/s", set: { frame_rate_hz: 10, exposure_ms: 1 }, go: "step-rates" }] },
@@ -7091,7 +7146,7 @@ html { scroll-padding-top: 3.5rem; }   /* set from the height of the strip by th
       shows: [{ label: "Rods 5 " + MU + "m long, all q", set: { diameter_um: 5, aspect: 6, phi: 1.5e-3, q_max: 5 }, go: "step-rates" }, { label: "The same, automatic range (up to 2 pi / length)", set: { diameter_um: 5, aspect: 6, phi: 1.5e-3 }, go: "step-rates" }] },
     { lvl: 2, title: "Dark field and fluorescence", text: "The same assay in other contrasts. Dark field shows the cells bright on black with a low-NA objective and a phase annulus. Widefield fluorescence needs labelled cells and collects light from far out of focus, which adds some of the confocal problem.",
       shows: [{ label: "Dark field, Ph3 annulus, 10x", set: { mode: "darkfield", df_kind: "annulus", annulus: "Ph3", objective: objIndexByName("CFI Plan Fluor 10X") }, go: "step-setup" }, { label: "Widefield fluorescence, 20x", set: { mode: "fluorescence", objective: objIndexByName("CFI Plan Apochromat Lambda D 20X"), binning: 2, exposure_ms: 2 }, go: "step-setup" }] },
-    { lvl: 2, title: "Fast and slow in one movie: log-spaced frames", text: "Swimmers renew a pattern in a fraction of a second; cells that only jiggle need a minute or more for the widest patterns. Evenly spaced frames cover both only with a very long movie. Taking the frames at log-spaced times, the first few at the full frame rate and then further and further apart, in a cycle that repeats, keeps the short delays and adds long ones with the same number of frames, as a multi-tau correlator does in light scattering. The slow step of the non-swimmers then shows in full (right-hand chart in step 6), and the diffusion of non-motile cells comes out right, where 5 s of evenly spaced frames read it 40 to 60 % too high. The price: fewer pairs of frames at the shortest delays, so those points scatter a little more.",
+    { lvl: 2, title: "Fast and slow in one movie: log-spaced frames", text: "Swimmers renew a pattern in a fraction of a second; cells that only jiggle need a minute or more for the widest patterns. Evenly spaced frames cover both only with a very long movie. Taking the frames at log-spaced times, the first few at the full frame rate and then further and further apart, in a cycle that repeats, keeps the short delays and adds long ones with the same number of frames, as a multi-tau correlator does in light scattering. The slow step of the non-swimmers then shows in full (right-hand chart in step 6), and the longer movie helps to measure how the cells that do not swim diffuse. The price: fewer pairs of frames at the shortest delays, so those points scatter a little more.",
       shows: [{ label: "Log-spaced, 20 times longer", set: { frame_timing: "log", log_factor: 20 }, go: "step-curves" }, { label: "Non-motile E. coli (motA), evenly spaced", set: Object.assign({ organism: "ecoli_mota" }, ORGANISMS.ecoli_mota.set), go: "step-rates" }, { label: "The same, log-spaced", set: Object.assign({ organism: "ecoli_mota" }, ORGANISMS.ecoli_mota.set, { frame_timing: "log", log_factor: 20 }), go: "step-rates" }] },
     { lvl: 3, title: "Too few swimmers", text: "A high magnification shows a small field with few cells. The curves then scatter from one movie to the next, and the speed with them; repeat the movie, or use a lower magnification. Here a 60x objective sees a field of about 55 " + MU + "m with about a hundred cells.",
       shows: [{ label: "60x, phase contrast", set: { objective: objIndexByName("CFI Plan Apochromat Lambda D 60X Oil"), binning: 4 }, go: "step-rates" }] }
@@ -7136,7 +7191,7 @@ html { scroll-padding-top: 3.5rem; }   /* set from the height of the strip by th
     }
   }
   const PREDICT_BASE = {
-    faster: function () { return state.swim_frac < 0.05 ? { text: "No cell swims in this sample, so there is nothing to speed up.", set: {} } : state.swim_v > 50 ? { text: "This question needs swimmers that can still double their speed (at most 100 " + MU + "m/s).", set: {} } : null; },
+    faster: function () { return state.swim_frac < 0.05 ? { text: state.swim_frac === 0 ? "No cell swims in this sample, so there is nothing to speed up." : "Too few cells swim in this sample to measure their speed.", set: {} } : state.swim_v > 50 ? { text: "This question needs swimmers that can still double their speed (at most 100 " + MU + "m/s).", set: {} } : null; },
     fewer: function () { return state.swim_frac < 0.1 ? { text: "Too few cells swim in this sample to stop half of them.", set: {} } : null; }
   };
   const PREDICT_VALUES = {};
@@ -7325,7 +7380,7 @@ html { scroll-padding-top: 3.5rem; }   /* set from the height of the strip by th
     truth: function () { return cache && cache.movie ? cache.movie.truth : null; },
     config: function () { return { cfg: simConfig(), opts: analysisOptions() }; },
     timing: function () { const m = cache && cache.movie, r = cache && cache.res; return m ? { T: m.T, span_s: m.times_s ? m.times_s[m.T - 1] + 1 / m.frame_rate_hz : m.T / m.frame_rate_hz, uneven: !!m.times_s, delays: r ? r.taus_s.length : null, tau_max_s: r ? r.taus_s[r.taus_s.length - 1] : null } : null; },
-    result: function () { const r = cache && cache.res; if (!r) return null; const h = r.head, st = seenTruth(); return { v: h ? h.v_um_s : null, alpha: h ? h.alpha : null, spread: h ? h.spread : null, D: h ? h.D_um2_s : null, model: swimModel(), v0: r.compressed ? r.compressed.v0_um_s : null, seen_v: st.v, seen_share: st.share, true_v: cache.movie.truth.swim.v_mean_um_s, used: r.used.length, reasons: r.fits.map(function (f) { return f.reason; }) }; }
+    result: function () { const r = cache && cache.res; if (!r) return null; const h = r.head, st = seenTruth(); return { v: h ? h.v_um_s : null, no_swim: h ? h.no_swim : null, alpha: h && !h.no_swim ? h.alpha : null, spread: h && !h.no_swim ? h.spread : null, D: h ? h.D_um2_s : null, model: swimModel(), v0: r.compressed ? r.compressed.v0_um_s : null, seen_v: st.v, seen_share: st.share, true_v: cache.movie.truth.swim.v_mean_um_s, used: r.used.length, reasons: r.fits.map(function (f) { return f.reason; }) }; }
   };
 })();
 

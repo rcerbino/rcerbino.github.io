@@ -435,9 +435,37 @@
   function stillRow(r, taus, D, Dr, g1, g2) {
     const L = taus.length, q2 = r.q * r.q;
     for (let i = 0; i < L; i++) { const e = Math.exp(-D * q2 * taus[i]); g1[i] = 1 - e; g2[i] = Dr > 0 ? e * (1 - stillTurn({ b: 1, Dr: Dr }, taus[i], r.q)) : 0; }
-    return turnAB(r, g1, g2);
+    return stillAB(r, g1, g2);
   }
-  // d = c1 g1 + c2 g2 + B at one q, c1 = A, c2 = A b: least squares in (c1, c2, B) with c2 kept in [0, c1] (b between 0
+  // d = c1 g1 + c2 g2 + B at one q for cells that do not swim, c1 = A, c2 = A b: the least squares inside the limits
+  // 0 <= c2 <= c1, A between Alo and Ahi (the whole amplitude from the mean power) and B between 0 and dMin (or B known).
+  // The other ceiling of boundAB, six times the variance in time (3 x scale), is not used here: the widest patterns of still cells
+  // change so little during a movie that their A lies above it, and the fit then made up for it with turning too slow and
+  // D too large. The cost is convex, so its minimum over the triangle or strip of (c1, c2) is inside or on an edge, and a
+  // B outside its limits goes to the nearest one.
+  function stillAB(r, g1, g2) {
+    const L = g1.length, hi = r.capFree ? 100 * r.scale : r.Ahi > 0 ? r.Ahi : 3 * r.scale, lo = r.Alo > 0 ? Math.min(r.Alo, hi) : 0;
+    const cl = function (v, a, b) { return Math.min(b, Math.max(a, v)); };
+    const at = function (B) {     // B known, or null: the best B for each (c1, c2), by taking the means away
+      let m1 = 0, m2 = 0, my = B === null ? 0 : B;
+      if (B === null) { for (let i = 0; i < L; i++) { m1 += g1[i]; m2 += g2[i]; my += r.y[i]; } m1 /= L; m2 /= L; my /= L; }
+      let a = 0, b = 0, c = 0, u = 0, v = 0;
+      for (let i = 0; i < L; i++) { const x = g1[i] - m1, z = g2[i] - m2, y = r.y[i] - my; a += x * x; b += x * z; c += z * z; u += x * y; v += z * y; }
+      let best = null, bc = Infinity;
+      const take = function (x, z) { const f = a * x * x + 2 * b * x * z + c * z * z - 2 * u * x - 2 * v * z; if (f < bc) { bc = f; best = { c1: x, c2: z, B: B === null ? my - m1 * x - m2 * z : B }; } };
+      take(cl(a > 0 ? u / a : lo, lo, hi), 0);                                          // b = 0: no turning
+      if (c > 0) {
+        const s = a + 2 * b + c, x = cl(s > 0 ? (u + v) / s : lo, lo, hi); take(x, x);   // b = 1
+        for (const e of [lo, hi]) take(e, cl((v - b * e) / c, 0, e));                    // A at one of its limits
+        const det = a * c - b * b, p = (c * u - b * v) / det, z = (a * v - b * u) / det;
+        if (det > 1e-14 * a * c && p >= lo && p <= hi && z >= 0 && z <= p) take(p, z);   // inside
+      }
+      return best;
+    };
+    if (NOISE_B !== null) return at(NOISE_B);
+    const x = at(null); return x.B < 0 ? at(0) : x.B > dMin(r) ? at(dMin(r)) : x;
+  }
+  // the same for the swimmer fit (rowAB): d = c1 g1 + c2 g2 + B at one q, c1 = A, c2 = A b: least squares in (c1, c2, B) with c2 kept in [0, c1] (b between 0
   // and 1), A within the bounds of boundAB and B between 0 and the d at the shortest delays (dMin)
   function turnAB(r, g1, g2) {
     const L = g1.length;
@@ -560,7 +588,7 @@
   // data must reach); without the bound a model that hardly decays (f near 1) can mimic any rise with a huge A
   // B is kept between 0 and the d measured at the shortest delays (dMin): d = A (1 - f) + B with A (1 - f) >= 0 can never
   // fall below B, so a larger B would only absorb a misfit (and give normalized points below 0)
-  // ceiling for A: 3 x twice the variance in time (scale), and the whole amplitude from the mean power (Ahi). Where the
+  // ceiling for A: six times the variance in time (3 x scale), and the whole amplitude from the mean power (Ahi). Where the
   // cells that do not swim hardly move during the movie at every q used (D q^2 x the longest delay below 1, D expected
   // from the cells: r.slowStill) the variance in time is no ceiling: the whole amplitude is far larger (dead sperm at 2x: capped at 3 x
   // scale, the still cells looked like slow swimmers). Otherwise it is kept (lifted at the small q only, still rods at
@@ -1086,6 +1114,6 @@
 
   // the few numbers the page shows for the published method alone (analysed with opts.published_only)
   function publishedSummary(r) { const h = r.head; return { v_um_s: h && !h.no_swim ? h.v_um_s : null, alpha: h ? h.alpha : null, spread: h ? h.spread : null, D_um2_s: h ? h.D_um2_s : null, no_swim: !!(h && h.no_swim), n_used: r.fits.filter(function (f) { return f.reason === null; }).length }; }
-  const api = { publishedSummary: publishedSummary, _test: { setOptics: function (o) { OPTICS = o; SHAPE = o ? { optics: true } : null; opticsCache.clear(); }, opticsTable: function (q) { return opticsTable(q); }, opticsAt: function (q) { return opticsAt(q); }, setShape: function (s) { SHAPE = s; shapeCache.clear(); }, shapeWeights: function (q, k) { return shapeWeights(q, k); }, gaussLegendre: function (n) { return gaussLegendre(n); } }, fitStill: fitStill, summary: summary, depthTable: depthTable, depthF: depthF, seenOver: seenOver, analyse: analyse, swimF: swimF, swim3: swim3, swim2: swim2, besselJ0: besselJ0, nnls: nnls, invertCurve: invertCurve, fitSwimGlobal: fitSwimGlobal, fitCompressed: fitCompressed, linAB: linAB };
+  const api = { publishedSummary: publishedSummary, _test: { stillRow: stillRow, setNoiseB: function (b) { NOISE_B = b; }, setOptics: function (o) { OPTICS = o; SHAPE = o ? { optics: true } : null; opticsCache.clear(); }, opticsTable: function (q) { return opticsTable(q); }, opticsAt: function (q) { return opticsAt(q); }, setShape: function (s) { SHAPE = s; shapeCache.clear(); }, shapeWeights: function (q, k) { return shapeWeights(q, k); }, gaussLegendre: function (n) { return gaussLegendre(n); } }, fitStill: fitStill, summary: summary, depthTable: depthTable, depthF: depthF, seenOver: seenOver, analyse: analyse, swimF: swimF, swim3: swim3, swim2: swim2, besselJ0: besselJ0, nnls: nnls, invertCurve: invertCurve, fitSwimGlobal: fitSwimGlobal, fitCompressed: fitCompressed, linAB: linAB };
   if (typeof module !== "undefined" && module.exports) module.exports = api; else root.ACTIVE = api;
 })(this);
