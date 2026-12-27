@@ -264,6 +264,9 @@ styles the marked item with `.site-nav a[aria-current]`).
   viscosity were removed from the engine (movies come from `movie.js`).
 - "Swimming cells" /ddm/swimmers/ (`static/ddm/swimmers/index.html`): `swim.src.html`, `app-swim.js`,
   `active-engine.js` and `worker-swim.js`; it shares the optics, movie and engine files.
+  Cells that do not swim are fitted alone by `fitStill` (`stillAB`: exact least squares inside the limits, A held only by the
+  mean power; the limit of six times the variance in time is for the swimmer fit, `boundAB` and `turnAB`). They never
+  tumble, also on the glass (`movie.js`). On the glass the page gives no fitted turning rate: one movie cannot measure it.
 - "Drifting particles" /ddm/drift/ (`static/ddm/drift/index.html`): `drift.src.html`, `app-drift.js`,
   `drift-engine.js` (velocity from the cross spectrum, fitted through its imaginary part at all delays and all q so that
   drifts too slow to make any pattern swing still count, as in tracking; uncertainty from two jackknifes in quadrature;

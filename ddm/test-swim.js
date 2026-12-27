@@ -113,5 +113,17 @@ function fmtS(t) { return t.toFixed(2) + " s"; }
   let same = a.frames.length === b.frames.length; for (let k = 0; same && k < a.frames.length; k += 97) if (a.frames[k] !== b.frames[k]) same = false;
   check("fraction 0: no swimmers", b.truth.swim.n_swimmers === 0);
 }
+// 6. cells kept on the glass that do not swim turn slowly but never tumble; the swimmers do (memory of the axis, <cos 2(change of direction)>: rate 4 D_r, plus the tumbles)
+{
+  const lam = 2, Dr = 0.1, m = DDM.runToEnd(MOVIE.simulate(base({ shape: "rod", aspect: 3, diameter_um: 0.8, n_frames: 200, volume_fraction: 4e-3, cell_um: 20, focus_um: 1, size_spread: 0,
+    swim: { fraction: 0.5, v_um_s: 20, v_spread: 0.3, plane_fraction: 1, plane_still: true, height_um: 1, rot_diff_s: Dr, tumble_hz: lam } })));
+  const tr = m.test_track, T = m.T, dt = 1 / m.frame_rate_hz, lag = 10, sum = [0, 0], n = [0, 0];
+  for (let i = 0; i < tr.n; i++) for (let t = 0; t + lag < T; t += 5) {
+    const a = 3 * (t * tr.n + i), b = 3 * ((t + lag) * tr.n + i), d = tr.U[a] * tr.U[b] + tr.U[a + 1] * tr.U[b + 1], k = tr.SP[i] > 0 ? 1 : 0; sum[k] += 2 * d * d - 1; n[k]++;
+  }
+  const rate = [0, 1].map(function (k) { return -Math.log(sum[k] / n[k]) / (lag * dt); });
+  check("on the glass, cells that do not swim never tumble: they lose their direction at 4 D_r", Math.abs(rate[0] - 4 * Dr) < 0.12, "rate " + rate[0].toFixed(2) + " /s, expected " + (4 * Dr).toFixed(2));
+  check("on the glass, swimmers tumble: they lose their direction at 4 D_r + the tumble rate", Math.abs(rate[1] / (4 * Dr + lam) - 1) < 0.15, "rate " + rate[1].toFixed(2) + " /s, expected " + (4 * Dr + lam).toFixed(2));
+}
 console.log(failures === 0 ? "\nALL SWIM CHECKS PASSED" : "\n" + failures + " CHECK(S) FAILED");
 process.exit(failures ? 1 : 0);

@@ -1840,7 +1840,8 @@ html { scroll-padding-top: 3.5rem; }   /* set from the height of the strip by th
    *      at centre height height_um, or spread uniformly within +- height_spread_um of it, each keeping its height; the
    *      others swim in 3D), height_um (needed when plane_fraction > 0), height_spread_um (optional),
    *      rot_diff_s (optional: rotational diffusion of swimmers; default the passive value of the body),
-   *      tumble_hz (optional: rate of tumbles, each a new random direction), circle_rad_s (optional: angular
+   *      tumble_hz (optional: rate of tumbles of the swimmers, each a new random direction; particles that do not
+   *      swim never tumble), circle_rad_s (optional: angular
    *      velocity of plane swimmers, positive counter-clockwise seen from the objective), plane_still (optional: the
    *      particles that do not swim also lie in the plane at height_um and move only within it) }
    *    Swimmers move along their axis (spheres carry a direction that does not change their image), keep their
@@ -2584,6 +2585,10 @@ html { scroll-padding-top: 3.5rem; }   /* set from the height of the strip by th
     // swimmers: Brownian translation (in the body frame for particles with an axis), swimming along the axis,
     // rotational diffusion (in 3D, or within the plane for plane swimmers, plus circling), tumbles; walls mirror the
     // vertical part of the direction. Steps: D_r h <= 0.03, at most 0.5 um of swimming, tumble chance <= 5 %.
+    // Particles kept in the plane that do not swim turn, but never tumble. The draws of a tumble are still made and the
+    // turn that takes its place has its own random stream, so the swimmers' paths do not depend on it
+    // (a rolling shutter can still shift them: the row where a still rod lies sets its times, and so its number of steps).
+    const rngStill = makeRng((cfg.seed >>> 0) + 424243);
     const swimAdvance = function (i, dt) {
       if (dt <= 0) return;
       const c = classes[cls[i]], hy = c.hyd, v = SP[i], pl = PL[i] === 1;
@@ -2608,7 +2613,10 @@ html { scroll-padding-top: 3.5rem; }   /* set from the height of the strip by th
           if (H[i] < lo || H[i] > hi) H[i] = Math.min(hi, Math.max(lo, H[i]));
         }
         if (swTumble > 0 && rng.u() < swTumble * hh) {
-          if (pl) { const ph = TWO_PI * rng.u(); ux = Math.cos(ph); uy = Math.sin(ph); uz = 0; }
+          if (pl) {
+            let ph = TWO_PI * rng.u(); if (!(v > 0)) ph = Math.atan2(uy, ux) + sRot * rngStill.g() + swOmega * hh;
+            ux = Math.cos(ph); uy = Math.sin(ph); uz = 0;
+          }
           else { const z = 2 * rng.u() - 1, ph = TWO_PI * rng.u(), r = Math.sqrt(1 - z * z); ux = r * Math.cos(ph); uy = r * Math.sin(ph); uz = z; }
           continue;
         }
@@ -2665,7 +2673,7 @@ html { scroll-padding-top: 3.5rem; }   /* set from the height of the strip by th
     const subDt = nsub > 1 ? expo / nsub : 0;
     // test only: positions of the first particles at every frame
     const nTrack = cfg.test_track === true ? Math.min(nTot, 400) : 0;
-    const track = nTrack ? { X: new Float64Array(nTrack * T), Y: new Float64Array(nTrack * T), H: new Float64Array(nTrack * T), SP: SP.slice(0, nTrack), PL: PL.slice(0, nTrack), n: nTrack, L: L } : null;
+    const track = nTrack ? { X: new Float64Array(nTrack * T), Y: new Float64Array(nTrack * T), H: new Float64Array(nTrack * T), U: new Float64Array(3 * nTrack * T), SP: SP.slice(0, nTrack), PL: PL.slice(0, nTrack), n: nTrack, L: L } : null;
     const seenAcc = (!split && !body && classes.length > 1) ? classes.map(function () { return new Float64Array(nq); }) : null;
     const seenEvery = Math.max(1, Math.floor(T / 32));
     const swSeen = { ws: new Float64Array(nq), wn: new Float64Array(nq), wv: new Float64Array(nq), wv2: new Float64Array(nq) };
@@ -2731,7 +2739,7 @@ html { scroll-padding-top: 3.5rem; }   /* set from the height of the strip by th
           }
         }
       }
-      if (track) for (let i = 0; i < nTrack; i++) { const o = t * nTrack + i; track.X[o] = X[i]; track.Y[o] = Y[i]; track.H[o] = H[i]; }
+      if (track) for (let i = 0; i < nTrack; i++) { const o = t * nTrack + i; track.X[o] = X[i]; track.Y[o] = Y[i]; track.H[o] = H[i]; track.U[3 * o] = UX[i]; track.U[3 * o + 1] = UY[i]; track.U[3 * o + 2] = UZ[i]; }
       // signal weight of each size class from where its particles actually are (every few frames)
       if (seenAcc && t % seenEvery === 0) {
         for (let i = 0; i < nTot; i++) {
