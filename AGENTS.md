@@ -26,3 +26,29 @@
 
 Do not edit `_site/` (generated, not committed) or the pages in `static/ddm/`
 (generated, committed): change their sources and rebuild.
+
+## Review routine
+
+For any change to the DDM pages (`ddm/`, `static/ddm/`):
+
+1. Make the change, rebuild (see above) and run the tests (listed in `CLAUDE.md`
+   under "DDM pages"). For `test-text.js`, Playwright and its browser are in
+   `~/.venvs/website-tests` on Roberto's Mac (not in the global npm folder):
+
+   ```
+   python3 ddm/build.py --preview && PLAYWRIGHT_BROWSERS_PATH=~/.venvs/website-tests/browsers NODE_PATH=~/.venvs/website-tests/node_modules node ddm/test-text.js
+   ```
+
+2. Start a Codex helper with T3 Code's `delegate_task`, in this same folder
+   (`isolation: "shared"`), so that it sees changes not yet committed. Give it
+   the full task: it cannot see the conversation. Ask it to report the folder
+   and the `git diff` it sees. It only reviews: no edits, commits or pushes,
+   and it does not start this routine itself. If `delegate_task` or Codex is not
+   available, stop and tell Roberto; do not use another Claude instead.
+3. Check each finding yourself. Fix what is right, and say why you reject the
+   rest. After a fix, rebuild and test again. At most two review rounds.
+4. At any step, stop and ask Roberto about any doubt on the physics, and before
+   changing the physics engine or the analysis.
+5. Commit, push the branch and open a pull request. Never merge it.
+6. End with a short summary: what changed, what Codex found, what was rejected,
+   what Roberto must decide, and the preview link.
