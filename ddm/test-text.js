@@ -40,7 +40,24 @@ const CASES = [
   // nine patterns in the range, none with a rate sure enough to start the fit
   { page: "ddm-swimmers.html", link: "swim_frac=0.1&seed=2101&q_min=0.67&q_max=1.29", checks: [["#result", true, /9 of the 64 patterns can be used, but fewer than 3/], ["#result", false, /needs at least 3/], ["#iso-report", true, /fewer than 3 of them give a rate/, "text"]] },
   { page: "ddm-swimmers.html", set: { swim_frac: 0.01 }, checks: [["#step-curves", true, /very few cells swim/], ["#step-curves", false, /no cell swims/]] },
-  { page: "ddm-swimmers.html", link: "organism=ecoli_wt&diameter_um=2.4&aspect=2.8&swim_frac=0.58&swim_v=13.7&swim_spread=0.51&swim_tumble=0.42&q_min=0.3&seed=1", checks: [["#result", true, /reads low for these cells/]] },
+  { page: "ddm-swimmers.html", link: "organism=ecoli_wt&diameter_um=2.4&aspect=2.8&swim_frac=0.58&swim_v=13.7&swim_spread=0.51&swim_tumble=0.42&q_min=0.3&seed=1", checks: [
+    ["#result", true, /share of swimmers reads about 7 points low, and the spread of the speeds about 20 % of its value low/], ["#result", true, /For the share and the spread the error of the model/], ["#iso-report", true, /reads about 7 points low/, "text"], ["#settings-json", true, /reads about 7 points low/, "text"]] },
+  { page: "ddm-swimmers.html", link: "organism=ecoli_smooth&diameter_um=2.4&aspect=2.8&swim_frac=0.585&swim_v=10.9&swim_spread=0.59&swim_tumble=0&q_min=0.3&seed=1", checks: [
+    ["#result", true, /share of swimmers reads about 6 points low, and the spread of the speeds about 24 % of its value low/], ["#iso-report", true, /reads about 6 points low/, "text"], ["#settings-json", true, /reads about 6 points low/, "text"]] },
+  // no swimming detected: the numbers of the fit really used, in the result, the overview, the report and the exported settings
+  { page: "ddm-swimmers.html", link: "swim_frac=0&seed=1", checks: [
+    ["#result", true, /about 10 % is almost always found/], ["#iso-report", true, /about 10 % is almost always found/, "text"], ["#settings-json", true, /about 10 % is almost always found/, "text"], ["body", false, /none of (192|32|64) movies when/]] },
+  { page: "ddm-swimmers.html", link: "swim_frac=0&x_joint=off&seed=1", checks: [
+    ["#result", true, /With the share fitted first, as here/], ["#motion", true, /58 of 192 when 20 % swam/], ["#iso-report", true, /none of 192 movies when 10 % swam/, "text"], ["#settings-json", true, /none of 192 movies when 10 % swam/, "text"],
+    ["#result", false, /almost always found/], ["#iso-report", false, /almost always found/, "text"], ["#settings-json", false, /almost always found/, "text"]] },
+  { page: "ddm-swimmers.html", link: "swim_frac=0&x_turn=off&seed=1", checks: [
+    ["#result", true, /Without the turning term, as here/], ["#motion", true, /none of 32 movies/], ["#iso-report", true, /none of 32 movies/, "text"], ["#settings-json", true, /none of 32 movies/, "text"], ["#result", false, /almost always found/]] },
+  { page: "ddm-swimmers.html", link: "organism=custom&shape=sphere&diameter_um=2&swim_frac=0&seed=1", checks: [
+    ["#result", true, /tests with round cells of 2/], ["#motion", true, /none of 64 movies/], ["#iso-report", true, /none of 64 movies/, "text"], ["#settings-json", true, /none of 64 movies/, "text"], ["#result", false, /almost always found/]] },
+  // the notes on the spread too
+  { page: "ddm-swimmers.html", link: "x_joint=off&seed=2", checks: [
+    ["#result", true, /With the share fitted first, the spread of the speeds reads far too high/], ["#iso-report", true, /Note: With the share fitted first/, "text"], ["body", false, /The spread of the speeds reads low for cells that swim in 3D/]] },
+  { page: "ddm-swimmers.html", link: "x_turn=off&seed=2", checks: [["#result", true, /Without the turning term the spread of the speeds reads high/], ["body", false, /The spread of the speeds reads low for cells that swim in 3D/]] },
   // the "Addict" switch of the joint fit: standard sample, share 67 % with it, 69 % without
   { page: "ddm-swimmers.html", link: "seed=1", checks: [["#settings-json", true, /"share_swimming": ?0\.67/, "text"]] },
   { page: "ddm-swimmers.html", link: "x_joint=off&seed=1", checks: [["#settings-json", true, /"share_swimming": ?0\.688/, "text"]] },

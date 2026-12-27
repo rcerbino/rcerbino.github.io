@@ -268,11 +268,12 @@ styles the marked item with `.site-nav a[aria-current]`).
   mean power; the limit of six times the variance in time is for the swimmer fit of round cells, `boundAB` and `turnAB`).
   For elongated cells the share of swimmers is fitted together with their turning (`JOINT` in `analyse`, option `turn_joint`, switch
   `x_joint`), also with `stillAB`, and swimmers are reported only when the cost without them is more than twice the cost with them
-  (`STILL_RATIO`; 1.1 for round cells). This fit and its threshold are frozen (tested in December 2026 on new movies): do not change
+  (`STILL_RATIO`; 1.1 for round cells and with `x_joint` or `x_turn` off). This fit and its threshold are frozen (tested in December 2026 on new movies): do not change
   them without Roberto. Known limits, said on the page: the spread of the speeds reads about 15 % low in 3D without tumbles and far too
-  high for Euglena; with fewer than 40 cells in the image even a large share can be missed, so the page then says "Too few cells to
+  high for Euglena; for wild-type E. coli and the smooth swimmer the share too reads about 7 and 6 points low (`strainBias`); with fewer than 40 cells in the image even a large share can be missed, so the page then says "Too few cells to
   tell" (`FEW_CELLS`, `tooFew`) and calls any swimmers found uncertain; in DIC and with the spinning disk in 3D still cells can pass
   for slow swimmers (`falseAlarmText`). `resultNotes` gives these remarks to the result, the report and the exported settings.
+  The numbers on detection and on the spread depend on the fit used (`fitUsed`: joint, share first, no turning, round cells).
   Cells that do not swim never tumble, also on the glass (`movie.js`). On the glass the page gives no fitted turning rate: one movie cannot measure it.
 - "Drifting particles" /ddm/drift/ (`static/ddm/drift/index.html`): `drift.src.html`, `app-drift.js`,
   `drift-engine.js` (velocity from the cross spectrum, fitted through its imaginary part at all delays and all q so that

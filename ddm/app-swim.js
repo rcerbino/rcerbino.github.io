@@ -1430,9 +1430,9 @@
     const still = h.D_um2_s * qhi * qhi * tmax;
     let lines = [];
     if (tooFew(res)) lines.push("<b>" + TOO_FEW + ".</b> " + tooFewWhy());
-    else if (h.no_swim && !stillAsGood(res)) lines.push("<b>No swimming detected.</b> " + noSwimWhy(res) + " It is D = " + fmtSig(h.D_um2_s, 2) + " " + MU + "m\u00b2/s. " + MISSED);
+    else if (h.no_swim && !stillAsGood(res)) lines.push("<b>No swimming detected.</b> " + noSwimWhy(res) + " It is D = " + fmtSig(h.D_um2_s, 2) + " " + MU + "m\u00b2/s. " + missed(res));
     else if (h.no_swim) {
-      lines.push("<b>No swimming detected: diffusion alone describes the curves.</b> They fall on one curve against q\u00b2\u0394t (second chart), not against q\u0394t (first chart), as when every cell wanders at random" + (TURNS() ? " and turns" : "") + ", with D = " + fmtSig(h.D_um2_s, 2) + " " + MU + "m\u00b2/s. " + MISSED + (TURNS() ? " The widest patterns (blue) fade sooner than wandering alone would make them: the rods turn, or a few swimmers were missed." : ""));
+      lines.push("<b>No swimming detected: diffusion alone describes the curves.</b> They fall on one curve against q\u00b2\u0394t (second chart), not against q\u0394t (first chart), as when every cell wanders at random" + (TURNS() ? " and turns" : "") + ", with D = " + fmtSig(h.D_um2_s, 2) + " " + MU + "m\u00b2/s. " + missed(res) + (TURNS() ? " The widest patterns (blue) fade sooner than wandering alone would make them: the rods turn, or a few swimmers were missed." : ""));
     } else {
       lines.push("<b>Swimmers, " + Math.round(100 * h.alpha) + " % of the signal:</b> " + (state.swim_tumble > 0 ? "runs broken by tumbles" : state.swim_osc_amp > 0 ? "runs with a back-and-forth stroke" : "straight runs") + "; their fast first step lines up against q\u0394t (first chart). Mean speed " + fmtV(h.v_um_s) + (res.fast && level !== "curious" ? "; the swimmers' rate per q rises with slope " + res.fast.slope.toFixed(2) + " (rate chart)" : "") + ".");
       lines.push("<b>The others, " + Math.round(100 * (1 - h.alpha)) + " %:</b> they only diffuse" + (TURNS() ? " and turn (turning rods also pull the curves a little below the dashed level)" : "") + "; their slow final step lines up against q\u00b2\u0394t (second chart), with D = " + fmtSig(h.D_um2_s, 2) + " " + MU + "m\u00b2/s." + (still < 0.5 ? " In this movie they barely move (D q\u00b2\u0394t = " + fmtSig(still, 2) + " at the finest pattern and longest delay), so their step is cut short: their share is read from how far each curve still has to fall." : ""));
@@ -1605,9 +1605,18 @@
   function pctTxt(x) { return x === null || x === undefined || !isFinite(x) ? "-" : (x < 0.0995 ? (100 * x).toFixed(1) : Math.round(100 * x)) + " %"; }
   function fmtV(v) { return v === null || v === undefined || !isFinite(v) ? "-" : fmtSig(v, 3) + " " + MU + "m/s"; }
   // the fit result when swimming was found (null when the cells that do not swim explain the data as well)
-  // how much "no swimming detected" says (standard settings, 48 movies per case, without and with
-  // tumbles: 5 % swimmers found in 13 of 96 movies in 3D and 23 of 96 on the glass, 10 % in 92 and 95, 20 % and more in all)
-  const MISSED = "This does not mean that no cell swims: a small share of swimmers can be missed. With the standard settings, a share of about 5 % goes undetected in about four movies out of five; about 10 % is almost always found.";
+  // the fit behind this result: share and turning together ("joint"), the share first and then the turning ("first"), no
+  // turning ("noturn"; both are Addict switches), or round cells ("round"). They do not find small shares equally often
+  function fitUsed(res) { return !TURNS() ? "round" : res.still_ratio > 1.1 ? "joint" : state.x_turn === "off" ? "noturn" : "first"; }
+  // how much "no swimming detected" says with each fit, standard settings, 3D and glass. Joint: 48 movies per case, 5 % swimmers
+  // found in 13 of 96 in 3D and 23 of 96 on the glass, 10 % in 187 of 192, 20 % and more in all. The others: the numbers in the text
+  const FOUND = {
+    joint: "With the standard settings, a share of about 5 % goes undetected in about four movies out of five; about 10 % is almost always found.",
+    first: "With the share fitted first, as here, and the standard settings, swimmers were found in none of 192 movies when 10 % swam, in 58 of 192 when 20 % swam and in 178 of 192 when 30 % swam.",
+    noturn: "Without the turning term, as here, and with the standard settings, swimmers were found in none of 32 movies when 10 % swam, in 1 of 32 when 20 % swam and in 29 of 32 when 30 % swam.",
+    round: "In tests with round cells of 2 " + MU + "m and otherwise standard settings, swimmers were found in none of 64 movies when 10 % swam, in 13 of 64 when 20 % swam, in 47 of 64 when 30 % swam and in all of them when 60 % swam."
+  };
+  function missed(res) { return "This does not mean that no cell swims: a small share of swimmers can be missed. " + FOUND[fitUsed(res)]; }
   // fewer than 40 cells in the image: with 60 % swimmers the page found them in 45 of 90 movies only (98 settings with elongated
   // cells), so nothing can be said about the sample when none are found. Same words in the result, the report and the exported settings
   const FEW_CELLS = 40, TOO_FEW = "Too few cells to tell";
@@ -1624,12 +1633,23 @@
     return w ? w + ", a sample without swimmers can pass for one with slow swimmers. Compare with a sample in which no cell swims, or repeat with new cells." : null;
   }
   // remarks that go with the result, next to it and in the report and the exported settings
-  function resultNotes(res) { const h = res.head, o = []; if (!h) return o; if (h.no_swim) { if (fewCells()) o.push(tooFewWhy()); return o; } if (fewCells()) o.push(fewFound()); if (falseAlarmText()) o.push(falseAlarmText()); return o; }
-  // the spread of the speeds has a bias of its own (48 movies per case, 12 per organism): said next to it
+  function resultNotes(res) { const h = res.head, o = []; if (!h) return o; if (h.no_swim) { o.push(fewCells() ? tooFewWhy() : noSwimWhy(res) + " " + missed(res)); return o; } if (fewCells()) o.push(fewFound()); if (falseAlarmText()) o.push(falseAlarmText()); return o; }
+  // the two strains of E. coli whose share, too, reads low with the joint fit (12 movies each, settings of the papers)
+  function strainBias(res) {
+    const sw = cache.cfg.swim; if (!res.head || res.head.no_swim || fitUsed(res) !== "joint" || sw.plane_still) return null;
+    return state.organism === "ecoli_wt" && sw.tumble_hz > 0 ? [7, 20] : state.organism === "ecoli_smooth" && !(sw.tumble_hz > 0) ? [6, 24] : null;
+  }
+  // the spread of the speeds has a bias of its own, which depends on the fit (48 movies per case, 12 per organism; without
+  // the turning term 8): said next to it
   function spreadNote(res) {
-    const h = res.head, sw = cache.cfg.swim; if (!h || h.no_swim || !TURNS()) return null;
+    const h = res.head, sw = cache.cfg.swim, fit = fitUsed(res), sb = strainBias(res); if (!h || h.no_swim || fit === "round") return null;
     if (state.organism.indexOf("euglena") === 0) return "The spread of the speeds is not to be trusted here: for Euglena it reads far too high, in our tests about 1.7 to 2 times the true value.";
-    if (state.organism === "ecoli_wt" && !sw.plane_still && sw.tumble_hz > 0) return "The spread of the speeds reads low for these cells: with the settings of the paper by about 20 % of its value in our tests.";
+    if (sb) return "For these cells the share of swimmers reads about " + sb[0] + " points low, and the spread of the speeds about " + sb[1] + " % of its value low (medians of 12 simulated movies with the settings of the paper).";
+    if (sw.plane_still) return null;
+    if (fit === "noturn") return sw.tumble_hz > 0 ? null : "Without the turning term the spread of the speeds reads high when few cells swim: in 3D without tumbles, with the standard settings, by about 30 % of its value when 30 % swim.";
+    if (fit === "first") return "With the share fitted first, the spread of the speeds reads far too high when few cells swim: in 3D, with the standard settings, " + (sw.tumble_hz > 0 ?
+      "about 2.5 times the true value when 20 % swim and 75 % too high when 30 % swim. When 60 % or more swim it reads about 10 % high." :
+      "about twice the true value when 20 % swim and 30 % too high when 30 % swim. When 60 % or more swim it reads about 10 % low.");
     return !sw.plane_still && !(sw.tumble_hz > 0) ? "The spread of the speeds reads low for cells that swim in 3D without tumbles: with the standard settings by about 15 % of its value when 30 to 60 % swim (a true 30 % reads as about 25 %), by about 25 % when 10 to 20 % swim, and by about 8 % when all swim." : null;
   }
   // why no swimming is reported: a fit without swimmers describes the curves as well, or not much worse (below the ratio
@@ -1713,9 +1733,9 @@
       '<li><span>measured by DDM</span><b>' + Math.round(100 * h.alpha) + (h.alpha_err ? ' &plusmn; ' + Math.max(1, Math.round(100 * h.alpha_err)) : '') + ' %</b><span class="note">to compare with the line above</span></li></ul></div>';
     if (h && !h.no_swim) resultNotes(res).forEach(function (t) { html += '<p class="note-warn small" style="margin:0"><span class="chip warn">Check</span> ' + t + '</p>'; });
     if (tooFew(res)) html += '<p class="small" style="margin:0">' + tooFewWhy() + '</p>';
-    else if (h && h.no_swim) html += '<p class="small" style="margin:0">' + noSwimWhy(res) + ' ' + MISSED + '</p>';
+    else if (h && h.no_swim) html += '<p class="small" style="margin:0">' + noSwimWhy(res) + ' ' + missed(res) + '</p>';
     else if (h) html += '<p class="small" style="margin:0">Mean swimming speed from the model of ' + MODEL_LABEL[swimModel()] + ' fitted to all q at once. True mean speed ' + fmtV(swt.v_mean_um_s) + (Math.abs(st.v / swt.v_mean_um_s - 1) > 0.02 ? ', ' + fmtV(st.v) + ' as weighted by the signal' : '') + '.</p>';
-    if (h && !h.no_swim && h.err_from === "jackknife" && level !== "curious") html += '<p class="small" style="margin:0">&plusmn;: how much the result changes with the part of the movie it comes from (the fits repeated ' + h.jackknife.blocks + ' times, each time with one ' + ["", "", "half", "third", "quarter", "fifth", "sixth"][h.jackknife.blocks] + ' of the movie left out). Not included: which cells happen to be in view (repeat with new cells to see it), and errors of the model, which are the same in every movie (compare with the true values).' + (spreadNote(cache.res) ? " For the spread the error of the model can be larger than the " + String.fromCharCode(177) + "." : "") + '</p>';
+    if (h && !h.no_swim && h.err_from === "jackknife" && level !== "curious") html += '<p class="small" style="margin:0">&plusmn;: how much the result changes with the part of the movie it comes from (the fits repeated ' + h.jackknife.blocks + ' times, each time with one ' + ["", "", "half", "third", "quarter", "fifth", "sixth"][h.jackknife.blocks] + ' of the movie left out). Not included: which cells happen to be in view (repeat with new cells to see it), and errors of the model, which are the same in every movie (compare with the true values).' + (spreadNote(cache.res) ? (strainBias(cache.res) ? " For the share and the spread" : " For the spread") + " the error of the model can be larger than the " + String.fromCharCode(177) + "." : "") + '</p>';
     if (level !== "curious" && spreadNote(res)) html += '<p class="small" style="margin:0">' + spreadNote(res) + '</p>';
     if (h && h.stroke_um) html += '<p class="small" style="margin:0">Stroke of each swimmer: ' + fmtSig(h.stroke_um, 2) + (h.stroke_um_err ? ' &plusmn; ' + fmtSig(h.stroke_um_err, 1) : '') + ' ' + MU + 'm at ' + fmtSig(h.stroke_hz, 3) + (h.stroke_hz_err ? ' &plusmn; ' + fmtSig(h.stroke_hz_err, 1) : '') + ' Hz (true ' + fmtSig(swt.osc_amp_um || 0, 2) + ' ' + MU + 'm at ' + fmtSig(swt.osc_hz || 0, 3) + ' Hz' + (swt.osc_amp_um > 0 && swt.osc_dir === "across" && swimModel() === "stroke" ? '; the cells stroke sideways, the model assumes along' : '') + ').</p>';
     if (level !== "curious" && h) {
@@ -1812,11 +1832,11 @@
     L.push("");
     L.push("Results");
     if (h && tooFew(r)) L.push("  " + TOO_FEW + ". " + tooFewWhy());
-    else if (h && h.no_swim) L.push("  No swimming detected (diffusion " + fmtSig(h.D_um2_s, 3) + " um^2/s). " + noSwimWhy(cache.res) + " " + MISSED);
+    else if (h && h.no_swim) L.push("  No swimming detected (diffusion " + fmtSig(h.D_um2_s, 3) + " um^2/s). " + noSwimWhy(r) + " " + missed(r));
     else if (h) {
       L.push("  Mean swimming speed: " + fmtSig(h.v_um_s, 3) + " um/s" + (h.v_rel_err ? " (+- " + (100 * h.v_rel_err).toFixed(1) + " %)" : "") + "; relative spread of speeds " + Math.round(100 * h.spread) + " %" + (h.spread_err ? " (+- " + Math.max(1, Math.round(100 * h.spread_err)) + " points)" : ""));
       L.push("  Share of cells that swim: " + Math.round(100 * h.alpha) + " %" + (h.alpha_err ? " (+- " + Math.max(1, Math.round(100 * h.alpha_err)) + " points)" : "") + "; diffusion of the others " + fmtSig(h.D_um2_s, 3) + " um^2/s" + (h.D_fixed ? " (set from the size of the cells)" : h.D_err ? " (+- " + fmtSig(h.D_err, 2) + ")" : ""));
-      if (h.err_from === "jackknife") L.push("  Uncertainties (+-): jackknife over " + h.jackknife.blocks + " blocks of the movie (the fits repeated with one block left out); they do not include which cells happen to be in view, nor errors of the model" + (spreadNote(r) ? ", which for the spread can be larger than the +-" : ""));
+      if (h.err_from === "jackknife") L.push("  Uncertainties (+-): jackknife over " + h.jackknife.blocks + " blocks of the movie (the fits repeated with one block left out); they do not include which cells happen to be in view, nor errors of the model" + (spreadNote(r) ? (strainBias(r) ? ", which for the share and the spread" : ", which for the spread") + " can be larger than the +-" : ""));
       if (h.stroke_um) L.push("  Stroke: " + fmtSig(h.stroke_um, 2) + " um at " + fmtSig(h.stroke_hz, 3) + " Hz");
       L.push("  Model: " + MODEL_LABEL[swimModel()] + ", fitted to " + r.used.length + " wave vectors at once (" + r.used[0].q_per_um.toFixed(2) + " to " + r.used[r.used.length - 1].q_per_um.toFixed(2) + " um^-1)");
       if (r.pv) L.push("  Distribution without an assumed shape: mean " + fmtSig(r.pv.data_mean_swimmers_um_s, 3) + " um/s, " + Math.round(100 * (1 - r.pv.data_still_share)) + " % swimming");
@@ -1855,7 +1875,7 @@
       shows: [{ label: "One tumble per second", set: { swim_tumble: 1 }, go: "step-rates" }, { label: "Three per second", set: { swim_tumble: 3 }, go: "step-rates" }] },
     { lvl: 2, title: "Algae and sperm: the stroke", text: "Chlamydomonas pulls itself forward with a breaststroke of its two flagella, about 50 times a second, and slips back a little each time. Its curves dip and rise again once per beat. Wilson's model, made for gliding bacteria, ignores the stroke: its speed comes out a few % low, as Martinez et al. (2012) also found, and it says nothing about the beat. Their model with the stroke gets the speed, the size of the stroke and the beat. The camera must take at least two frames per beat.",
       shows: [{ label: "Chlamydomonas, model with the stroke", set: Object.assign({ organism: "chlamy" }, ORGANISMS.chlamy.set), go: "step-curves" }, { label: "The same, Wilson's model", set: Object.assign({ organism: "chlamy", swim_model: "wilson" }, ORGANISMS.chlamy.set), go: "step-rates" }, { label: "Bull sperm (head moving sideways)", set: Object.assign({ organism: "sperm" }, ORGANISMS.sperm.set), go: "step-rates", lvl: 2 }] },
-    { lvl: 2, title: "Long cells", text: "A long rod that swims along its own axis looks the same after a short step, except near its ends. Stripes across its axis barely show in its image when they are finer than its length, so the cells that swim along a stripe pattern's wave vector, the ones that renew it fastest, count less. Wilson's model treats cells as points and then reads the speed low: for 5 " + MU + "m rods by about 20 %, for 50 " + MU + "m Euglena in fluorescence by 40 %. The page weighs each swimmer by how strongly its image shows the pattern for its direction of travel (from the length and width of the cells, which the experimenter measures in the images; see the methods). It keeps, by default, to patterns at least as wide as a cell is long (q below 2 pi / length): finer ones also depend on how a thick cell looks in bright field. The share of swimmers is less reliable for long rods: the still rods also fade as they turn.",
+    { lvl: 2, title: "Long cells", text: "A long rod that swims along its own axis looks the same after a short step, except near its ends. Stripes across its axis barely show in its image when they are finer than its length, so the cells that swim along a stripe pattern's wave vector, the ones that renew it fastest, count less. Wilson's model treats cells as points and then reads the speed low: for 5 " + MU + "m rods by about 20 %, for 50 " + MU + "m Euglena in fluorescence by 12 to 14 % (1x objective, q up to 2 pi / length). The page weighs each swimmer by how strongly its image shows the pattern for its direction of travel (from the length and width of the cells, which the experimenter measures in the images; see the methods). It keeps, by default, to patterns at least as wide as a cell is long (q below 2 pi / length): finer ones also depend on how a thick cell looks in bright field. The share of swimmers is less reliable for long rods: the still rods also fade as they turn.",
       shows: [{ label: "Rods 5 " + MU + "m long, all q", set: { diameter_um: 5, aspect: 6, phi: 1.5e-3, q_max: 5 }, go: "step-rates" }, { label: "The same, automatic range (up to 2 pi / length)", set: { diameter_um: 5, aspect: 6, phi: 1.5e-3 }, go: "step-rates" }] },
     { lvl: 2, title: "Dark field and fluorescence", text: "The same assay in other contrasts. Dark field shows the cells bright on black with a low-NA objective and a phase annulus. Widefield fluorescence needs labelled cells and collects light from far out of focus, which adds some of the confocal problem.",
       shows: [{ label: "Dark field, Ph3 annulus, 10x", set: { mode: "darkfield", df_kind: "annulus", annulus: "Ph3", objective: objIndexByName("CFI Plan Fluor 10X") }, go: "step-setup" }, { label: "Widefield fluorescence, 20x", set: { mode: "fluorescence", objective: objIndexByName("CFI Plan Apochromat Lambda D 20X"), binning: 2, exposure_ms: 2 }, go: "step-setup" }] },
