@@ -441,7 +441,7 @@
   // 0 <= c2 <= c1, A between Alo and Ahi (the whole amplitude from the mean power) and B between 0 and dMin (or B known).
   // The other ceiling of boundAB, six times the variance in time (3 x scale), is not used here: the widest patterns of still cells
   // change so little during a movie that their A lies above it, and the fit then made up for it with turning too slow and
-  // D too large. The cost is convex, so its minimum over the triangle or strip of (c1, c2) is inside or on an edge, and a
+  // D too large. The swimmer fit of elongated cells uses this too (r.joint, see JOINT). The cost is convex, so its minimum over the triangle or strip of (c1, c2) is inside or on an edge, and a
   // B outside its limits goes to the nearest one.
   function stillAB(r, g1, g2) {
     const L = g1.length, hi = r.capFree ? 100 * r.scale : r.Ahi > 0 ? r.Ahi : 3 * r.scale, lo = r.Alo > 0 ? Math.min(r.Alo, hi) : 0;
@@ -463,9 +463,10 @@
       return best;
     };
     if (NOISE_B !== null) return at(NOISE_B);
-    const x = at(null); return x.B < 0 ? at(0) : x.B > dMin(r) ? at(dMin(r)) : x;
+    const x = at(null); if (x === null) return null;     // (a trial step where the model is not a number: rowAB then keeps the start values, so the step is refused)
+    return x.B < 0 ? at(0) : x.B > dMin(r) ? at(dMin(r)) : x;
   }
-  // the same for the swimmer fit (rowAB): d = c1 g1 + c2 g2 + B at one q, c1 = A, c2 = A b: least squares in (c1, c2, B) with c2 kept in [0, c1] (b between 0
+  // the same for the swimmer fit (rowAB) of round cells, and of elongated ones without opts.turn_joint: d = c1 g1 + c2 g2 + B at one q, c1 = A, c2 = A b: least squares in (c1, c2, B) with c2 kept in [0, c1] (b between 0
   // and 1), A within the bounds of boundAB and B between 0 and the d at the shortest delays (dMin)
   function turnAB(r, g1, g2) {
     const L = g1.length;
@@ -482,7 +483,7 @@
     };
     let x = g2.some(function (v) { return v !== 0; }) ? solve3() : solve2(0);     // round cells (D_R = 0): no turning
     if (!x || !(x.c1 > 0) || x.c2 < 0 || x.c2 > x.c1) { const a = solve2(0), b = solve2(1); const cost = function (z) { if (!z) return Infinity; let c = 0; for (let i = 0; i < L; i++) { const e = z.c1 * g1[i] + z.c2 * g2[i] + z.B - r.y[i]; c += e * e; } return c; }; x = cost(a) <= cost(b) ? a : b; }
-    const hiA = r.capFree ? 100 * r.scale : r.Ahi > 0 ? (r.slowStill ? r.Ahi : Math.min(3 * r.scale, r.Ahi)) : 3 * r.scale, loA = r.Alo > 0 ? Math.min(r.Alo, hiA) : 0;
+    const hiA = r.capFree ? 100 * r.scale : r.Ahi > 0 ? (r.slowStill || r.joint ? r.Ahi : Math.min(3 * r.scale, r.Ahi)) : 3 * r.scale, loA = r.Alo > 0 ? Math.min(r.Alo, hiA) : 0;
     // A within its bounds and B between 0 and the d at the shortest delays (see boundAB), with the share b kept
     if (x && (x.c1 < loA || x.c1 > hiA || x.B < 0 || x.B > dMin(r) || NOISE_B !== null)) {
       const bq = x.c1 > 0 ? Math.min(1, Math.max(0, x.c2 / x.c1)) : 0, g = new Float64Array(L); for (let i = 0; i < L; i++) g[i] = g1[i] + bq * g2[i];
@@ -549,7 +550,7 @@
       if (!perq) { for (let i = 0; i < L; i++) fbuf[i] = fm(r, taus[i], par); const ab = boundAB(r, fbuf); for (let i = 0; i < L; i++) g1[i] = ab.A * (1 - fbuf[i]) + ab.B; return ab; }
       const p0 = Object.assign({}, par, { b: 0 }), p1 = Object.assign({}, par, { b: 1 });
       for (let i = 0; i < L; i++) { const f0 = fm(r, taus[i], p0), f1 = fm(r, taus[i], p1); g1[i] = 1 - f0; g2[i] = f0 - f1; }
-      const x = turnAB(r, g1, g2) || { c1: r.A, c2: 0, B: r.B };
+      const x = (r.joint ? stillAB(r, g1, g2) : turnAB(r, g1, g2)) || { c1: r.A, c2: 0, B: r.B };
       for (let i = 0; i < L; i++) g1[i] = x.c1 * g1[i] + x.c2 * g2[i] + x.B;
       return { A: x.c1, B: x.B, b: x.c1 > 0 ? Math.min(1, Math.max(0, x.c2 / x.c1)) : 0 };
     };
@@ -592,9 +593,10 @@
   // cells that do not swim hardly move during the movie at every q used (D q^2 x the longest delay below 1, D expected
   // from the cells: r.slowStill) the variance in time is no ceiling: the whole amplitude is far larger (dead sperm at 2x: capped at 3 x
   // scale, the still cells looked like slow swimmers). Otherwise it is kept (lifted at the small q only, still rods at
-  // 10x gave a few % of "swimmers")
+  // 10x gave a few % of "swimmers"). Not for elongated cells whose share is fitted together with their turning (r.joint):
+  // there the ceiling hid small shares of swimmers
   function boundAB(r, f) {
-    const L = f.length, hiA = r.capFree ? 100 * r.scale : r.Ahi > 0 ? (r.slowStill ? r.Ahi : Math.min(3 * r.scale, r.Ahi)) : 3 * r.scale, loA = r.Alo > 0 ? Math.min(r.Alo, hiA) : 0;
+    const L = f.length, hiA = r.capFree ? 100 * r.scale : r.Ahi > 0 ? (r.slowStill || r.joint ? r.Ahi : Math.min(3 * r.scale, r.Ahi)) : 3 * r.scale, loA = r.Alo > 0 ? Math.min(r.Alo, hiA) : 0;
     const g = gbuf.length === L ? gbuf : (gbuf = new Float64Array(L)); for (let i = 0; i < L; i++) g[i] = 1 - f[i];
     return NOISE_B !== null ? boxAB(r.y, g, loA, hiA, NOISE_B, NOISE_B) : boxAB(r.y, g, loA, hiA, 0, dMin(r));
   }
@@ -665,8 +667,10 @@
    *         kind ("3d" | "2d": geometry assumed by the swimmer model and the inversions), images (as in ddm-engine) } */
   /* opts.published_only: Wilson's model as published (cells as points, B fitted at each q, no depth of field), without
    * what this page adds: camera noise, turning of the cells, tumbles, swimmers leaving the focus, the expected diffusion of
-   * the cells, the amplitude checks and the window corrections. Each can also be switched off by itself. */
-  const PUBLISHED_ONLY = { noise: "fit", cell_shape: false, turn_perq: false, swim_turning: false, tumbles: false, swim_axial: false,
+   * the cells, the amplitude checks and the window corrections. Each can also be switched off by itself.
+   * opts.turn_joint (on by default, elongated cells only, with turn_perq): the share of swimmers is fitted together with
+   * the turning of the cells, see JOINT; off, the share is fitted first and then kept. */
+  const PUBLISHED_ONLY = { noise: "fit", cell_shape: false, turn_perq: false, turn_joint: false, swim_turning: false, tumbles: false, swim_axial: false,
     D_from_cells: false, D_hint: 0, share_from_amplitude: false, amplitude_floor: false, amplitude_limits: false, depth: false, window_fix: false };
   function* analyse(movie, opts) {
     if (opts.published_only === true) opts = Object.assign({}, opts, PUBLISHED_ONLY);
@@ -749,6 +753,15 @@
     // curves alone cannot tell the share (a smaller share with a larger amplitude fits as well), but the plateau of
     // each curve over the whole amplitude from the mean power can
     const Dh = opts.D_hint > 0 ? opts.D_hint : opts.D_from_cells === true && movie.truth && movie.truth.D_um2_s > 0 ? movie.truth.D_um2_s : 0;
+    // elongated cells: the share of swimmers is fitted together with the turning (its share b at each q), with A held only
+    // by the mean power (no ceiling from the variance in time, stillAB). Fitted before the turning and then kept, the share
+    // absorbed it, and small shares of swimmers were missed (10 % in 3D and 20 % on the glass: hardly ever found; now almost always).
+    // As this fit is freer, it must be STILL_RATIO times better than cells that do not swim (1.1 times for the others). Tests
+    // on 48 new movies per case in 2026: spread of the speeds within 15 % when 30 % or more swim, but 3D without tumbles
+    // 15 to 16 % low at 30 and 60 %
+    const JOINT = opts.turn_joint !== false && opts.turn_perq !== false && !turns && !!(movie.info && movie.info.particle && movie.info.particle.oriented);
+    const STILL_RATIO = JOINT ? 2 : 1.1;
+    if (JOINT) rows.forEach(function (r) { r.joint = true; });
     D_LIMITS = Dh > 0 ? [Dh / 5, 5 * Dh] : null;
     ROT = kind === "2d" ? 4 : 6;
     // size of the cells for the swimmer model (elongated cells only): given, or those of the movie (known to the
@@ -862,23 +875,23 @@
           const st = { v: swim.v_um_s, alpha: Math.max(0.05, swim.alpha), spread: swim.spread, D: swim.D_um2_s, Dr: 0.3, Ds: swim.swim_dr_s, Lt: swim.tumble_hz };
           // D_R from the size of the rods and the viscosity, as D (opts.Dr_hint, or the bulk value when D_from_cells)
           const DrH = opts.Dr_hint > 0 ? opts.Dr_hint : opts.D_from_cells === true && movie.truth && movie.truth.D_r_s > 0 ? movie.truth.D_r_s : 0;
-          const fxT = Object.assign(swim.D_fixed ? { D: swim.D_um2_s } : {}, DrH > 0 ? { Dr: DrH } : {}, { b: "q" }, opts.turn_alpha === "free" ? shareFix : { alpha: swim.alpha });
+          const fxT = Object.assign(swim.D_fixed ? { D: swim.D_um2_s } : {}, DrH > 0 ? { Dr: DrH } : {}, { b: "q" }, JOINT || opts.turn_alpha === "free" ? shareFix : { alpha: swim.alpha });
           let g = fitSwimGlobal(kind, taus, used, st, fxT);
           // (with the swimmers' turning free, also from no turning: the cost has a second valley there)
           if (SWIM_DS_FREE) { const g0 = fitSwimGlobal(kind, taus, used, st, Object.assign({ Ds: DRS, Lt: 0 }, fxT)); if (g0.cost < g.cost) g = g0; }
           if (g.cost < 0.95 * swim.cost) { if (swim.D_fixed) { g.D_fixed = true; g.cost_free_D = swim.cost_free_D; } g.cost_no_turn = swim.cost; swim = g; }
         }
         // cells that do not swim at all (rods also fade as they turn, share b at rate 6 D_R): if this describes the data
-        // about as well, no swimming is found (the swimmer model alone mistakes the turning of still rods for slow swimmers)
+        // about as well (cost within STILL_RATIO), no swimming is found (the swimmer model alone mistakes the turning of still rods for slow swimmers)
         const still = quick && !prev.noSwim ? null : fitStill(taus, used, quick ? { v: swim.v_um_s, spread: swim.spread, D: prev.head.D_um2_s, Dr: prev.head.D_r_s || 0.3, noTurn: !elongated } : { v: swim.v_um_s, spread: swim.spread, D: Dh > 0 ? Dh : 0.3, Dr: 0.3, noTurn: !elongated });
         if (still) swim.cost_still = still.cost;
         if (quick && prev.noSwim) { still.no_swim = true; still.perq = []; swim = still; }
         else if (!quick)
         // also when the swimmer fit itself finds next to no swimmers, or a small share of "swimmers" whose rates hardly grow
-        // with q (log-log slope under 0.5: rods that turn, not cells that swim)
+        // with q (log-log slope under 0.5: rods that turn, not cells that swim; not needed, and not used, with JOINT)
         // (or "swimmers" far faster than any rate in the data: v above 15 times the largest rate / q of the compressed fits;
       // v0, their mean, is no measure of that when the curves rise in two steps)
-        if (still.cost <= 1.1 * swim.cost || swim.alpha < 0.05 || (comp.slope < 0.5 && swim.alpha < 0.3) || swim.v_um_s > 15 * comp.v_rate_max_um_s || swim.v_um_s < 0.3 * comp.v0_um_s) { still.no_swim = true; still.cost_swim = swim.cost; still.perq = []; swim = still; }
+        if (still.cost <= STILL_RATIO * swim.cost || swim.alpha < 0.05 || (!JOINT && comp.slope < 0.5 && swim.alpha < 0.3) || swim.v_um_s > 15 * comp.v_rate_max_um_s || swim.v_um_s < 0.3 * comp.v0_um_s) { still.no_swim = true; still.cost_swim = swim.cost; still.perq = []; swim = still; }
         // per-q speed and fraction with spread and D fixed: the speed should not depend on q
         if (!swim.no_swim && !quick) swim.perq = used.map(function (r, j) {
           const g = fitSwimGlobal(kind, taus, [r], { v: swim.v_um_s, alpha: swim.alpha, spread: swim.spread, D: swim.D_um2_s, Ds: swim.swim_dr_s, Lt: swim.tumble_hz }, { spread: swim.spread, D: swim.D_um2_s, b: bOf(swim, j), Dr: swim.D_r_s });
@@ -1095,7 +1108,7 @@
              fits: fits, share_from_amplitude: alphaDirect, head: head ? { no_swim: head.no_swim === true, D_fixed: head.D_fixed === true, v_um_s: head.no_swim ? null : head.v_um_s, alpha: head.alpha, spread: head.spread, D_um2_s: head.D_um2_s, turn_share: head.turn_share, turn_perq: head.kind === "still" || head.turn_perq === true, turn_b: head.ab ? head.ab.map(function (x) { return x.b === undefined ? head.turn_share : x.b; }) : null, D_r_s: head.D_r_s, v_rel_err: jk && jk.v !== null && head.v_um_s > 0 ? jk.v / head.v_um_s : head.v_rel_err, alpha_err: jk ? jk.alpha : head.alpha_err, spread_err: jk ? jk.spread : head.spread_err, D_err: jk ? jk.D : null, stroke_um_err: jk && head === swimStrokeFit ? jk.stroke_um : null, stroke_hz_err: jk && head === swimStrokeFit ? jk.stroke_hz : null, err_from: jk ? "jackknife" : "fit", jackknife: jk, stroke_um: head === swimStrokeFit ? head.stroke_um : null, stroke_hz: head === swimStrokeFit ? head.stroke_hz : null, perq: head.perq } : null,
              window: { q_lo_per_um: S.q_lo_per_um, q_hi_per_um: S.q_hi_per_um, q_opt_per_um: S.q_opt_per_um, q_nyq_per_um: S.q_nyq_per_um, gamma_lo_hz: S.gamma_lo_hz, gamma_hi_hz: S.gamma_hi_hz },
              rows: rows.map(function (r) { return { bin: r.bin, q_per_um: r.q, A: r.A, B: r.B, gamma_hz: r.gamma_hz, beta_free: r.beta_free, gamma_free_hz: r.free.gamma_hz, lnGamma_se: r.lnGamma_se, reason: r.reason }; }),
-             compressed: comp, fast: fast, collapse: collapse, noise_B: noiseB, windowing: !!S.window, swim: strip(swim), swim_depth: strip(swimDepth), swim_stroke: strip(swimStrokeFit), pv: pv, master: master };
+             compressed: comp, fast: fast, collapse: collapse, noise_B: noiseB, windowing: !!S.window, swim: strip(swim), swim_depth: strip(swimDepth), swim_stroke: strip(swimStrokeFit), pv: pv, master: master, still_ratio: STILL_RATIO };
   }
 
   function strip(g) { if (!g) return null; const o = Object.assign({}, g); delete o.ab; if (o.no_swim) o.v_um_s = null; return o; }
