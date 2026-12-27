@@ -32,7 +32,13 @@ Do not edit `_site/` (generated, not committed) or the pages in `static/ddm/`
 For any change to the DDM pages (`ddm/`, `static/ddm/`):
 
 1. Make the change, rebuild (see above) and run the tests (listed in `CLAUDE.md`
-   under "DDM pages").
+   under "DDM pages"). For `test-text.js`, Playwright and its browser are in
+   `~/.venvs/website-tests` on Roberto's Mac (not in the global npm folder):
+
+   ```
+   python3 ddm/build.py --preview && PLAYWRIGHT_BROWSERS_PATH=~/.venvs/website-tests/browsers NODE_PATH=~/.venvs/website-tests/node_modules node ddm/test-text.js
+   ```
+
 2. Start a Codex helper with T3 Code's `delegate_task`, in this same folder
    (`isolation: "shared"`), so that it sees changes not yet committed. Give it
    the full task: it cannot see the conversation. Ask it to report the folder
