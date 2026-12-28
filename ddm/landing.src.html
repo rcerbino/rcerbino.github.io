@@ -5,8 +5,9 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&display=swap">
 <script>
 /* links shared before the DDM pages split (rcerbino.github.io/ddm/#student and the like) pointed at the sizing page:
-   send them on to it, with the same reader level or anchor. #main is this page's own "Skip to the content" link: stay here */
-if (location.hash.length > 1 && location.hash !== "#main") location.replace("sizing/" + location.hash);
+   send them on to it, with the same reader level or anchor. This page's own anchors stay here: #main (the "Skip to the content" link) and the
+   three groups of cards */
+if (location.hash.length > 1 && !/^#(main|start|classic|advanced)$/.test(location.hash)) location.replace("sizing/" + location.hash);
 </script>
 <style>
   [hidden] { display: none !important; }
@@ -172,7 +173,7 @@ footer.site { border-top: 1px solid var(--rule); padding-block: 1.25rem 2rem; fo
     <nav class="langs" aria-label="Language"><span aria-current="true" lang="en">English</span><a href="it/" hreflang="it" lang="it">Italiano</a><a href="de/" hreflang="de" lang="de">Deutsch</a></nav>
     <p class="eyebrow">Differential dynamic microscopy</p>
     <h1>DDM, hands on</h1>
-    <p class="lede"><a href="https://en.wikipedia.org/wiki/Differential_dynamic_microscopy">Differential dynamic microscopy</a> (DDM), introduced in 2008 (R. Cerbino and V. Trappe, <a href="https://doi.org/10.1103/PhysRevLett.100.188102">Phys. Rev. Lett. 100, 188102</a>), turns an ordinary microscope movie into a light scattering experiment: it measures how fast the patterns of each size in the image fade, without following any single particle or cell. From those rates follow sizes, speeds and much more. Each page below simulates an experiment in your browser and takes you through the whole analysis, from the raw movie to the result.</p>
+    <p class="lede"><a href="https://en.wikipedia.org/wiki/Differential_dynamic_microscopy">Differential dynamic microscopy</a> (DDM), introduced in 2008 (R. Cerbino and V. Trappe, <a href="https://doi.org/10.1103/PhysRevLett.100.188102">Phys. Rev. Lett. 100, 188102</a>), turns an ordinary microscope movie into a light scattering experiment: it measures how fast the patterns of each size in the image fade, without following any single particle or cell. Sizes, speeds and much more follow from those rates. Each page below simulates an experiment in your browser and takes you through the whole analysis, from the raw movie to the result.</p>
     <p class="start-here">New here? <a href="sizing/#try-double">Try doubling the bead size</a>: predict how the curves move, then watch the page check it. Teaching DDM? <a href="exercises/">Exercises with model answers</a> for every page, printable.</p>
     <button type="button" class="anim-toggle" aria-pressed="false"><span class="l-pause">Pause the animations</span><span class="l-play" hidden>Play the animations</span></button>
   </section>
@@ -328,7 +329,7 @@ footer.site { border-top: 1px solid var(--rule); padding-block: 1.25rem 2rem; fo
         <text class="lab" x="54" y="97" text-anchor="middle">q (log)</text><text class="lab sm" x="15" y="97">wide</text><text class="lab sm" x="94" y="97" text-anchor="end">fine</text>
         <text class="lab" x="8" y="48" text-anchor="middle" transform="rotate(-90 8 48)">rate (log)</text>
       </svg></div>
-        <figcaption><b>Infer the physical properties</b>Compare how strongly each pattern appears and how it changes over time. A model connects these measurements to particle size, swimming speed, drift, material response or collective motion. The sketch shows one example: the rate of each pattern size (q, larger for finer patterns), whose slope tells diffusion (2) from swimming (1).</figcaption></figure>
+        <figcaption><b>Infer the physical properties</b>Compare how strongly each pattern appears and how it changes over time. A model connects these measurements to particle size, swimming speed, drift, material response or collective motion. The sketch shows one example: the rate of each pattern size (q, larger for finer patterns), with slope 2 for diffusion and slope 1 for straight swimming.</figcaption></figure>
     </div>
   </section>
 

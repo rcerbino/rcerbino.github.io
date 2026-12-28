@@ -323,7 +323,7 @@ footer.site { border-top: 1px solid var(--rule); font-family: var(--sans); font-
       <nav class="ddm-switch" aria-label="DDM pages"><a href="../">All DDM applications</a><span class="sw-group"><b class="sw-label">Start:</b><a href="../sizing/">Sizing particles</a></span><span class="sw-group"><b class="sw-label">Classic:</b><a href="../swimmers/">Swimming cells</a><a href="../drift/">Drifting particles</a><a href="../rheology/">Liquid or solid</a></span><span class="sw-group"><b class="sw-label">Advanced:</b><a href="../crowded/">Crowded particles</a><a href="../proteins/">Proteins</a><a href="../shear/">Sheared materials</a><span aria-current="page">Moving tissues</span></span></nav>
       <h1>Is this tissue jammed, flowing or flocking?</h1>
       <p class="lede">Epithelial cells packed into a sheet can be stuck, each caged by its neighbours, like a solid; they can flow past each other, like a liquid; or they can all set off in the same direction, as a flock. A time-lapse movie of their stained nuclei tells which, without following any cell. Here you can check what differential dynamic microscopy (DDM) finds on simulated monolayers (Giavazzi et al. 2017, 2018).</p>
-      <p class="start-here"><a href="#try-sweep">Try this first</a>: let the cells steer towards where they are pushed. Does the sheet become more fluid or more solid? Predict, then watch the page check it.</p>
+      <p class="start-here"><a href="#try-flock">Try this first</a>: let the cells steer towards where they are pushed. Does the sheet become more fluid or more solid? Predict, then watch the page check it.</p>
       <fieldset class="levels">
         <legend>How deep do you want to go?</legend>
         <div class="level-opts" role="radiogroup">
@@ -474,7 +474,7 @@ img_seq = fd.read_images(file_names)      # one frame every few minutes</pre>
             <div class="legend" id="curves-legend"></div>
           </figure>
           <details class="numbers" id="curves-numbers"><summary>The numbers behind this chart: how much of each pattern is left against the delay</summary><div></div></details>
-          <div class="predict" data-predict="flock" data-right="moves">
+          <div class="predict" id="try-flock" data-predict="flock" data-right="moves">
             <div class="q">Predict first: the sheet on the bench is jammed. Now each cell also turns, little by little, towards the direction it is being pushed in. What happens?</div>
             <div class="btns"><button type="button" data-guess="moves">The sheet sets off as one block</button><button type="button" data-guess="melts">The sheet melts and flows</button><button type="button" data-guess="nothing">Nothing changes</button></div>
             <div class="a" hidden><span class="verdict"></span> It sets off as one block. Neighbours push each other, so they soon steer the same way, and the whole sheet starts to crawl in one direction: a flock. Within it the cells stay caged, even more firmly than before, because their neighbours now move with them: a flocking solid, as Giavazzi et al. (2018) found in their model, where alignment promotes solidification. The bench now runs with alignment; the dotted lines keep the earlier run.</div>
@@ -554,7 +554,7 @@ kww = lambda t, G, b: np.exp(-(G * t) ** b)
         <p class="takeaway"><b>What this step gives:</b> whether the sheet moves as a whole, how fast, and whether its cells rearrange: jammed, fluid, flocking solid or flocking liquid.</p>
         <details class="math" data-open-at="researcher">
           <summary>The math: order and state</summary>
-          <p><b>Order.</b> &psi;<sup>2</sup> = |<b>V</b>|<sup>2</sup> &Delta;<i>t</i><sup>2</sup> / &lang;&Delta;<i>r</i><sup>2</sup>&rang;<sub>lab</sub> at the shortest delay where the lab-frame displacement is measured: the share of each cell's motion that the motion of the whole sheet explains, 1 for a sheet moving as one block and 0 without a common motion; it plays the part of the polar order parameter of the simulation (the mean of the unit vectors of the cells' velocities). <b>State.</b> A flock when &psi; &gt; 0.5 and |<b>V</b>| is above three times its uncertainty; solid when the displacement relative to the sheet stays below a tenth of a cell's area (about a third of its diameter) over the delays the movie holds, liquid otherwise. <b>Reach.</b> At the lowest <i>q</i> of the band, <i>f</i> = 0.1 means &lang;&Delta;<i>r</i><sup>2</sup>&rang; = 9.2 / <i>q</i><sup>2</sup>, about 25 &micro;m<sup>2</sup> here: beyond, the page only says that the cells move more. <b>What the page does not fix.</b> Near the end of its reach the Gaussian inversion reads low in a flowing sheet, whose displacements have long tails: in a flocking liquid our tests read 10 &micro;m<sup>2</sup> where the cells had moved 34. Below about 5 &micro;m<sup>2</sup> it was within 20 % in every state. <b>Nuclei, edges or both.</b> "Images analysed" runs the same analysis on the cell edges drawn from the nuclei (step 8), or on both. In our tests the states and the velocity of the sheet came out the same from all three; the edges read the displacement higher at the shortest delays (in the jammed sheet 0.35 &micro;m<sup>2</sup> in half an hour against 0.18 simulated, 2.4 against 2.2 in three hours), because a corner of the network, set by three nuclei, moves more than each of them. Seen together, nuclei and edges cancel at the spacing of neighbours, where the edges are half a period from the nuclei, so the peak of <i>A</i> is looked for among patterns 0.6 to 2 cells wide.</p>
+          <p><b>Order.</b> &psi;<sup>2</sup> = |<b>V</b>|<sup>2</sup> &Delta;<i>t</i><sup>2</sup> / &lang;&Delta;<i>r</i><sup>2</sup>&rang;<sub>lab</sub> at the shortest delay where the lab-frame displacement is measured: the share of each cell's motion that the motion of the whole sheet explains, 1 for a sheet moving as one block and 0 without a common motion; it plays the part of the polar order parameter of the simulation (the mean of the unit vectors of the cells' velocities). <b>State.</b> A flock when &psi; &gt; 0.5 and |<b>V</b>| is above three times its uncertainty; solid when the displacement relative to the sheet stays below a tenth of a cell's area (about a third of its diameter) over the delays the movie holds, liquid otherwise. <b>Reach.</b> At the lowest <i>q</i> of the band, <i>f</i> = 0.1 means &lang;&Delta;<i>r</i><sup>2</sup>&rang; = 9.2 / <i>q</i><sup>2</sup>, about 25 &micro;m<sup>2</sup> here: beyond, the page only says that the cells move more. <b>What the page does not fix.</b> Near the end of its reach the Gaussian inversion reads low in a flowing sheet, whose displacements have long tails: in a flocking liquid our tests read 10 &micro;m<sup>2</sup> where the simulated value was 34. Below about 5 &micro;m<sup>2</sup> it was within 20 % in every state. <b>Nuclei, edges or both.</b> "Images analysed" runs the same analysis on the cell edges drawn from the nuclei (step 8), or on both. In our tests the states and the velocity of the sheet came out the same from all three; the edges read the displacement higher at the shortest delays (in the jammed sheet 0.35 &micro;m<sup>2</sup> in half an hour against 0.18 simulated, 2.4 against 2.2 in three hours), because a corner of the network, set by three nuclei, moves more than each of them. Seen together, nuclei and edges cancel at the spacing of neighbours, where the edges are half a period from the nuclei, so the peak of <i>A</i> is looked for among patterns 0.6 to 2 cells wide.</p>
           <p>In Python, with the azimuthal average <code>aa</code> of fastDDM and <code>A</code>, <code>B</code> as above:</p>
           <pre class="code">import numpy as np
 f = 1 - (aa.data - B[:, None]) / A[:, None]          # q x delays
@@ -668,13 +668,13 @@ pairs = {tuple(sorted(p)) for p in vor.ridge_points}   # neighbours</pre>
     <h2 id="h-adds">What this page adds to the published methods</h2>
     <p class="prose">Giavazzi et al. (2018) measured the mean squared displacement of cells in confluent monolayers with DDM, from the intermediate scattering function as a Gaussian at the wave vectors where the structure factor of the nuclei is close to 1, in the frame of the microscope. The step below is not in the papers we cite: we added it while testing the page against its own simulations, and it may exist elsewhere. At the "Addict" level it can be switched off, and the result table shows a baseline: the published steps alone, as implemented here, on the same movie. This baseline is one implementation of the published steps, run on movies from this page's own simulation: it shows what each added step changes here, not how the published method performs in general.</p>
     <ul class="adds">
-      <li><b>Motion relative to the sheet.</b> The path of the whole sheet from the phase of the widest patterns (as in phase differential microscopy), and every frame moved back by it before the structure function, so that the displacement is that of each cell relative to its neighbours. <span class="where">Step 7. Without it, the flocking solid of the bench, moving at 7 &micro;m/h, read as a flocking liquid in our tests: in an hour its cells seemed to move 6 &micro;m<sup>2</sup>, where relative to the sheet they moved 1.3.</span></li>
+      <li><b>Motion relative to the sheet.</b> The path of the whole sheet from the phase of the widest patterns (as in phase differential microscopy), and every frame moved back by it before the structure function, so that the displacement is that of each cell relative to its neighbours. <span class="where">Step 7. Without it, the flocking solid of the bench, moving at 7 &micro;m/h, read as a flocking liquid in our tests: the mean squared displacement of its cells in an hour read 6 &micro;m<sup>2</sup>, against 1.3 relative to the sheet.</span></li>
     </ul>
   </section>
 
   <section class="wrap further" id="glossary" aria-labelledby="h-glossary">
     <h2 id="h-glossary">Glossary</h2>
-    <dl class="glossary"><dt>Numerical aperture (NA)</dt><dd>How wide a cone of light the objective collects, or the condenser sends: n sin(half-angle). A larger NA resolves finer details and keeps a thinner layer in focus.</dd><dt>Wave vector q</dt><dd>Describes a stripe pattern of the image: q = 2&pi; divided by the stripe spacing, in &micro;m<sup>-1</sup>. Not the wave number of the light, k = 2&pi;n/&lambda;.</dd><dt>Structure function d(q, &Delta;t)</dt><dd>The average strength of pattern q in the difference of two frames taken &Delta;t apart.</dd><dt>Amplitude A and noise B</dt><dd>A(q): how much pattern q changes once the sample has fully renewed it. B: what the camera noise adds, at every delay.</dd><dt>Intermediate scattering function f(q, &Delta;t)</dt><dd>How much of pattern q is still there after a delay &Delta;t: 1, all of it; 0, gone.</dd><dt>Hydrodynamic radius</dt><dd>The radius of a sphere that would diffuse as the particle or protein does (Stokes-Einstein relation).</dd><dt>Self and collective diffusion</dt><dd>Self: how one particle wanders among the others. Collective: how ripples in the number of particles even out.</dd><dt>Mean squared displacement</dt><dd>The average of the squared distance the particles travel in a given time.</dd><dt>Storage and loss moduli G', G''</dt><dd>How elastic and how viscous a material is, at an angular frequency &omega; (rad/s; the frequency in hertz is &omega;/2&pi;).</dd><dt>Molar mass M</dt><dd>The mass of one mole of a protein, in g/mol; a protein of 148 kDa has M = 148 000 g/mol.</dd><dt>Second virial coefficient</dt><dd>How two molecules interact, on balance: B<sub>2</sub> per pair of molecules (a volume), A<sub>2</sub> = B<sub>2</sub>N<sub>A</sub>/M<sup>2</sup> per gram (mol mL/g<sup>2</sup>), with N<sub>A</sub> Avogadro's number. Positive: they keep apart; negative: they attract.</dd><dt>Diffusion interaction parameter k<sub>D</sub></dt><dd>How fast collective diffusion changes with the concentration: D = D<sub>0</sub>(1 + k<sub>D</sub>c). It holds the interactions and the drag of neighbours through the liquid.</dd></dl>
+    <dl class="glossary"><dt>Numerical aperture (NA)</dt><dd>How wide a cone of light the objective collects, or the condenser sends: n sin(half-angle). A larger NA resolves finer details and keeps a thinner layer in focus.</dd><dt>Wave vector q</dt><dd>Describes a stripe pattern of the image: q = 2&pi; divided by the stripe spacing, in &micro;m<sup>-1</sup>. Not the wave number of the light, k = 2&pi;n/&lambda;.</dd><dt>Structure function d(q, &Delta;t)</dt><dd>The average strength of pattern q in the difference of two frames taken &Delta;t apart.</dd><dt>Amplitude A and noise B</dt><dd>A(q): how much pattern q changes once the sample has fully renewed it. B: what the camera noise adds, at every delay.</dd><dt>Intermediate scattering function f(q, &Delta;t)</dt><dd>How much of pattern q is still there after a delay &Delta;t: 1, all of it; 0, gone.</dd><dt>Hydrodynamic radius</dt><dd>The radius of a sphere that would diffuse as the particle or protein does (Stokes-Einstein relation).</dd><dt>Self and collective diffusion</dt><dd>Self: how one particle wanders among the others. Collective: how ripples in the number of particles even out.</dd><dt>Mean squared displacement</dt><dd>The average of the squared distance the particles travel in a given time.</dd><dt>Storage and loss moduli G', G''</dt><dd>How elastic and how viscous a material is, at an angular frequency &omega; (rad/s; the frequency in hertz is &omega;/2&pi;).</dd><dt>Molar mass M</dt><dd>The mass of one mole of a protein, in g/mol; a protein of 148 kDa has M = 148 000 g/mol.</dd><dt>Second virial coefficient</dt><dd>How two molecules interact, on balance: B<sub>2</sub> per pair of molecules (a volume), A<sub>2</sub> = B<sub>2</sub>N<sub>A</sub>/M<sup>2</sup> per gram (mol mL/g<sup>2</sup>), with N<sub>A</sub> Avogadro's number. Positive: they keep apart; negative: they attract.</dd><dt>Diffusion interaction parameter k<sub>D</sub></dt><dd>How fast collective diffusion changes with the concentration: D = D<sub>0</sub>(1 + k<sub>D</sub>c). It reflects both the interactions and the drag of neighbours through the liquid.</dd></dl>
   </section>
 
   <section class="wrap further" aria-labelledby="h-about">
@@ -3198,13 +3198,14 @@ html { scroll-padding-top: 3.5rem; }   /* set from the height of the strip by th
   function pickDefaultSelection() {
     const res = cache.res, n = cache.movie.n, b = res.bins.length ? res.bins[0] : Math.round(res.band.q_peak * res.L_um / (2 * Math.PI)) || 10;
     if (!sel || Math.hypot(sel.kx, sel.ky) > n / 2) sel = { kx: Math.max(1, Math.round(b * Math.cos(0.5))), ky: Math.max(1, Math.round(b * Math.sin(0.5))) };
+    matchSliders();
   }
   function drawStripes() {
     const n = cache.movie.n, c = $("stripes"); if (c.width !== n) { c.width = n; c.height = n; }
     const ctx = c.getContext("2d"), img = ctx.createImageData(n, n), d = img.data;
     for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) { const v = 128 + 110 * Math.cos(2 * Math.PI * (sel.kx * x + sel.ky * (n - 1 - y)) / n), p = 4 * (y * n + x); d[p] = d[p + 1] = d[p + 2] = v; d[p + 3] = 255; }
     ctx.putImageData(img, 0, 0);
-    const k = Math.hypot(sel.kx, sel.ky), q = 2 * Math.PI * k / cache.movie.L_um, spacing = cache.movie.L_um / k, ang = ((Math.round(Math.atan2(sel.ky, sel.kx) * 180 / Math.PI) % 180) + 180) % 180;
+    const k = Math.hypot(sel.kx, sel.ky), q = 2 * Math.PI * k / cache.movie.L_um, spacing = cache.movie.L_um / k, ang = pickAngle(sel.kx, sel.ky);
     let txt = "Stripe spacing <b>" + fmtSig(spacing, 2) + " " + MU + "m</b>, " + fmtSig(spacing / state.cell_um, 2) + " cells";
     if (level !== "curious") txt += ", q = <b>" + q.toFixed(2) + " " + MU + "m<sup>-1</sup></b>, direction " + ang + "&deg;";
     const b = Math.round(k), r = cache.res.rows.find(function (x) { return x.b === b; });
@@ -3259,17 +3260,30 @@ html { scroll-padding-top: 3.5rem; }   /* set from the height of the strip by th
     for (let k = 0; k < m * m; k++) { const col = f[k] !== null ? divColor(f[k]) : greyC, p = 4 * k; d[p] = col[0]; d[p + 1] = col[1]; d[p + 2] = col[2]; d[p + 3] = 255; }
     ctx.putImageData(img, 0, 0);
   }
-  function setPick() {
-    if (!cache.res) return;
+  // the pattern the two sliders stand for: the pixel of the map nearest to their setting
+  function sliderPick() {
     const k = +$("pick-k").value, a = +$("pick-a").value * Math.PI / 180;
     let kx = Math.round(k * Math.cos(a)), ky = Math.round(k * Math.sin(a)); if (kx === 0 && ky === 0) kx = 1;
-    sel = { kx: kx, ky: ky }; fromSlider = true; drawMapOverlay(); drawStripes();
-  }  let fromSlider = false;
+    return { kx: kx, ky: ky };
+  }
+  // direction from 0 to 179 degrees, as on the slider: a pattern and its mirror image are the same
+  function pickAngle(kx, ky) { return ((Math.round(Math.atan2(ky, kx) * 180 / Math.PI) % 180) + 180) % 180; }
+  function setPick() {
+    if (!cache.res) return;
+    sel = sliderPick(); drawMapOverlay(); drawStripes();
+  }  // Keep the sliders and the picked pattern together. Several settings of the sliders stand for the same pixel: while they
+  // stand for the picked one (or its mirror image) they keep their value, so that small steps add up and a redraw changes
+  // nothing. Otherwise they move to the pattern, which moves to the pixel they can reach.
+  function matchSliders() {
+    const pk = $("pick-k"), pa = $("pick-a"), same = function (s) { return Math.abs(s.kx * sel.ky - s.ky * sel.kx) === 0 && Math.hypot(s.kx, s.ky) === Math.hypot(sel.kx, sel.ky); };
+    pk.max = Math.floor(cache.movie.n / 2) - 1;
+    if (same(sliderPick())) return;
+    pk.value = Math.round(Math.hypot(sel.kx, sel.ky)); pa.value = pickAngle(sel.kx, sel.ky);
+    const s = sliderPick(), side = s.kx * sel.kx + s.ky * sel.ky < 0 ? -1 : 1;
+    sel = { kx: side * s.kx, ky: side * s.ky };
+  }
   function syncPick() {
-    const n = cache.movie.n, k = Math.hypot(sel.kx, sel.ky), deg = ((Math.round(Math.atan2(sel.ky, sel.kx) * 180 / Math.PI) % 180) + 180) % 180, pk = $("pick-k"), pa = $("pick-a");
-    pk.max = Math.floor(n / 2) - 1;
-    if (!fromSlider) { pk.value = Math.round(k); pa.value = deg; }
-    fromSlider = false;
+    const k = Math.hypot(sel.kx, sel.ky), deg = pickAngle(sel.kx, sel.ky), pk = $("pick-k"), pa = $("pick-a");
     pk.setAttribute("aria-valuetext", "stripe spacing " + fmtSig(cache.movie.L_um / k, 2) + " micrometres"); pa.setAttribute("aria-valuetext", deg + " degrees");
   }
   function onMapClick(ev) {
@@ -3277,7 +3291,11 @@ html { scroll-padding-top: 3.5rem; }   /* set from the height of the strip by th
     const ov = $("map-ov"), rect = ov.getBoundingClientRect(), n = cache.movie.n;
     const X = Math.floor((ev.clientX - rect.left) / rect.width * n), Y = Math.floor((ev.clientY - rect.top) / rect.height * n);
     const kx = X - n / 2, ky = n / 2 - Y; if (kx === 0 && ky === 0) return;
-    sel = { kx: kx, ky: ky }; drawMapOverlay(); drawStripes();
+    // a click sets the sliders and takes the pattern they stand for, so that the two always agree: a click in a corner,
+    // beyond the finest stripes of the slider, gives the finest stripes in that direction
+    $("pick-k").value = Math.round(Math.hypot(kx, ky)); $("pick-a").value = pickAngle(kx, ky);
+    const s = sliderPick(), side = s.kx * kx + s.ky * ky < 0 ? -1 : 1;     // the mark stays on the side clicked
+    sel = { kx: side * s.kx, ky: side * s.ky }; drawMapOverlay(); drawStripes();
   }
 
 
@@ -3742,7 +3760,7 @@ html { scroll-padding-top: 3.5rem; }   /* set from the height of the strip by th
     h += '<p class="small" style="margin:0">' + s + ' As simulated: ' + trueState() + ', sheet at ' + fmtSig(Vt, 2) + ' ' + MU + 'm/h, order ' + fmtSig(t.order, 2) + '.</p>';
     h += '<span class="chip ' + v.cls + '">' + v.text + '</span>';
     if (borderline) h += ' <span class="chip warn">Close to the line between solid and fluid: this movie cannot decide</span>';
-    h += '<p class="small" style="margin:0.4rem 0 0">Displacements are read from the patterns as if they were Gaussian. Accessible measurement range: about ' + fmtSig(res.msd_min_um2, 2) + ' to ' + fmtSig(reachHi, 2) + ' ' + MU + 'm' + SQ + '. Accuracy: within about 20 % below 5 ' + MU + 'm' + SQ + ' in our tests; toward the top of the range they read low in a flowing sheet (in a flocking liquid, 10 ' + MU + 'm' + SQ + ' where the cells had moved 34), and beyond it the page gives only a lower bound.</p>';
+    h += '<p class="small" style="margin:0.4rem 0 0">Displacements are read from the patterns as if they were Gaussian. Accessible measurement range: about ' + fmtSig(res.msd_min_um2, 2) + ' to ' + fmtSig(reachHi, 2) + ' ' + MU + 'm' + SQ + '. Accuracy: within about 20 % below 5 ' + MU + 'm' + SQ + ' in our tests; toward the top of the range they read low in a flowing sheet (in a flocking liquid, 10 ' + MU + 'm' + SQ + ' where the simulated value was 34), and beyond it the page gives only a lower bound.</p>';
     if (level !== "curious") {
       const at1 = function (taus, msd) { let b = null; taus.forEach(function (x, i) { if (msd[i] > 0 && (b === null || Math.abs(Math.log(x)) < Math.abs(Math.log(taus[b])))) b = i; }); return b !== null && Math.abs(Math.log(taus[b])) < 0.3 ? fmtSig(msd[b], 2) : "-"; };
       const row = function (cls, name, st, m1, vv, ps, note) { return '<tr class="' + cls + '"><th scope="row">' + name + (note ? '<span class="note">' + note + '</span>' : '') + '</th><td>' + st + '</td><td>' + m1 + '</td><td>' + vv + '</td><td>' + ps + '</td></tr>'; };

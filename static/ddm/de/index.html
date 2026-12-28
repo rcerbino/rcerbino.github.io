@@ -13,8 +13,9 @@
 <link rel="stylesheet" href="../../css/fonts.css">
 <script>
 /* links shared before the DDM pages split (rcerbino.github.io/ddm/#student and the like) pointed at the sizing page:
-   send them on to it, with the same reader level or anchor. #main is this page's own "Skip to the content" link: stay here */
-if (location.hash.length > 1 && location.hash !== "#main") location.replace("../sizing/" + location.hash);
+   send them on to it, with the same reader level or anchor. This page's own anchors stay here: #main (the "Skip to the content" link) and the
+   three groups of cards */
+if (location.hash.length > 1 && !/^#(main|start|classic|advanced)$/.test(location.hash)) location.replace("../sizing/" + location.hash);
 </script>
 <style>
   [hidden] { display: none !important; }
@@ -334,7 +335,7 @@ footer.site { border-top: 1px solid var(--rule); padding-block: 1.25rem 2rem; fo
         <text class="lab" x="54" y="97" text-anchor="middle">q (log)</text><text class="lab sm" x="15" y="97">breit</text><text class="lab sm" x="94" y="97" text-anchor="end">fein</text>
         <text class="lab" x="8" y="48" text-anchor="middle" transform="rotate(-90 8 48)">Rate (log)</text>
       </svg></div>
-        <figcaption><b>Die physikalischen Eigenschaften ableiten</b>Vergleichen Sie, wie stark jedes Muster erscheint und wie es sich mit der Zeit &auml;ndert. Ein Modell verbindet diese Messungen mit Teilchengr&ouml;&szlig;e, Schwimmgeschwindigkeit, Drift, Materialverhalten oder kollektiver Bewegung. Die Skizze zeigt ein Beispiel: die Rate jeder Mustergr&ouml;&szlig;e (q, gr&ouml;&szlig;er f&uuml;r feinere Muster), deren Steigung Diffusion (2) von Schwimmen (1) unterscheidet.</figcaption></figure>
+        <figcaption><b>Die physikalischen Eigenschaften ableiten</b>Vergleichen Sie, wie stark jedes Muster erscheint und wie es sich mit der Zeit &auml;ndert. Ein Modell verbindet diese Messungen mit Teilchengr&ouml;&szlig;e, Schwimmgeschwindigkeit, Drift, Materialverhalten oder kollektiver Bewegung. Die Skizze zeigt ein Beispiel: die Rate jeder Mustergr&ouml;&szlig;e (q, gr&ouml;&szlig;er f&uuml;r feinere Muster), mit Steigung 2 f&uuml;r Diffusion und 1 f&uuml;r geradliniges Schwimmen.</figcaption></figure>
     </div>
   </section>
 

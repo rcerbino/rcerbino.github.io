@@ -171,7 +171,7 @@ GLOSSARY = [
     ("Storage and loss moduli G', G''", "How elastic and how viscous a material is, at an angular frequency &omega; (rad/s; the frequency in hertz is &omega;/2&pi;)."),
     ("Molar mass M", "The mass of one mole of a protein, in g/mol; a protein of 148 kDa has M = 148 000 g/mol."),
     ("Second virial coefficient", "How two molecules interact, on balance: B<sub>2</sub> per pair of molecules (a volume), A<sub>2</sub> = B<sub>2</sub>N<sub>A</sub>/M<sup>2</sup> per gram (mol mL/g<sup>2</sup>), with N<sub>A</sub> Avogadro's number. Positive: they keep apart; negative: they attract."),
-    ("Diffusion interaction parameter k<sub>D</sub>", "How fast collective diffusion changes with the concentration: D = D<sub>0</sub>(1 + k<sub>D</sub>c). It holds the interactions and the drag of neighbours through the liquid."),
+    ("Diffusion interaction parameter k<sub>D</sub>", "How fast collective diffusion changes with the concentration: D = D<sub>0</sub>(1 + k<sub>D</sub>c). It reflects both the interactions and the drag of neighbours through the liquid."),
 ]
 
 

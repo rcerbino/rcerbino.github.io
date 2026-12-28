@@ -1211,6 +1211,7 @@
     const res = cache.res, n = cache.movie.n, pool = res.used.length ? res.used : res.fits;
     const f = pool[Math.floor(pool.length / 2)], b = f.bin;
     if (!sel || Math.hypot(sel.kx, sel.ky) > n / 2) sel = { kx: Math.max(1, Math.round(b * Math.cos(0.5))), ky: Math.max(1, Math.round(b * Math.sin(0.5))) };
+    matchSliders();
   }
   function selBin() { return Math.round(Math.hypot(sel.kx, sel.ky)); }
   function drawMap() {
@@ -1246,7 +1247,7 @@
     const ctx = c.getContext("2d"), img = ctx.createImageData(n, n), d = img.data;
     for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) { const v = 128 + 110 * Math.cos(2 * Math.PI * (sel.kx * x + sel.ky * (n - 1 - y)) / n), p = 4 * (y * n + x); d[p] = d[p + 1] = d[p + 2] = v; d[p + 3] = 255; }
     ctx.putImageData(img, 0, 0);
-    const k = Math.hypot(sel.kx, sel.ky), q = 2 * Math.PI * k / cache.movie.L_um, spacing = cache.movie.L_um / k, ang = Math.round(Math.atan2(sel.ky, sel.kx) * 180 / Math.PI);
+    const k = Math.hypot(sel.kx, sel.ky), q = 2 * Math.PI * k / cache.movie.L_um, spacing = cache.movie.L_um / k, ang = pickAngle(sel.kx, sel.ky);
     const f = cache.res.fits.find(function (ff) { return ff.bin === selBin(); });
     let txt = "Stripe spacing <b>" + fmtSig(spacing, 2) + " " + MU + "m</b>";
     if (level !== "curious") txt += ", q = <b>" + q.toFixed(2) + " " + MU + "m<sup>-1</sup></b>, direction " + ang + "&deg;";
@@ -1255,19 +1256,31 @@
     $("pick-out").innerHTML = txt; syncPick();
   }
   // the same choice from the keyboard: two sliders under the map, stripe spacing (wide to fine) and direction
-  function setPick() {
-    if (!cache.res) return;
+  // the pattern the two sliders stand for: the pixel of the map nearest to their setting
+  function sliderPick() {
     const k = +$("pick-k").value, a = +$("pick-a").value * Math.PI / 180;
     let kx = Math.round(k * Math.cos(a)), ky = Math.round(k * Math.sin(a)); if (kx === 0 && ky === 0) kx = 1;
-    sel = { kx: kx, ky: ky }; fromSlider = true; drawMapOverlay(); drawStripes(); drawCurves();
+    return { kx: kx, ky: ky };
   }
-  // the pixel nearest to the sliders' setting stands for it; the sliders keep their own value, so that small steps add up
-  let fromSlider = false;
+  // direction from 0 to 179 degrees, as on the slider: a pattern and its mirror image are the same
+  function pickAngle(kx, ky) { return ((Math.round(Math.atan2(ky, kx) * 180 / Math.PI) % 180) + 180) % 180; }
+  function setPick() {
+    if (!cache.res) return;
+    sel = sliderPick(); drawMapOverlay(); drawStripes(); drawCurves();
+  }
+  // Keep the sliders and the picked pattern together. Several settings of the sliders stand for the same pixel: while they
+  // stand for the picked one (or its mirror image) they keep their value, so that small steps add up and a redraw changes
+  // nothing. Otherwise they move to the pattern, which moves to the pixel they can reach.
+  function matchSliders() {
+    const pk = $("pick-k"), pa = $("pick-a"), same = function (s) { return Math.abs(s.kx * sel.ky - s.ky * sel.kx) === 0 && Math.hypot(s.kx, s.ky) === Math.hypot(sel.kx, sel.ky); };
+    pk.max = Math.floor(cache.movie.n / 2) - 1;
+    if (same(sliderPick())) return;
+    pk.value = Math.round(Math.hypot(sel.kx, sel.ky)); pa.value = pickAngle(sel.kx, sel.ky);
+    const s = sliderPick(), side = s.kx * sel.kx + s.ky * sel.ky < 0 ? -1 : 1;
+    sel = { kx: side * s.kx, ky: side * s.ky };
+  }
   function syncPick() {
-    const n = cache.movie.n, k = Math.hypot(sel.kx, sel.ky), deg = ((Math.round(Math.atan2(sel.ky, sel.kx) * 180 / Math.PI) % 180) + 180) % 180, pk = $("pick-k"), pa = $("pick-a");
-    pk.max = Math.floor(n / 2) - 1;
-    if (!fromSlider) { pk.value = Math.round(k); pa.value = deg; }
-    fromSlider = false;
+    const k = Math.hypot(sel.kx, sel.ky), deg = pickAngle(sel.kx, sel.ky), pk = $("pick-k"), pa = $("pick-a");
     pk.setAttribute("aria-valuetext", "stripe spacing " + fmtSig(cache.movie.L_um / k, 2) + " micrometres");
     pa.setAttribute("aria-valuetext", deg + " degrees");
   }
@@ -1276,7 +1289,11 @@
     const ov = $("map-ov"), rect = ov.getBoundingClientRect(), n = cache.movie.n;
     const X = Math.floor((ev.clientX - rect.left) / rect.width * n), Y = Math.floor((ev.clientY - rect.top) / rect.height * n);
     const kx = X - n / 2, ky = n / 2 - Y; if (kx === 0 && ky === 0) return;
-    sel = { kx: kx, ky: ky }; drawMapOverlay(); drawStripes(); drawCurves();
+    // a click sets the sliders and takes the pattern they stand for, so that the two always agree: a click in a corner,
+    // beyond the finest stripes of the slider, gives the finest stripes in that direction
+    $("pick-k").value = Math.round(Math.hypot(kx, ky)); $("pick-a").value = pickAngle(kx, ky);
+    const s = sliderPick(), side = s.kx * kx + s.ky * ky < 0 ? -1 : 1;     // the mark stays on the side clicked
+    sel = { kx: side * s.kx, ky: side * s.ky }; drawMapOverlay(); drawStripes(); drawCurves();
   }
 
   // ---- charts -----------------------------------------------------------------------------
@@ -1479,10 +1496,10 @@
     const add = function (t) { const li = document.createElement("li"); li.textContent = t; ul.appendChild(li); };
     if (res.fast) add(level === "curious" ? "Dots: how fast the swimmers renew each pattern. Solid line: what the fitted swimmer model predicts. For swimmers the dots rise in step with the fineness of the pattern; for long cells a little more slowly at the finest patterns." : "Dots: rate of the swimmers' step at each q (one exponential exp(-(\u0393 \u0394t)^\u03b2) for the swimmers, with the share, D and turning of the others fixed from the swimmer fit). Solid line: the same rate from the fitted model (1/e of its swimmer part).");
     else if (!res.compressed) add("No line: too few usable patterns.");
-    else add("Solid line: rate = v\u2080 q, fitted to the points" + (res.compressed ? " (v\u2080 = " + fmtSig(res.compressed.v0_um_s, 3) + " " + MU + "m/s" + (level !== "curious" ? ", slope " + res.compressed.slope.toFixed(2) + " on these axes" : "") + ")" : "") + ". One exponential per q: " + (tooFew(res) ? "with too few cells to tell" : "with no swimming detected") + ", the rate of the whole curve.");
+    else add("Solid line: rate = v\u2080 q (slope 1 on these axes), with v\u2080 = " + fmtSig(res.compressed.v0_um_s, 3) + " " + MU + "m/s fitted to the points." + (level !== "curious" ? " The points themselves rise with slope " + res.compressed.slope.toFixed(2) + "." : "") + " One exponential per q: " + (tooFew(res) ? "with too few cells to tell" : "with no swimming detected") + ", the rate of the whole curve.");
     if (level !== "curious") {
       add("Dotted grey line: D q\u00b2 of the cells that do not swim, from the swimmer model.");
-      add("Dashed red line: the same model at the true speeds of the simulated cells. It lies below q times the speed: in 3D a pattern has changed by 1 \u2212 1/e when q v \u0394t is about 2.2, because most cells swim at an angle to the stripes.");
+      if (tr && tr.n_swimmers > 0) add("Dashed red line: the same model at the true speeds of the simulated cells. It lies below q times the speed: in 3D a pattern has changed by 1 \u2212 1/e when q v \u0394t is about 2.2, because most cells swim at an angle to the stripes.");
     }
     add(res.used.length + " points used.");
     Object.keys(counts).sort(function (p, q) { return counts[q] - counts[p]; }).forEach(function (k) { add(counts[k] + " left out: " + k + "."); });
@@ -1694,7 +1711,7 @@
       const e = c.slope, d = Math.abs(e - 1);
       // a note, not a test: one rate per q (compressed exponential) follows the slow step of a two-step curve at some q
       // and the fast one at others, so its slope is not a clean test of the model (the speed at every q is)
-      out.push({ cls: d < 0.15 && state.swim_frac > 0 && !tooFew(res) ? "good" : "info", title: "Rates grow as q (swimming)", text: "On logarithmic axes the rates rise with slope " + e.toFixed(2) + " (1 for straight swimming, 2 for diffusion)." + (d < 0.15 ? "" : e > 1 ? " Between 1 and 2: a mixture of swimmers and cells that only diffuse, tumbles at small q, or cells leaving the focal plane." : " Below 1: one rate per q cannot follow curves that rise in two steps (it picks the slow step at some q and the fast one at others), and the finest patterns may change faster than the frames follow"+ (h && !h.no_swim ? "; the speed at every q, below, is the test of the model." : ".")) });
+      out.push({ cls: "info", title: "How the rates grow with q", text: "On logarithmic axes the rates rise with slope " + e.toFixed(2) + " (1 for straight swimming, 2 for diffusion). A slope of 1 does not prove swimming: a drift gives it too, and in 16 test movies without swimmers the slope came out anywhere from 0.5 to 2.3." + (d < 0.15 ? "" : e > 1 ? " Between 1 and 2 can come from a mixture of swimmers and cells that only diffuse, from tumbles at small q, or from cells leaving the focal plane." : " Below 1: one rate per q cannot follow curves that rise in two steps (it picks the slow step at some q and the fast one at others), and the finest patterns may change faster than the frames follow"+ (h && !h.no_swim ? "; the speed at every q, below, is the test of the model." : ".")) });
     }
     // few cells in view: the jackknife repeats the fits on parts of the same movie, so it cannot see which cells happen
     // to be in view (simulated Chlamydomonas, about 170 cells: scatter 3 times the quoted error; standard
@@ -1875,7 +1892,7 @@
       shows: [{ label: "One tumble per second", set: { swim_tumble: 1 }, go: "step-rates" }, { label: "Three per second", set: { swim_tumble: 3 }, go: "step-rates" }] },
     { lvl: 2, title: "Algae and sperm: the stroke", text: "Chlamydomonas pulls itself forward with a breaststroke of its two flagella, about 50 times a second, and slips back a little each time. Its curves dip and rise again once per beat. Wilson's model, made for gliding bacteria, ignores the stroke: its speed comes out a few % low, as Martinez et al. (2012) also found, and it says nothing about the beat. Their model with the stroke gets the speed, the size of the stroke and the beat. The camera must take at least two frames per beat.",
       shows: [{ label: "Chlamydomonas, model with the stroke", set: Object.assign({ organism: "chlamy" }, ORGANISMS.chlamy.set), go: "step-curves" }, { label: "The same, Wilson's model", set: Object.assign({ organism: "chlamy", swim_model: "wilson" }, ORGANISMS.chlamy.set), go: "step-rates" }, { label: "Bull sperm (head moving sideways)", set: Object.assign({ organism: "sperm" }, ORGANISMS.sperm.set), go: "step-rates", lvl: 2 }] },
-    { lvl: 2, title: "Long cells", text: "A long rod that swims along its own axis looks the same after a short step, except near its ends. Stripes across its axis barely show in its image when they are finer than its length, so the cells that swim along a stripe pattern's wave vector, the ones that renew it fastest, count less. Wilson's model treats cells as points and then reads the speed low: for 5 " + MU + "m rods by about 20 %, for 50 " + MU + "m Euglena in fluorescence by 12 to 14 % (1x objective, q up to 2 pi / length). The page weighs each swimmer by how strongly its image shows the pattern for its direction of travel (from the length and width of the cells, which the experimenter measures in the images; see the methods). It keeps, by default, to patterns at least as wide as a cell is long (q below 2 pi / length): finer ones also depend on how a thick cell looks in bright field. The share of swimmers is less reliable for long rods: the still rods also fade as they turn.",
+    { lvl: 2, title: "Long cells", text: "A long rod that swims along its own axis looks the same after a short step, except near its ends. Stripes across its axis barely show in its image when they are finer than its length, so the cells that swim along a stripe pattern's wave vector, the ones that renew it fastest, count less. Wilson's model treats cells as points and then reads the speed low: for 50 " + MU + "m Euglena in fluorescence by 12 to 14 % (1x objective, q up to 2 pi / length). The page weighs each swimmer by how strongly its image shows the pattern for its direction of travel (from the length and width of the cells, which the experimenter measures in the images; see the methods). It keeps, by default, to patterns at least as wide as a cell is long (q below 2 pi / length): finer ones also depend on how a thick cell looks in bright field. The share of swimmers is less reliable for long rods: the still rods also fade as they turn.",
       shows: [{ label: "Rods 5 " + MU + "m long, all q", set: { diameter_um: 5, aspect: 6, phi: 1.5e-3, q_max: 5 }, go: "step-rates" }, { label: "The same, automatic range (up to 2 pi / length)", set: { diameter_um: 5, aspect: 6, phi: 1.5e-3 }, go: "step-rates" }] },
     { lvl: 2, title: "Dark field and fluorescence", text: "The same assay in other contrasts. Dark field shows the cells bright on black with a low-NA objective and a phase annulus. Widefield fluorescence needs labelled cells and collects light from far out of focus, which adds some of the confocal problem.",
       shows: [{ label: "Dark field, Ph3 annulus, 10x", set: { mode: "darkfield", df_kind: "annulus", annulus: "Ph3", objective: objIndexByName("CFI Plan Fluor 10X") }, go: "step-setup" }, { label: "Widefield fluorescence, 20x", set: { mode: "fluorescence", objective: objIndexByName("CFI Plan Apochromat Lambda D 20X"), binning: 2, exposure_ms: 2 }, go: "step-setup" }] },
