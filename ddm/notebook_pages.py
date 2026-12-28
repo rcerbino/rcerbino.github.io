@@ -80,6 +80,24 @@ def head_from_exercises(title):
     return part
 
 
+# What each notebook ran on and the files it needs, for the introduction of its page. The download buttons of
+# the pages show from the Student level.
+ONE_MOVIE = ("the page's standard movie",
+             'you need one file: the movie, from step 2 of <a href="../../%s/">the page</a> (Student level or above). Put it next to the notebook and run all cells. The first code cell gives the name of each file.',
+             "movie goes", "movie")
+NEEDS = {
+    "crowded": ("the page's standard movie and its dilute reference movie",
+                'you need three files from step 2 of <a href="../../%s/">the page</a> (Student level or above): the movie, the reference movie and the numbers for the notebook (JSON). Put them next to the notebook and run all cells. The first code cell gives the name of the JSON file, which holds the names of the two movies.',
+                "files go", "three files"),
+    "rheology": ("the page's standard movie",
+                 'you need two files from step 2 of <a href="../../%s/">the page</a> (Student level or above): the movie (TIFF) and the frame times (CSV). Put them next to the notebook and run all cells. The first code cell gives the name of each file.',
+                 "files go", "two files"),
+    "proteins": ("five movies of the antibody, one for each concentration",
+                 'you need five movies, at 4.5, 9, 15, 22.5 and 30 mg/mL. On <a href="../../%s/">the page</a> (Student level or above) choose the antibody and 115 mM salt; then, for each concentration, set it, wait for the run and download the movie from step 2. Put the five movies next to the notebook and run all cells. The first code cell gives the name of each file.',
+                 "movies go", "five movies"),
+}
+
+
 def render(name, nb_path):
     import markdown                      # needed only to write the pages, not by ddm/build.py
     from pygments import highlight
@@ -131,6 +149,7 @@ def render(name, nb_path):
     ipynb = "ddm-%s.ipynb" % name
     colab = "https://colab.research.google.com/github/%s/blob/main/static/ddm/notebooks/%s" % (REPO, ipynb)
     title = h1 + " - notebook"
+    ran_on, needs, what, files = NEEDS.get(name, ONE_MOVIE)
     out = head_from_exercises(title) + """
 
 <main>
@@ -143,8 +162,8 @@ def render(name, nb_path):
       <a href="../../%(page)s/">Back to the page</a>
     </div>
     <div class="how">
-      <p><b>What you see here</b> is the notebook as it ran on the page's standard movie: the text, the code, the numbers it printed and its plots.</p>
-      <p><b>To run it yourself</b>, download the movie from step 2 of <a href="../../%(page)s/">the page</a> (the files are named in the first code cell), put it next to the notebook and run all cells; it needs <code>%(pkgs)s</code>. In Google Colab (a Google account is needed; the movie goes to Google's servers), add a first cell with <code>!pip install %(pkgs)s</code>, upload the movie with the folder icon on the left, then choose Runtime, Run all.</p>
+      <p><b>What you see here</b> is the notebook as it ran on %(ran_on)s: the text, the code, the numbers it printed and its plots.</p>
+      <p><b>To run it yourself</b>, %(needs)s The notebook needs <code>%(pkgs)s</code>. In Google Colab (a Google account is needed; the %(what)s to Google's servers), add a first cell with <code>!pip install %(pkgs)s</code>, upload the %(files)s with the folder icon on the left, then choose Runtime, Run all.</p>
     </div>
   </section>
   <section class="wrap nb">
@@ -153,7 +172,7 @@ def render(name, nb_path):
 </main>
 
 <footer class="site"><div class="wrap">Roberto Cerbino, University of Vienna. The notebook runs on your computer, or in Google Colab if you open it there.</div></footer>
-""" % {"page": page, "page_title": page_title, "h1": html.escape(h1), "ipynb": ipynb, "colab": colab, "pkgs": html.escape(pkgs), "body": "\n".join(body)}
+""" % {"page": page, "page_title": page_title, "h1": html.escape(h1), "ipynb": ipynb, "colab": colab, "pkgs": html.escape(pkgs), "ran_on": ran_on, "needs": needs % page, "what": what, "files": files, "body": "\n".join(body)}
     out = ascii(out)
     dst = HERE / "notebooks" / (name + ".src.html")
     dst.parent.mkdir(exist_ok=True)

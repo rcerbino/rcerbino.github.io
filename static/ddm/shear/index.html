@@ -470,7 +470,7 @@ m = 4                                  # frames per period</pre>
         <div class="step-title"><span class="num">5</span><h2 id="h-cycle">Watch a pattern through a few cycles</h2></div>
         <div class="step-body">
           <div class="text">
-            <p>Follow one stripe spacing over the first three cycles, in the two directions. Across the flow, the pattern fades within each cycle, as the shear carries beads at different depths by different amounts, and comes back at the end of it, when the plates are where they started: an echo. Half way through it comes back only in part: pairs of frames that start at rest find the plates back in place, those that start at the largest strain find them on the opposite side. Along the flow, the shear hardly touches the pattern.</p>
+            <p>Follow one stripe spacing over the first three cycles, in the two directions. Stripes across the flow fade within each cycle, as the shear carries beads at different depths by different amounts, and come back at the end of it, when the plates are where they started: an echo. Halfway through the cycle they come back only in part: pairs of frames that start at zero strain find the plates back in place, those that start at the largest strain find them on the opposite side. The shear hardly touches stripes along the flow.</p>
             <p class="lvl-2">The points are <i>f</i>(<i>q</i>, &Delta;<i>t</i>) = 1 &minus; (<i>d</i> &minus; <i>B</i>) / <i>A</i> in the two sectors, at the <i>q</i> picked on the map of step 4. The echoes, at whole periods, are drawn larger: how high they reach is what step 6 follows over the whole movie.</p>
           </div>
           <figure class="viz">
@@ -524,7 +524,7 @@ m = 4                                  # frames per period</pre>
             <div class="result" id="result" aria-live="polite"></div>
           </div>
         </div>
-        <details class="inputs"><summary>What the analysis is told, and what it finds</summary><p><b>Told (inputs):</b> the pixel size, the frame rate, the number of frames per period and the camera noise (from the mean count and the read noise).</p><p><b>Found from the movie:</b> f at the echoes at each q, along the flow and along the vorticity, and the diffusion coefficients of the rearrangements.</p><p>In this simulation the rearrangements are diffusion by construction, so the model fits by design; in a real material they can be intermittent or ballistic, and the shape of f tells.</p></details>
+        <details class="inputs"><summary>What the analysis is told, and what it finds</summary><p><b>Told (inputs):</b> the pixel size, the frame rate, the number of frames per period and the camera noise (from the mean count and the read noise).</p><p><b>Found from the movie:</b> f at the echoes at each q, along the flow and along the vorticity, and the diffusion coefficients of the rearrangements.</p><p>In this simulation the rearrangements are diffusion by construction, so the model fits by design; in a real material they can be intermittent or ballistic, and the shape of f shows it.</p></details>
         <p class="takeaway"><b>What this step gives:</b> how much the material rearranges per cycle at this strain, in two directions: the irreversible part of its motion.</p>
         <details class="math" data-open-at="researcher">
           <summary>The math: the fit of the echoes</summary>
@@ -565,7 +565,7 @@ def echo_d(k):                                 # d(q) at k periods, pairs starti
           </div>
         </div>
         <p class="takeaway"><b>What this step gives:</b> the yield strain, where the rearrangements jump, and how anisotropic they are once the material flows.</p>
-        <details class="transfer"><summary><b>A question to think about:</b> Above the yield strain the page finds the beads wandering faster along the flow than along the vorticity. If you averaged the echoes over every phase of the cycle, instead of starting at zero strain, which of the two would change, and why?</summary><p>Only the one along the flow. For the rearrangements of the microgel, which the simulation moves within the material: a bead that has moved up or down between two echoes sits where the shear carries it by a different amount, but only along the flow and only while the strain is not zero: at strain &gamma; its echo is off by &gamma; &Delta;h along x. Averaged over the cycle this adds &gamma;<sub>0</sub><sup>2</sup> D<sub>h</sub> / 2 to D<sub>x</sub>: at 150 % strain about three quarters of the rearrangements themselves. Try it at the Addict level ("Echoes at zero strain" off).</p></details>
+        <details class="transfer"><summary><b>A question to think about:</b> Above the yield strain the page finds the beads wandering faster along the flow than along the vorticity. If you averaged the echoes over every phase of the cycle, instead of starting at zero strain, which of the two would change, and why?</summary><p>Only the one along the flow. In this simulation the rearrangements of the microgel move each bead within the material. A bead that has moved up or down between two echoes sits where the shear carries it by a different amount, but only along the flow and only while the strain is not zero: at strain &gamma; its echo is off by &gamma; &Delta;h along x. Averaged over the cycle this adds &gamma;<sub>0</sub><sup>2</sup> D<sub>h</sub> / 2 to D<sub>x</sub>: at 150 % strain about three quarters of the rearrangements themselves. Try it at the Addict level ("Echoes at zero strain" off).</p></details>
         <details class="math" data-open-at="researcher">
           <summary>The math: the model of the materials</summary>
           <p><b>Microgel (Carbopol 0.5 %).</b> At 1 Hz, with <i>&gamma;</i> the strain amplitude and <i>s</i>(<i>&gamma;</i>) = 1 / (1 + e<sup>&minus;(<i>&gamma;</i> &minus; 0.6) / 0.05</sup>) a smooth step at the yield strain of 60 %:</p>
@@ -592,14 +592,14 @@ def echo_d(k):                                 # d(q) at k periods, pairs starti
     <h2 id="h-adds">What this page adds to the published methods</h2>
     <p class="prose">Edera et al. (2021) introduced echo-DDM: images taken a whole number of periods apart under oscillatory shear, their structure functions averaged over the phases of the cycle, with the noise from the first delays. The steps below are not in the papers we cite: we added them while testing the page against its own simulations, and some may exist elsewhere. At the "Addict" level each can be switched off, and the result table shows a baseline: the published steps alone, as implemented here, on the same movie (every phase averaged, B from a quadratic through the first three echoes). This baseline is one implementation of the published steps, run on movies from this page's own simulation: it shows what each added step changes here, not how the published method performs in general.</p>
     <ul class="adds">
-      <li><b>Echoes at zero strain.</b> Only pairs of frames that start when the strain is zero, every half period, are used at the echoes. The reasoning holds for the microgel: for rearrangements that move a bead within the material, which is back in place at zero strain (the model of the microgel here), a bead that moved along the height between two echoes is carried by a different amount by the shear, which adds &gamma;<sub>0</sub><sup>2</sup> sin<sup>2</sup>(phase) &lang;&Delta;h<sup>2</sup>&rang; along the flow; at zero strain it adds nothing. It needs the camera to start at a known phase. For a bead diffusing in a liquid the shear also adds dispersion between frames at zero strain: that part is real motion, and this step leaves it in. <span class="where">Step 6. On the microgel, averaging over every phase read D along the flow 19 % higher than the pairs at rest at 80 % strain and 68 % higher at 150 % in our tests (three samples each; the formula gives 21 % and 74 %); at 20 % it made no difference. The amplitude A is then taken from the same frames, at zero strain, where the exposure blurs the beads most: from all frames it read D along the flow 3 to 4 % too small at 20 and 80 %.</span></li>
+      <li><b>Echoes at zero strain.</b> Only pairs of frames that start when the strain is zero, every half period, are used at the echoes. This works for the microgel, because in this model its rearrangements move each bead within the material, which is back in place at zero strain. The shear carries a bead that moved along the height between two echoes by a different amount, which adds &gamma;<sub>0</sub><sup>2</sup> sin<sup>2</sup>(phase) &lang;&Delta;h<sup>2</sup>&rang; along the flow; at zero strain it adds nothing. It needs the camera to start at a known phase. For a bead diffusing in a liquid the shear also adds dispersion between frames at zero strain: that part is real motion, and this step leaves it in. <span class="where">Step 6. On the microgel, averaging over every phase read D along the flow higher than the pairs starting at zero strain: 19 % higher at 80 % strain and 68 % at 150 % in our tests (three samples each; the formula gives 21 % and 74 %); at 20 % it made no difference. The amplitude A is then taken from the same frames, at zero strain, where the exposure blurs the beads most: from all frames it read D along the flow 3 to 4 % too small at 20 and 80 %.</span></li>
       <li><b>Noise from the camera.</b> B = 2 (mean count + read noise&sup2;), the same at every q, instead of a quadratic through the first three echoes. <span class="where">Step 6. At 80 % strain, where the first echoes have already faded a lot, the quadratic made D along the flow about 4 % too small in our tests (six samples); at 20 % it made no difference.</span></li>
     </ul>
   </section>
 
   <section class="wrap further" id="glossary" aria-labelledby="h-glossary">
     <h2 id="h-glossary">Glossary</h2>
-    <dl class="glossary"><dt>Numerical aperture (NA)</dt><dd>How wide a cone of light the objective collects, or the condenser sends: n sin(half-angle). A larger NA resolves finer details and keeps a thinner layer in focus.</dd><dt>Wave vector q</dt><dd>Describes a stripe pattern of the image: q = 2&pi; divided by the stripe spacing, in &micro;m<sup>-1</sup>. Not the wave number of the light, k = 2&pi;n/&lambda;.</dd><dt>Structure function d(q, &Delta;t)</dt><dd>The average strength of pattern q in the difference of two frames taken &Delta;t apart.</dd><dt>Amplitude A and noise B</dt><dd>A(q): how much pattern q changes once the sample has fully renewed it. B: what the camera noise adds, at every delay.</dd><dt>Intermediate scattering function f(q, &Delta;t)</dt><dd>How much of pattern q is still there after a delay &Delta;t: 1, all of it; 0, gone.</dd><dt>Hydrodynamic radius</dt><dd>The radius of a sphere that would diffuse as the particle or protein does (Stokes-Einstein relation).</dd><dt>Self and collective diffusion</dt><dd>Self: how one particle wanders among the others. Collective: how ripples in the number of particles even out.</dd><dt>Mean squared displacement</dt><dd>The average of the squared distance the particles travel in a given time.</dd><dt>Storage and loss moduli G', G''</dt><dd>How elastic and how viscous a material is, at an angular frequency &omega; (rad/s; the frequency in hertz is &omega;/2&pi;).</dd><dt>Molar mass M</dt><dd>The mass of one mole of a protein, in g/mol; a protein of 148 kDa has M = 148 000 g/mol.</dd><dt>Second virial coefficient</dt><dd>How two molecules interact, on balance: B<sub>2</sub> per pair of molecules (a volume), A<sub>2</sub> = B<sub>2</sub>N<sub>A</sub>/M<sup>2</sup> per gram (mol mL/g<sup>2</sup>), with N<sub>A</sub> Avogadro's number. Positive: they keep apart; negative: they attract.</dd><dt>Diffusion interaction parameter k<sub>D</sub></dt><dd>How fast collective diffusion changes with the concentration: D = D<sub>0</sub>(1 + k<sub>D</sub>c). It holds the interactions and the drag of neighbours through the liquid.</dd></dl>
+    <dl class="glossary"><dt>Numerical aperture (NA)</dt><dd>How wide a cone of light the objective collects, or the condenser sends: n sin(half-angle). A larger NA resolves finer details and keeps a thinner layer in focus.</dd><dt>Wave vector q</dt><dd>Describes a stripe pattern of the image: q = 2&pi; divided by the stripe spacing, in &micro;m<sup>-1</sup>. Not the wave number of the light, k = 2&pi;n/&lambda;.</dd><dt>Structure function d(q, &Delta;t)</dt><dd>The average strength of pattern q in the difference of two frames taken &Delta;t apart.</dd><dt>Amplitude A and noise B</dt><dd>A(q): how much pattern q changes once the sample has fully renewed it. B: what the camera noise adds, at every delay.</dd><dt>Intermediate scattering function f(q, &Delta;t)</dt><dd>How much of pattern q is still there after a delay &Delta;t: 1, all of it; 0, gone.</dd><dt>Hydrodynamic radius</dt><dd>The radius of a sphere that would diffuse as the particle or protein does (Stokes-Einstein relation).</dd><dt>Self and collective diffusion</dt><dd>Self: how one particle wanders among the others. Collective: how ripples in the number of particles even out.</dd><dt>Mean squared displacement</dt><dd>The average of the squared distance the particles travel in a given time.</dd><dt>Storage and loss moduli G', G''</dt><dd>How elastic and how viscous a material is, at an angular frequency &omega; (rad/s; the frequency in hertz is &omega;/2&pi;).</dd><dt>Molar mass M</dt><dd>The mass of one mole of a protein, in g/mol; a protein of 148 kDa has M = 148 000 g/mol.</dd><dt>Second virial coefficient</dt><dd>How two molecules interact, on balance: B<sub>2</sub> per pair of molecules (a volume), A<sub>2</sub> = B<sub>2</sub>N<sub>A</sub>/M<sup>2</sup> per gram (mol mL/g<sup>2</sup>), with N<sub>A</sub> Avogadro's number. Positive: they keep apart; negative: they attract.</dd><dt>Diffusion interaction parameter k<sub>D</sub></dt><dd>How fast collective diffusion changes with the concentration: D = D<sub>0</sub>(1 + k<sub>D</sub>c). It reflects both the interactions and the drag of neighbours through the liquid.</dd></dl>
   </section>
 
   <section class="wrap further" aria-labelledby="h-about">
@@ -4892,6 +4892,7 @@ html { scroll-padding-top: 3.5rem; }   /* set from the height of the strip by th
   function pickDefaultSelection() {
     const res = cache.res, n = cache.movie.n, used = res.rows.filter(function (r) { return r.sec[0].used; }), b = used.length ? used[Math.floor(used.length / 2)].b : (res.bins[Math.floor(res.bins.length / 2)] || 10);
     if (!sel || Math.hypot(sel.kx, sel.ky) > n / 2) sel = { kx: Math.max(1, b), ky: 1 };
+    matchSliders();
   }
   function ampOf(b) { const r = cache.res; return b > 1 && r.A[b] > 0 ? { A: r.A[b], B: r.B[b] } : null; }
   function mapIndex(X, Y, n) { const kx = X - n / 2, ky = n / 2 - Y, ix = (kx + n) % n, iy = (-ky + n) % n; return iy * n + ix; }
@@ -4951,25 +4952,38 @@ html { scroll-padding-top: 3.5rem; }   /* set from the height of the strip by th
     const ctx = c.getContext("2d"), img = ctx.createImageData(n, n), d = img.data;
     for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) { const v = 128 + 110 * Math.cos(2 * Math.PI * (sel.kx * x + sel.ky * (n - 1 - y)) / n), p = 4 * (y * n + x); d[p] = d[p + 1] = d[p + 2] = v; d[p + 3] = 255; }
     ctx.putImageData(img, 0, 0);
-    const k = Math.hypot(sel.kx, sel.ky), q = 2 * Math.PI * k / cache.movie.L_um, spacing = cache.movie.L_um / k, ang = ((Math.round(Math.atan2(sel.ky, sel.kx) * 180 / Math.PI) % 180) + 180) % 180;
+    const k = Math.hypot(sel.kx, sel.ky), q = 2 * Math.PI * k / cache.movie.L_um, spacing = cache.movie.L_um / k, ang = pickAngle(sel.kx, sel.ky);
     const across = ang <= 45 || ang >= 135;
     let txt = "Stripe spacing <b>" + fmtSig(spacing, 2) + " " + MU + "m</b>";
     if (level !== "curious") txt += ", q = <b>" + q.toFixed(2) + " " + MU + "m<sup>-1</sup></b>, direction " + ang + "&deg;";
     txt += across ? ": stripes across the flow, which the shear moves" : ": stripes along the flow, which the shear hardly moves";
     $("pick-out").innerHTML = txt + ". Step 5 follows this spacing through the first cycles."; syncPick();
   }
-  function setPick() {
-    if (!cache.res) return;
+  // the pattern the two sliders stand for: the pixel of the map nearest to their setting
+  function sliderPick() {
     const k = +$("pick-k").value, a = +$("pick-a").value * Math.PI / 180;
     let kx = Math.round(k * Math.cos(a)), ky = Math.round(k * Math.sin(a)); if (kx === 0 && ky === 0) kx = 1;
-    sel = { kx: kx, ky: ky }; fromSlider = true; drawMapOverlay(); drawStripes(); drawCycle();
+    return { kx: kx, ky: ky };
   }
-  let fromSlider = false;
+  // direction from 0 to 179 degrees, as on the slider: a pattern and its mirror image are the same
+  function pickAngle(kx, ky) { return ((Math.round(Math.atan2(ky, kx) * 180 / Math.PI) % 180) + 180) % 180; }
+  function setPick() {
+    if (!cache.res) return;
+    sel = sliderPick(); drawMapOverlay(); drawStripes(); drawCycle();
+  }
+  // Keep the sliders and the picked pattern together. Several settings of the sliders stand for the same pixel: while they
+  // stand for the picked one (or its mirror image) they keep their value, so that small steps add up and a redraw changes
+  // nothing. Otherwise they move to the pattern, which moves to the pixel they can reach.
+  function matchSliders() {
+    const pk = $("pick-k"), pa = $("pick-a"), same = function (s) { return Math.abs(s.kx * sel.ky - s.ky * sel.kx) === 0 && Math.hypot(s.kx, s.ky) === Math.hypot(sel.kx, sel.ky); };
+    pk.max = Math.floor(cache.movie.n / 2) - 1;
+    if (same(sliderPick())) return;
+    pk.value = Math.round(Math.hypot(sel.kx, sel.ky)); pa.value = pickAngle(sel.kx, sel.ky);
+    const s = sliderPick(), side = s.kx * sel.kx + s.ky * sel.ky < 0 ? -1 : 1;
+    sel = { kx: side * s.kx, ky: side * s.ky };
+  }
   function syncPick() {
-    const n = cache.movie.n, k = Math.hypot(sel.kx, sel.ky), deg = ((Math.round(Math.atan2(sel.ky, sel.kx) * 180 / Math.PI) % 180) + 180) % 180, pk = $("pick-k"), pa = $("pick-a");
-    pk.max = Math.floor(n / 2) - 1;
-    if (!fromSlider) { pk.value = Math.round(k); pa.value = deg; }
-    fromSlider = false;
+    const k = Math.hypot(sel.kx, sel.ky), deg = pickAngle(sel.kx, sel.ky), pk = $("pick-k"), pa = $("pick-a");
     pk.setAttribute("aria-valuetext", "stripe spacing " + fmtSig(cache.movie.L_um / k, 2) + " micrometres"); pa.setAttribute("aria-valuetext", deg + " degrees");
   }
   function onMapClick(ev) {
@@ -4977,7 +4991,11 @@ html { scroll-padding-top: 3.5rem; }   /* set from the height of the strip by th
     const ov = $("map-ov"), rect = ov.getBoundingClientRect(), n = cache.movie.n;
     const X = Math.floor((ev.clientX - rect.left) / rect.width * n), Y = Math.floor((ev.clientY - rect.top) / rect.height * n);
     const kx = X - n / 2, ky = n / 2 - Y; if (kx === 0 && ky === 0) return;
-    sel = { kx: kx, ky: ky }; drawMapOverlay(); drawStripes(); drawCycle();
+    // a click sets the sliders and takes the pattern they stand for, so that the two always agree: a click in a corner,
+    // beyond the finest stripes of the slider, gives the finest stripes in that direction
+    $("pick-k").value = Math.round(Math.hypot(kx, ky)); $("pick-a").value = pickAngle(kx, ky);
+    const s = sliderPick(), side = s.kx * kx + s.ky * ky < 0 ? -1 : 1;     // the mark stays on the side clicked
+    sel = { kx: side * s.kx, ky: side * s.ky }; drawMapOverlay(); drawStripes(); drawCycle();
   }
 
   // ---- charts -----------------------------------------------------------------------------
@@ -5049,7 +5067,7 @@ html { scroll-padding-top: 3.5rem; }   /* set from the height of the strip by th
       p[0].forEach(function (v) { const echo = Math.abs(v[0] - Math.round(v[0])) < 1e-9; dot(ctx, a.fx(v[0]), a.fy(Math.max(-0.4, Math.min(1.15, v[1]))), echo ? 4.2 : 2.6, p[1], echo ? C.ink : null); });
     });
     a.done();
-    fillNumbers("cycle-numbers", ["Delay (cycles)", "Across the flow (q along x)", "Along the flow (q along y)"], cx.map(function (v, i) { return [v[0], v[1], cyv[i] ? cyv[i][1] : null]; }));
+    fillNumbers("cycle-numbers", ["Delay (cycles)", "Stripes across the flow (q along x)", "Stripes along the flow (q along y)"], cx.map(function (v, i) { return [v[0], v[1], cyv[i] ? cyv[i][1] : null]; }));
     $("cycle-legend").innerHTML = '<span><i style="background:' + C["accent-2"] + '"></i>Stripes across the flow (q along x)</span><span><i style="background:' + C.accent + '"></i>Stripes along the flow (q along y)</span><span>' + (level === "curious" ? "spacing " + fmtSig(2 * Math.PI / q, 2) + " " + MU + "m" : "q = " + q.toFixed(2) + " " + MU + "m" + MINUS1) + '; large dots: the echoes, whole cycles apart' + (compare && compare.cycle ? '; dotted: ' + compare.label : '') + '</span>';
   }
   // step 6: f at the echoes in each direction (sector 0: q along x, the flow; sector 1: q along y, the vorticity), with the fitted exponentials
@@ -5093,7 +5111,7 @@ html { scroll-padding-top: 3.5rem; }   /* set from the height of the strip by th
     hline(res.D_limit.below, C.muted, [2, 3], 1.2);
     pts.forEach(function (p) { const col = p.s === 0 ? C["accent-2"] : C.accent; dot(ctx, a.fx(p.q + (p.s ? 0.02 : -0.02)), a.fy(p.D), 2.8, p.used ? col : null, p.used ? null : col); });
     a.done();
-    fillNumbers("chart-numbers", ["q (" + MU + "m" + MINUS1 + ")", "D across the flow sector (q along x)", "Used", "D along the vorticity (q along y)", "Used"], res.rows.map(function (r) { return [r.q_per_um, r.sec[0].D_um2_s, r.sec[0].used ? "yes" : (r.sec[0].reason || "no"), r.sec[1].D_um2_s, r.sec[1].used ? "yes" : (r.sec[1].reason || "no")]; }));
+    fillNumbers("chart-numbers", ["q (" + MU + "m" + MINUS1 + ")", "D along the flow (q along x)", "Used", "D along the vorticity (q along y)", "Used"], res.rows.map(function (r) { return [r.q_per_um, r.sec[0].D_um2_s, r.sec[0].used ? "yes" : (r.sec[0].reason || "no"), r.sec[1].D_um2_s, r.sec[1].used ? "yes" : (r.sec[1].reason || "no")]; }));
     const ul = $("dq-notes"); ul.innerHTML = "";
     const add = function (t) { const li = document.createElement("li"); li.textContent = t; ul.appendChild(li); };
     add(level === "curious" ? "Red: along the flow; blue: across it, along the vorticity. Dots: how fast the beads wander, read from each pattern (hollow: left out). Dashed: their average. Solid: as simulated. Dotted grey: the slowest wandering this movie could show." :

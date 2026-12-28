@@ -14,7 +14,7 @@ TEXT = {
         "Differential dynamic microscopy": "Microscopia dinamica differenziale",
         "DDM, hands on": "DDM, in pratica",
         "(DDM), introduced in 2008 (R. Cerbino and V. Trappe,": "(DDM), introdotta nel 2008 (R. Cerbino e V. Trappe,",
-        "), turns an ordinary microscope movie into a light scattering experiment: it measures how fast the patterns of each size in the image fade, without following any single particle or cell. From those rates follow sizes, speeds and much more. Each page below simulates an experiment in your browser and takes you through the whole analysis, from the raw movie to the result.":
+        "), turns an ordinary microscope movie into a light scattering experiment: it measures how fast the patterns of each size in the image fade, without following any single particle or cell. Sizes, speeds and much more follow from those rates. Each page below simulates an experiment in your browser and takes you through the whole analysis, from the raw movie to the result.":
             "), trasforma un normale filmato al microscopio in un esperimento di diffusione della luce: misura quanto in fretta svaniscono i motivi di ogni dimensione nell'immagine, senza seguire nessuna singola particella o cellula. Da questo si ricavano dimensioni, velocità e molto altro. Ogni pagina qui sotto simula un esperimento nel tuo browser e ti accompagna in tutta l'analisi, dal filmato grezzo al risultato. Le pagine delle applicazioni sono in inglese.",
         "New here?": "Prima volta qui?",
         "Try doubling the bead size": "Prova a raddoppiare la dimensione delle sfere",
@@ -127,8 +127,8 @@ TEXT = {
             "Per ogni dimensione del motivo, come cresce la differenza con l'intervallo. I motivi piccoli (rosso) cambiano per primi, quelli larghi (blu) per ultimi.",
         "diffusion": "diffusione", "swimming": "nuoto", "wide": "larghi", "fine": "fini", "rate (log)": "velocità (log)",
         "Infer the physical properties": "Ricava le proprietà fisiche",
-        "Compare how strongly each pattern appears and how it changes over time. A model connects these measurements to particle size, swimming speed, drift, material response or collective motion. The sketch shows one example: the rate of each pattern size (q, larger for finer patterns), whose slope tells diffusion (2) from swimming (1).":
-            "Confronta quanto è forte ogni motivo e come cambia nel tempo. Un modello collega queste misure alla dimensione delle particelle, alla velocità di nuoto, alla deriva, alla risposta del materiale o al moto collettivo. Lo schizzo mostra un esempio: la velocità con cui cambia ogni dimensione del motivo (q, più grande per motivi più fini), la cui pendenza distingue la diffusione (2) dal nuoto (1).",
+        "Compare how strongly each pattern appears and how it changes over time. A model connects these measurements to particle size, swimming speed, drift, material response or collective motion. The sketch shows one example: the rate of each pattern size (q, larger for finer patterns), with slope 2 for diffusion and slope 1 for straight swimming.":
+            "Confronta quanto è forte ogni motivo e come cambia nel tempo. Un modello collega queste misure alla dimensione delle particelle, alla velocità di nuoto, alla deriva, alla risposta del materiale o al moto collettivo. Lo schizzo mostra un esempio: la velocità con cui cambia ogni dimensione del motivo (q, più grande per motivi più fini), con pendenza 2 per la diffusione e 1 per il nuoto in linea retta.",
         "From the browser to the lab": "Dal browser al laboratorio",
         "Your own movies": "I tuoi filmati",
         "Lattuada et al., J. Chem. Phys. 163, 161501 (2025). How DDM works in practice: choosing the microscope and camera, recording the movie, analysing it and checking the result.":
@@ -149,7 +149,7 @@ TEXT = {
         "Differential dynamic microscopy": "Differentielle dynamische Mikroskopie",
         "DDM, hands on": "DDM zum Ausprobieren",
         "(DDM), introduced in 2008 (R. Cerbino and V. Trappe,": "(DDM), 2008 eingeführt (R. Cerbino und V. Trappe,",
-        "), turns an ordinary microscope movie into a light scattering experiment: it measures how fast the patterns of each size in the image fade, without following any single particle or cell. From those rates follow sizes, speeds and much more. Each page below simulates an experiment in your browser and takes you through the whole analysis, from the raw movie to the result.":
+        "), turns an ordinary microscope movie into a light scattering experiment: it measures how fast the patterns of each size in the image fade, without following any single particle or cell. Sizes, speeds and much more follow from those rates. Each page below simulates an experiment in your browser and takes you through the whole analysis, from the raw movie to the result.":
             "), macht aus einem gewöhnlichen Mikroskopfilm ein Lichtstreuexperiment: Sie misst, wie schnell die Muster jeder Größe im Bild verblassen, ohne einem einzelnen Teilchen oder einer einzelnen Zelle zu folgen. Daraus ergeben sich Größen, Geschwindigkeiten und vieles mehr. Jede Seite unten simuliert ein Experiment in Ihrem Browser und führt Sie durch die ganze Auswertung, vom Rohfilm bis zum Ergebnis. Die Seiten der Anwendungen sind auf Englisch.",
         "New here?": "Neu hier?",
         "Try doubling the bead size": "Verdoppeln Sie die Größe der Kugeln",
@@ -262,8 +262,8 @@ TEXT = {
             "Für jede Mustergröße, wie die Differenz mit dem zeitlichen Abstand wächst. Kleine Muster (rot) ändern sich zuerst, breite (blau) zuletzt.",
         "diffusion": "Diffusion", "swimming": "Schwimmen", "wide": "breit", "fine": "fein", "rate (log)": "Rate (log)",
         "Infer the physical properties": "Die physikalischen Eigenschaften ableiten",
-        "Compare how strongly each pattern appears and how it changes over time. A model connects these measurements to particle size, swimming speed, drift, material response or collective motion. The sketch shows one example: the rate of each pattern size (q, larger for finer patterns), whose slope tells diffusion (2) from swimming (1).":
-            "Vergleichen Sie, wie stark jedes Muster erscheint und wie es sich mit der Zeit ändert. Ein Modell verbindet diese Messungen mit Teilchengröße, Schwimmgeschwindigkeit, Drift, Materialverhalten oder kollektiver Bewegung. Die Skizze zeigt ein Beispiel: die Rate jeder Mustergröße (q, größer für feinere Muster), deren Steigung Diffusion (2) von Schwimmen (1) unterscheidet.",
+        "Compare how strongly each pattern appears and how it changes over time. A model connects these measurements to particle size, swimming speed, drift, material response or collective motion. The sketch shows one example: the rate of each pattern size (q, larger for finer patterns), with slope 2 for diffusion and slope 1 for straight swimming.":
+            "Vergleichen Sie, wie stark jedes Muster erscheint und wie es sich mit der Zeit ändert. Ein Modell verbindet diese Messungen mit Teilchengröße, Schwimmgeschwindigkeit, Drift, Materialverhalten oder kollektiver Bewegung. Die Skizze zeigt ein Beispiel: die Rate jeder Mustergröße (q, größer für feinere Muster), mit Steigung 2 für Diffusion und 1 für geradliniges Schwimmen.",
         "From the browser to the lab": "Vom Browser ins Labor",
         "Your own movies": "Eigene Filme",
         "Lattuada et al., J. Chem. Phys. 163, 161501 (2025). How DDM works in practice: choosing the microscope and camera, recording the movie, analysing it and checking the result.":

@@ -523,6 +523,7 @@
   function pickDefaultSelection() {
     const res = cache.res, n = cache.movie.n, used = res.rows.filter(function (r) { return r.sec[0].used; }), b = used.length ? used[Math.floor(used.length / 2)].b : (res.bins[Math.floor(res.bins.length / 2)] || 10);
     if (!sel || Math.hypot(sel.kx, sel.ky) > n / 2) sel = { kx: Math.max(1, b), ky: 1 };
+    matchSliders();
   }
   function ampOf(b) { const r = cache.res; return b > 1 && r.A[b] > 0 ? { A: r.A[b], B: r.B[b] } : null; }
   function mapIndex(X, Y, n) { const kx = X - n / 2, ky = n / 2 - Y, ix = (kx + n) % n, iy = (-ky + n) % n; return iy * n + ix; }
@@ -582,25 +583,38 @@
     const ctx = c.getContext("2d"), img = ctx.createImageData(n, n), d = img.data;
     for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) { const v = 128 + 110 * Math.cos(2 * Math.PI * (sel.kx * x + sel.ky * (n - 1 - y)) / n), p = 4 * (y * n + x); d[p] = d[p + 1] = d[p + 2] = v; d[p + 3] = 255; }
     ctx.putImageData(img, 0, 0);
-    const k = Math.hypot(sel.kx, sel.ky), q = 2 * Math.PI * k / cache.movie.L_um, spacing = cache.movie.L_um / k, ang = ((Math.round(Math.atan2(sel.ky, sel.kx) * 180 / Math.PI) % 180) + 180) % 180;
+    const k = Math.hypot(sel.kx, sel.ky), q = 2 * Math.PI * k / cache.movie.L_um, spacing = cache.movie.L_um / k, ang = pickAngle(sel.kx, sel.ky);
     const across = ang <= 45 || ang >= 135;
     let txt = "Stripe spacing <b>" + fmtSig(spacing, 2) + " " + MU + "m</b>";
     if (level !== "curious") txt += ", q = <b>" + q.toFixed(2) + " " + MU + "m<sup>-1</sup></b>, direction " + ang + "&deg;";
     txt += across ? ": stripes across the flow, which the shear moves" : ": stripes along the flow, which the shear hardly moves";
     $("pick-out").innerHTML = txt + ". Step 5 follows this spacing through the first cycles."; syncPick();
   }
-  function setPick() {
-    if (!cache.res) return;
+  // the pattern the two sliders stand for: the pixel of the map nearest to their setting
+  function sliderPick() {
     const k = +$("pick-k").value, a = +$("pick-a").value * Math.PI / 180;
     let kx = Math.round(k * Math.cos(a)), ky = Math.round(k * Math.sin(a)); if (kx === 0 && ky === 0) kx = 1;
-    sel = { kx: kx, ky: ky }; fromSlider = true; drawMapOverlay(); drawStripes(); drawCycle();
+    return { kx: kx, ky: ky };
   }
-  let fromSlider = false;
+  // direction from 0 to 179 degrees, as on the slider: a pattern and its mirror image are the same
+  function pickAngle(kx, ky) { return ((Math.round(Math.atan2(ky, kx) * 180 / Math.PI) % 180) + 180) % 180; }
+  function setPick() {
+    if (!cache.res) return;
+    sel = sliderPick(); drawMapOverlay(); drawStripes(); drawCycle();
+  }
+  // Keep the sliders and the picked pattern together. Several settings of the sliders stand for the same pixel: while they
+  // stand for the picked one (or its mirror image) they keep their value, so that small steps add up and a redraw changes
+  // nothing. Otherwise they move to the pattern, which moves to the pixel they can reach.
+  function matchSliders() {
+    const pk = $("pick-k"), pa = $("pick-a"), same = function (s) { return Math.abs(s.kx * sel.ky - s.ky * sel.kx) === 0 && Math.hypot(s.kx, s.ky) === Math.hypot(sel.kx, sel.ky); };
+    pk.max = Math.floor(cache.movie.n / 2) - 1;
+    if (same(sliderPick())) return;
+    pk.value = Math.round(Math.hypot(sel.kx, sel.ky)); pa.value = pickAngle(sel.kx, sel.ky);
+    const s = sliderPick(), side = s.kx * sel.kx + s.ky * sel.ky < 0 ? -1 : 1;
+    sel = { kx: side * s.kx, ky: side * s.ky };
+  }
   function syncPick() {
-    const n = cache.movie.n, k = Math.hypot(sel.kx, sel.ky), deg = ((Math.round(Math.atan2(sel.ky, sel.kx) * 180 / Math.PI) % 180) + 180) % 180, pk = $("pick-k"), pa = $("pick-a");
-    pk.max = Math.floor(n / 2) - 1;
-    if (!fromSlider) { pk.value = Math.round(k); pa.value = deg; }
-    fromSlider = false;
+    const k = Math.hypot(sel.kx, sel.ky), deg = pickAngle(sel.kx, sel.ky), pk = $("pick-k"), pa = $("pick-a");
     pk.setAttribute("aria-valuetext", "stripe spacing " + fmtSig(cache.movie.L_um / k, 2) + " micrometres"); pa.setAttribute("aria-valuetext", deg + " degrees");
   }
   function onMapClick(ev) {
@@ -608,7 +622,11 @@
     const ov = $("map-ov"), rect = ov.getBoundingClientRect(), n = cache.movie.n;
     const X = Math.floor((ev.clientX - rect.left) / rect.width * n), Y = Math.floor((ev.clientY - rect.top) / rect.height * n);
     const kx = X - n / 2, ky = n / 2 - Y; if (kx === 0 && ky === 0) return;
-    sel = { kx: kx, ky: ky }; drawMapOverlay(); drawStripes(); drawCycle();
+    // a click sets the sliders and takes the pattern they stand for, so that the two always agree: a click in a corner,
+    // beyond the finest stripes of the slider, gives the finest stripes in that direction
+    $("pick-k").value = Math.round(Math.hypot(kx, ky)); $("pick-a").value = pickAngle(kx, ky);
+    const s = sliderPick(), side = s.kx * kx + s.ky * ky < 0 ? -1 : 1;     // the mark stays on the side clicked
+    sel = { kx: side * s.kx, ky: side * s.ky }; drawMapOverlay(); drawStripes(); drawCycle();
   }
 
   // ---- charts -----------------------------------------------------------------------------
@@ -680,7 +698,7 @@
       p[0].forEach(function (v) { const echo = Math.abs(v[0] - Math.round(v[0])) < 1e-9; dot(ctx, a.fx(v[0]), a.fy(Math.max(-0.4, Math.min(1.15, v[1]))), echo ? 4.2 : 2.6, p[1], echo ? C.ink : null); });
     });
     a.done();
-    fillNumbers("cycle-numbers", ["Delay (cycles)", "Across the flow (q along x)", "Along the flow (q along y)"], cx.map(function (v, i) { return [v[0], v[1], cyv[i] ? cyv[i][1] : null]; }));
+    fillNumbers("cycle-numbers", ["Delay (cycles)", "Stripes across the flow (q along x)", "Stripes along the flow (q along y)"], cx.map(function (v, i) { return [v[0], v[1], cyv[i] ? cyv[i][1] : null]; }));
     $("cycle-legend").innerHTML = '<span><i style="background:' + C["accent-2"] + '"></i>Stripes across the flow (q along x)</span><span><i style="background:' + C.accent + '"></i>Stripes along the flow (q along y)</span><span>' + (level === "curious" ? "spacing " + fmtSig(2 * Math.PI / q, 2) + " " + MU + "m" : "q = " + q.toFixed(2) + " " + MU + "m" + MINUS1) + '; large dots: the echoes, whole cycles apart' + (compare && compare.cycle ? '; dotted: ' + compare.label : '') + '</span>';
   }
   // step 6: f at the echoes in each direction (sector 0: q along x, the flow; sector 1: q along y, the vorticity), with the fitted exponentials
@@ -724,7 +742,7 @@
     hline(res.D_limit.below, C.muted, [2, 3], 1.2);
     pts.forEach(function (p) { const col = p.s === 0 ? C["accent-2"] : C.accent; dot(ctx, a.fx(p.q + (p.s ? 0.02 : -0.02)), a.fy(p.D), 2.8, p.used ? col : null, p.used ? null : col); });
     a.done();
-    fillNumbers("chart-numbers", ["q (" + MU + "m" + MINUS1 + ")", "D across the flow sector (q along x)", "Used", "D along the vorticity (q along y)", "Used"], res.rows.map(function (r) { return [r.q_per_um, r.sec[0].D_um2_s, r.sec[0].used ? "yes" : (r.sec[0].reason || "no"), r.sec[1].D_um2_s, r.sec[1].used ? "yes" : (r.sec[1].reason || "no")]; }));
+    fillNumbers("chart-numbers", ["q (" + MU + "m" + MINUS1 + ")", "D along the flow (q along x)", "Used", "D along the vorticity (q along y)", "Used"], res.rows.map(function (r) { return [r.q_per_um, r.sec[0].D_um2_s, r.sec[0].used ? "yes" : (r.sec[0].reason || "no"), r.sec[1].D_um2_s, r.sec[1].used ? "yes" : (r.sec[1].reason || "no")]; }));
     const ul = $("dq-notes"); ul.innerHTML = "";
     const add = function (t) { const li = document.createElement("li"); li.textContent = t; ul.appendChild(li); };
     add(level === "curious" ? "Red: along the flow; blue: across it, along the vorticity. Dots: how fast the beads wander, read from each pattern (hollow: left out). Dashed: their average. Solid: as simulated. Dotted grey: the slowest wandering this movie could show." :

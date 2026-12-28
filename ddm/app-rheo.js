@@ -1022,6 +1022,7 @@
   function pickDefaultSelection() {
     const res = cache.res, n = cache.movie.n, b = res.bins[Math.floor(res.bins.length / 2)] || 6;
     if (!sel || Math.hypot(sel.kx, sel.ky) > n / 2) sel = { kx: Math.max(1, Math.round(b * Math.cos(0.5))), ky: Math.max(1, Math.round(b * Math.sin(0.5))) };
+    matchSliders();
   }
   // amplitude and noise of a q bin (null outside the bins used)
   function ampOf(b) { const r = cache.res; return b > 0 && r.A[b] > 0 && r.bins.indexOf(b) >= 0 ? { A: r.A[b], B: r.B[b] } : null; }
@@ -1093,7 +1094,7 @@
     const ctx = c.getContext("2d"), img = ctx.createImageData(n, n), d = img.data;
     for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) { const v = 128 + 110 * Math.cos(2 * Math.PI * (sel.kx * x + sel.ky * (n - 1 - y)) / n), p = 4 * (y * n + x); d[p] = d[p + 1] = d[p + 2] = v; d[p + 3] = 255; }
     ctx.putImageData(img, 0, 0);
-    const k = Math.hypot(sel.kx, sel.ky), q = 2 * Math.PI * k / cache.movie.L_um, spacing = cache.movie.L_um / k, ang = ((Math.round(Math.atan2(sel.ky, sel.kx) * 180 / Math.PI) % 180) + 180) % 180;
+    const k = Math.hypot(sel.kx, sel.ky), q = 2 * Math.PI * k / cache.movie.L_um, spacing = cache.movie.L_um / k, ang = pickAngle(sel.kx, sel.ky);
     let txt = "Stripe spacing <b>" + fmtSig(spacing, 2) + " " + MU + "m</b>";
     if (level !== "curious") txt += ", q = <b>" + q.toFixed(2) + " " + MU + "m<sup>-1</sup></b>, direction " + ang + "&deg;";
     // the delay at which the beads have moved enough to renew half of this pattern: q^2 <dr^2> / 4 = ln 2
@@ -1103,19 +1104,31 @@
     $("pick-out").innerHTML = txt + "."; syncPick();
   }
   // the same choice from the keyboard: two sliders under the map, stripe spacing (wide to fine) and direction
-  function setPick() {
-    if (!cache.res) return;
+  // the pattern the two sliders stand for: the pixel of the map nearest to their setting
+  function sliderPick() {
     const k = +$("pick-k").value, a = +$("pick-a").value * Math.PI / 180;
     let kx = Math.round(k * Math.cos(a)), ky = Math.round(k * Math.sin(a)); if (kx === 0 && ky === 0) kx = 1;
-    sel = { kx: kx, ky: ky }; fromSlider = true; drawMapOverlay(); drawStripes();
+    return { kx: kx, ky: ky };
   }
-  // the pixel nearest to the sliders' setting stands for it; the sliders keep their own value, so that small steps add up
-  let fromSlider = false;
+  // direction from 0 to 179 degrees, as on the slider: a pattern and its mirror image are the same
+  function pickAngle(kx, ky) { return ((Math.round(Math.atan2(ky, kx) * 180 / Math.PI) % 180) + 180) % 180; }
+  function setPick() {
+    if (!cache.res) return;
+    sel = sliderPick(); drawMapOverlay(); drawStripes();
+  }
+  // Keep the sliders and the picked pattern together. Several settings of the sliders stand for the same pixel: while they
+  // stand for the picked one (or its mirror image) they keep their value, so that small steps add up and a redraw changes
+  // nothing. Otherwise they move to the pattern, which moves to the pixel they can reach.
+  function matchSliders() {
+    const pk = $("pick-k"), pa = $("pick-a"), same = function (s) { return Math.abs(s.kx * sel.ky - s.ky * sel.kx) === 0 && Math.hypot(s.kx, s.ky) === Math.hypot(sel.kx, sel.ky); };
+    pk.max = Math.floor(cache.movie.n / 2) - 1;
+    if (same(sliderPick())) return;
+    pk.value = Math.round(Math.hypot(sel.kx, sel.ky)); pa.value = pickAngle(sel.kx, sel.ky);
+    const s = sliderPick(), side = s.kx * sel.kx + s.ky * sel.ky < 0 ? -1 : 1;
+    sel = { kx: side * s.kx, ky: side * s.ky };
+  }
   function syncPick() {
-    const n = cache.movie.n, k = Math.hypot(sel.kx, sel.ky), deg = ((Math.round(Math.atan2(sel.ky, sel.kx) * 180 / Math.PI) % 180) + 180) % 180, pk = $("pick-k"), pa = $("pick-a");
-    pk.max = Math.floor(n / 2) - 1;
-    if (!fromSlider) { pk.value = Math.round(k); pa.value = deg; }
-    fromSlider = false;
+    const k = Math.hypot(sel.kx, sel.ky), deg = pickAngle(sel.kx, sel.ky), pk = $("pick-k"), pa = $("pick-a");
     pk.setAttribute("aria-valuetext", "stripe spacing " + fmtSig(cache.movie.L_um / k, 2) + " micrometres");
     pa.setAttribute("aria-valuetext", deg + " degrees");
   }
@@ -1124,7 +1137,11 @@
     const ov = $("map-ov"), rect = ov.getBoundingClientRect(), n = cache.movie.n;
     const X = Math.floor((ev.clientX - rect.left) / rect.width * n), Y = Math.floor((ev.clientY - rect.top) / rect.height * n);
     const kx = X - n / 2, ky = n / 2 - Y; if (kx === 0 && ky === 0) return;
-    sel = { kx: kx, ky: ky }; drawMapOverlay(); drawStripes();
+    // a click sets the sliders and takes the pattern they stand for, so that the two always agree: a click in a corner,
+    // beyond the finest stripes of the slider, gives the finest stripes in that direction
+    $("pick-k").value = Math.round(Math.hypot(kx, ky)); $("pick-a").value = pickAngle(kx, ky);
+    const s = sliderPick(), side = s.kx * kx + s.ky * ky < 0 ? -1 : 1;     // the mark stays on the side clicked
+    sel = { kx: side * s.kx, ky: side * s.ky }; drawMapOverlay(); drawStripes();
   }
 
   // ---- charts -----------------------------------------------------------------------------
@@ -1461,9 +1478,9 @@
       shows: [{ label: "Water", set: { mat: "newtonian", log_factor: 10 }, go: "step-rates" }, { label: "Wormlike micelles", set: { mat: "micelles" }, go: "step-rates" }, { label: "Soft gel", set: { mat: "gel" }, go: "step-rates" }] },
     { lvl: 1, title: "Watching a gel form", text: "As a sample gels, its slowest relaxation gets slower and slower. The three buttons show three fixed stages of gelation, each a material of its own. Just before the gel point it still flows at long times. At the gel point the relaxation times have no end and G' and G'' are parallel lines. For the exponent chosen here, one half, they are also equal at every frequency and both grow as the square root of frequency, and the beads' mean squared displacement grows as the square root of time over the whole movie. Past it a plateau appears: a solid, still very soft.",
       shows: [{ label: "Before", set: { mat: "pregel" }, go: "step-rates" }, { label: "At the gel point", set: { mat: "critical" }, go: "step-rates" }, { label: "After", set: { mat: "gel" }, go: "step-rates" }] },
-    { lvl: 1, title: "Too stiff for these beads", text: "Concentrated wormlike micelles (Lennon et al. 2020) have a plateau of 40 Pa: in it a 500 nm bead rattles by only about 10 nm, far below what these patterns can see. DDM sees nothing until a few seconds, when the micelles let the beads flow: it gets the viscosity, but not the elastic part. Beads of 200 nm move further and open the window a little earlier (up to about 0.7 rad/s), still short of where G' and G'' cross (1.6 rad/s). Rheometers, or light scattering through the whole sample (DWS), reach stiffer materials.",
+    { lvl: 1, title: "Too stiff for these beads", text: "Concentrated wormlike micelles (Lennon et al. 2020) have a plateau of 40 Pa: in it a 500 nm bead rattles by only about 10 nm, far below what these patterns can see. DDM sees nothing for the first few seconds, until the micelles let the beads flow: it gets the viscosity, but not the elastic part. Beads of 200 nm move further and open the window a little earlier (up to about 0.7 rad/s), still short of where G' and G'' cross (1.6 rad/s). Rheometers, or light scattering through the whole sample (DWS), reach stiffer materials.",
       shows: [{ label: "500 nm beads", set: { mat: "stiff" }, go: "step-rates" }, { label: "200 nm beads", set: { mat: "stiff", diameter_um: 0.2 }, go: "step-rates" }] },
-    { lvl: 2, title: "A slow liquid or a gel?", text: "A movie shows the beads only for as long as it lasts. Compare a soft gel with a liquid of the same stiffness whose relaxation takes 100 s, twice the length of the movie: in both the beads look caged for most of it. The analysis calls the gel solid-like, as its G' levels off by the end of the movie, and the slow liquid in between, as its beads have begun to move at the longest delays. A liquid relaxing over hours would look just like the gel. That the gel is a true solid the page knows only because it simulated one: in an experiment a longer movie, or what is known about the sample, has to decide.",
+    { lvl: 2, title: "A slow liquid or a gel?", text: "A movie shows the beads only for as long as it lasts. Compare a soft gel with a liquid of the same stiffness whose relaxation takes 100 s, twice the length of the movie: in both the beads look caged for most of it. The analysis calls the gel \"solid-like\", as its G' levels off by the end of the movie, and the slow liquid \"in between\", as its beads have begun to move at the longest delays. A liquid relaxing over hours would look just like the gel. The page knows that the gel is a true solid only because it simulated one: in an experiment a longer movie, or what is known about the sample, has to decide.",
       shows: [{ label: "Soft gel", set: { mat: "gel" }, go: "step-rates" }, { label: "Slow liquid (100 s)", set: { mat: "custom", mat_G: 0.05, mat_tau: 100, mat_Ginf: 0 }, go: "step-rates" }] },
     { lvl: 2, title: "The size of the beads", text: "In the same material, beads half as large have twice the mean squared displacement in the same time (they get about 1.4 times as far), which suits DDM, but they show less, and the signal can sink into the camera noise. The moduli do not change: they belong to the material. In real samples the beads must also be larger than the mesh of the material, or they slip through it and feel the solvent instead.",
       shows: [{ label: "200 nm", set: { diameter_um: 0.2 }, go: "step-rates" }, { label: "1 " + MU + "m", set: { diameter_um: 1 }, go: "step-rates" }] },
@@ -1471,7 +1488,7 @@
       shows: [{ label: "Evenly spaced", set: { frame_timing: "even" }, go: "step-rates" }, { label: "Log-spaced, 100 times longer", set: {}, go: "step-rates" }] },
     { lvl: 2, title: "Dim light", text: "With the lamp at 0.2 % the camera noise is as large as the signal of the finest stripes. Here that costs little: the noise is known from the photon count and averages out over the movie, so the displacement and the moduli barely change, only their scatter grows. In real movies, noise that is not known as well (dust, vibration, a flickering lamp) hurts more.",
       shows: [{ label: "Lamp at 0.2 %", set: { light_frac: 0.002 }, go: "step-rates" }] },
-    { lvl: 3, title: "Why the mean power", text: "The usual estimate of the amplitude, A = 2 var - B, uses how much each pattern changes during the movie. It is right only for patterns the beads renew completely within the movie. In a solid part of every pattern never changes; in a slowly flowing liquid the widest patterns are only partly renewed by the end. In both cases the variance misses part of A: the displacements come out too large, the moduli too small. The mean power of each pattern holds the whole amplitude. At the Addict level the switch \"Amplitude A from the mean power\", and the \"Plain method\" row of the result, show the difference.",
+    { lvl: 3, title: "Why the mean power", text: "The usual estimate of the amplitude, A = 2 var - B, uses how much each pattern changes during the movie. It is right only for patterns the beads renew completely within the movie. In a solid, part of every pattern never changes; in a slowly flowing liquid the widest patterns are only partly renewed by the end. In both cases the variance misses part of A: the displacements come out too large, the moduli too small. The mean power of each pattern holds the whole amplitude. At the Addict level the switch \"Amplitude A from the mean power\", and the \"Plain method\" row of the result, show the difference.",
       shows: [] }
   ];
   function buildCards() {
